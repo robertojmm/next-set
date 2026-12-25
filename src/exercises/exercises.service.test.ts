@@ -73,6 +73,20 @@ describe('exercises', () => {
     assert.ok(chestPresses.length > 0 && chestPresses.length < chest.length);
   });
 
+  test('splits the exercises into those with and without a machine', async () => {
+    const withMachine = await listExercises(db, { usesMachine: true });
+    const withoutMachine = await listExercises(db, { usesMachine: false });
+    const slugs = withoutMachine.map(exercise => exercise.slug);
+
+    assert.deepEqual(
+      new Set(withMachine.map(exercise => exercise.equipment)),
+      new Set(['machine', 'cable']),
+    );
+    assert.ok(slugs.includes('pushups'));
+    assert.ok(slugs.includes('barbell-squat'));
+    assert.equal(withMachine.length + withoutMachine.length, catalog.length);
+  });
+
   test('lists each muscle once, in order', async () => {
     const muscles = await listMuscles(db);
 

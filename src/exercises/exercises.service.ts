@@ -10,11 +10,14 @@ export type ExerciseSummary = Pick<Exercise, 'slug' | 'name' | 'primaryMuscles' 
 export interface ExerciseFilters {
   search?: string;
   muscle?: string;
+  usesMachine?: boolean;
 }
+
+const MACHINES = ['machine', 'cable'];
 
 export function listExercises(
   db: Kysely<Database>,
-  { search, muscle }: ExerciseFilters = {},
+  { search, muscle, usesMachine }: ExerciseFilters = {},
 ): Promise<ExerciseSummary[]> {
   let query = db
     .selectFrom('exercise')
@@ -26,6 +29,15 @@ export function listExercises(
   }
   if (muscle) {
     query = query.where(sql<boolean>`${muscle} = any(${sql.ref('primaryMuscles')})`);
+  }
+
+  if (usesMachine === true) {
+    query = query.where('equipment', 'in', MACHINES);
+  }
+  if (usesMachine === false) {
+    query = query.where(eb =>
+      eb.or([eb('equipment', 'is', null), eb('equipment', 'not in', MACHINES)]),
+    );
   }
 
   return query.execute();

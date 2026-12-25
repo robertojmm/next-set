@@ -7,13 +7,16 @@ import { listExercises, listMuscles } from '@/exercises/exercises.service';
 
 export const metadata: Metadata = { title: 'Exercises · Gym Tracker' };
 
+const USES_MACHINE: Record<string, boolean | undefined> = { yes: true, no: false };
+
 export default async function ExercisesPage({ searchParams }: PageProps<'/exercises'>) {
   const params = await searchParams;
   const search = readParam(params.search);
   const muscle = readParam(params.muscle);
+  const machine = readParam(params.machine);
   const db = getDatabase();
   const [exercises, muscles] = await Promise.all([
-    listExercises(db, { search, muscle }),
+    listExercises(db, { search, muscle, usesMachine: USES_MACHINE[machine] }),
     listMuscles(db),
   ]);
 
@@ -27,9 +30,9 @@ export default async function ExercisesPage({ searchParams }: PageProps<'/exerci
       </header>
 
       <Form
-        key={`${search}|${muscle}`}
+        key={`${search}|${muscle}|${machine}`}
         action="/exercises"
-        className="grid grid-cols-[1fr_auto] gap-2"
+        className="grid grid-cols-2 gap-2"
       >
         <input
           type="search"
@@ -52,9 +55,19 @@ export default async function ExercisesPage({ searchParams }: PageProps<'/exerci
             </option>
           ))}
         </select>
+        <select
+          name="machine"
+          defaultValue={machine}
+          aria-label="Machine"
+          className="h-12 rounded-xl bg-neutral-900 px-3"
+        >
+          <option value="">Any equipment</option>
+          <option value="yes">Machine or cable</option>
+          <option value="no">No machine</option>
+        </select>
         <button
           type="submit"
-          className="h-12 cursor-pointer rounded-xl bg-lime-400 px-5 font-semibold text-neutral-950"
+          className="col-span-2 h-12 cursor-pointer rounded-xl bg-lime-400 px-5 font-semibold text-neutral-950"
         >
           Search
         </button>
