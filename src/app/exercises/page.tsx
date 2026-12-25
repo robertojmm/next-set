@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Form from 'next/form';
 import Link from 'next/link';
 
+import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { listExercises, listMuscles } from '@/exercises/exercises.service';
 
@@ -10,6 +11,8 @@ export const metadata: Metadata = { title: 'Exercises · Gym Tracker' };
 const USES_MACHINE: Record<string, boolean | undefined> = { yes: true, no: false };
 
 export default async function ExercisesPage({ searchParams }: PageProps<'/exercises'>) {
+  await requireUser();
+
   const params = await searchParams;
   const search = readParam(params.search);
   const muscle = readParam(params.muscle);

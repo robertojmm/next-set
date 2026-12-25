@@ -2,8 +2,10 @@ import type { Migration } from 'kysely/migration';
 
 import * as exercises from './001_exercises';
 import * as exerciseImages from './002_exercise_images';
+import * as auth from './003_auth';
 
 export const MIGRATIONS: Record<string, Migration> = {
   '001_exercises': exercises,
   '002_exercise_images': exerciseImages,
+  '003_auth': auth,
 };

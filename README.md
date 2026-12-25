@@ -8,12 +8,17 @@ It needs Node 22.20 or later and pnpm 10.
 
 ```sh
 pnpm install
-cp .env.example .env.local
+cp .env.example .env.local   # and set AUTH_SECRET
 pnpm start:db   # local Postgres with PGlite, no Docker needed (leave it running)
 pnpm migrate    # in another terminal
 pnpm seed       # load the exercise catalog
+pnpm invite     # a link to create your account
 pnpm dev        # http://localhost:3000
 ```
+
+## Accounts
+
+Signing up needs an invitation. `pnpm invite` prints a link that works once, for 7 days. It uses the database in `DATABASE_URL`.
 
 ## Checks
 

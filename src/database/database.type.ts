@@ -2,6 +2,15 @@ import type { ColumnType, Generated } from 'kysely';
 
 export interface Database {
   exercise: ExerciseTable;
+  invitation: InvitationTable;
+}
+
+export interface InvitationTable {
+  codeHash: string;
+  createdAt: ColumnType<Date, Date | undefined, never>;
+  expiresAt: Date;
+  usedAt: Date | null;
+  userId: string | null;
 }
 
 export interface ExerciseTable {

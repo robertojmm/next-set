@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 
+import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { getExerciseBySlug } from '@/exercises/exercises.service';
 
@@ -12,12 +13,16 @@ const findExercise = cache((slug: string) => getExerciseBySlug(getDatabase(), sl
 export async function generateMetadata({
   params,
 }: PageProps<'/exercises/[slug]'>): Promise<Metadata> {
+  await requireUser();
+
   const exercise = await findExercise((await params).slug);
 
   return { title: `${exercise?.name ?? 'Not found'} · Gym Tracker` };
 }
 
 export default async function ExercisePage({ params }: PageProps<'/exercises/[slug]'>) {
+  await requireUser();
+
   const exercise = await findExercise((await params).slug);
 
   if (!exercise) {

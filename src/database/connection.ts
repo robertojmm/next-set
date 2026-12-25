@@ -1,6 +1,8 @@
 import { CamelCasePlugin, Kysely, PostgresDialect } from 'kysely';
 import { Pool } from 'pg';
 
+import { requireEnv } from '@/env';
+
 import type { Database } from './database.type';
 
 export function createDatabase(url: string): Kysely<Database> {
@@ -22,11 +24,5 @@ export function getDatabase(): Kysely<Database> {
 }
 
 export function getDatabaseUrl(): string {
-  const url = process.env.DATABASE_URL;
-
-  if (!url) {
-    throw new Error('DATABASE_URL is missing. Copy .env.example to .env.local');
-  }
-
-  return url;
+  return requireEnv('DATABASE_URL');
 }
