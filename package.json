@@ -13,6 +13,7 @@
     "start": "next start",
     "start:db": "pglite-server --db=.pglite --port=5434 --max-connections=20",
     "migrate": "tsx --env-file-if-exists=.env.local src/database/migrate.ts",
+    "seed": "tsx --env-file-if-exists=.env.local src/exercises/seed.ts",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "check": "biome check .",
     "format": "biome check --write .",

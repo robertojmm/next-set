@@ -11,6 +11,7 @@ pnpm install
 cp .env.example .env.local
 pnpm start:db   # local Postgres with PGlite, no Docker needed (leave it running)
 pnpm migrate    # in another terminal
+pnpm seed       # load the exercise catalog
 pnpm dev        # http://localhost:3000
 ```
 
@@ -22,3 +23,7 @@ pnpm typecheck
 pnpm test       # against an in-memory Postgres
 pnpm build
 ```
+
+## Credits
+
+The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here.

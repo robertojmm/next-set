@@ -1,0 +1,72 @@
+import { type Kysely, type Selectable, sql } from 'kysely';
+
+import type { Database, ExerciseTable } from '@/database/database.type';
+
+import catalog from './catalog.json';
+
+export type Exercise = Selectable<ExerciseTable>;
+export type ExerciseSummary = Pick<Exercise, 'slug' | 'name' | 'primaryMuscles' | 'equipment'>;
+
+export interface ExerciseFilters {
+  search?: string;
+  muscle?: string;
+}
+
+export function listExercises(
+  db: Kysely<Database>,
+  { search, muscle }: ExerciseFilters = {},
+): Promise<ExerciseSummary[]> {
+  let query = db
+    .selectFrom('exercise')
+    .select(['slug', 'name', 'primaryMuscles', 'equipment'])
+    .orderBy('name');
+
+  if (search) {
+    query = query.where('name', 'ilike', `%${escapeLike(search)}%`);
+  }
+  if (muscle) {
+    query = query.where(sql<boolean>`${muscle} = any(${sql.ref('primaryMuscles')})`);
+  }
+
+  return query.execute();
+}
+
+export function getExerciseBySlug(
+  db: Kysely<Database>,
+  slug: string,
+): Promise<Exercise | undefined> {
+  return db.selectFrom('exercise').selectAll().where('slug', '=', slug).executeTakeFirst();
+}
+
+export async function listMuscles(db: Kysely<Database>): Promise<string[]> {
+  const rows = await db
+    .selectFrom('exercise')
+    .select(sql<string>`unnest(${sql.ref('primaryMuscles')})`.as('muscle'))
+    .distinct()
+    .orderBy('muscle')
+    .execute();
+
+  return rows.map(row => row.muscle);
+}
+
+export async function seedExercises(db: Kysely<Database>): Promise<number> {
+  await db
+    .insertInto('exercise')
+    .values(catalog)
+    .onConflict(conflict =>
+      conflict.column('slug').doUpdateSet(({ ref }) => ({
+        name: ref('excluded.name'),
+        instructions: ref('excluded.instructions'),
+        primaryMuscles: ref('excluded.primaryMuscles'),
+        secondaryMuscles: ref('excluded.secondaryMuscles'),
+        equipment: ref('excluded.equipment'),
+      })),
+    )
+    .execute();
+
+  return catalog.length;
+}
+
+function escapeLike(text: string): string {
+  return text.replace(/[\\%_]/g, '\\$&');
+}
