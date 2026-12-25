@@ -3,6 +3,42 @@ import type { ColumnType, Generated } from 'kysely';
 export interface Database {
   exercise: ExerciseTable;
   invitation: InvitationTable;
+  routine: RoutineTable;
+  routineDay: RoutineDayTable;
+  routineExercise: RoutineExerciseTable;
+  user: UserTable;
+}
+
+export interface UserTable {
+  id: string;
+  name: string;
+  email: string;
+  emailVerified: boolean;
+}
+
+export interface RoutineTable {
+  id: Generated<string>;
+  userId: string;
+  name: string;
+  createdAt: ColumnType<Date, Date | undefined, never>;
+}
+
+export interface RoutineDayTable {
+  id: Generated<string>;
+  routineId: string;
+  position: number;
+  name: string;
+}
+
+export interface RoutineExerciseTable {
+  id: Generated<string>;
+  routineDayId: string;
+  exerciseId: string;
+  position: number;
+  sets: number;
+  minReps: number;
+  maxReps: number;
+  restSeconds: number;
 }
 
 export interface InvitationTable {
