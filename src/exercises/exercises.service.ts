@@ -60,6 +60,7 @@ export async function seedExercises(db: Kysely<Database>): Promise<number> {
         primaryMuscles: ref('excluded.primaryMuscles'),
         secondaryMuscles: ref('excluded.secondaryMuscles'),
         equipment: ref('excluded.equipment'),
+        images: ref('excluded.images'),
       })),
     )
     .execute();

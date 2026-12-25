@@ -27,3 +27,5 @@ pnpm build
 ## Credits
 
 The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here.
+
+The drawings in `public/exercises` are by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They have been resized and converted to WebP, and keep that license.

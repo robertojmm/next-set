@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
@@ -33,6 +34,38 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
         </Link>
         <h1 className="font-bold text-3xl">{exercise.name}</h1>
       </header>
+
+      {exercise.images.length > 0 && (
+        <figure className="flex flex-col gap-2">
+          <div className="flex justify-center overflow-hidden rounded-xl bg-white p-3">
+            {exercise.images.map((image, index) => (
+              <Image
+                key={image}
+                src={`/exercises/${image}`}
+                alt={`${exercise.name}, position ${index + 1} of ${exercise.images.length}`}
+                width={600}
+                height={600}
+                unoptimized
+                className="w-1/2"
+              />
+            ))}
+          </div>
+          <figcaption className="text-neutral-500 text-xs">
+            Drawings by{' '}
+            <a href="https://github.com/everkinetic/data" className="underline">
+              Everkinetic
+            </a>
+            , via{' '}
+            <a href="https://wger.de" className="underline">
+              wger
+            </a>
+            , resized ·{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">
+              CC BY-SA 3.0
+            </a>
+          </figcaption>
+        </figure>
+      )}
 
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl bg-neutral-900 p-4">
         <dt className="text-neutral-400">Main muscles</dt>

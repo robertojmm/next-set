@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import type { Kysely } from 'kysely';
 
@@ -23,6 +24,12 @@ describe('exercises', () => {
       assert.match(slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
       assert.ok(instructions.length > 0, slug);
     }
+  });
+
+  test('the catalog lists every drawing, and only those that exist', () => {
+    const files = readdirSync('public/exercises').filter(file => file.endsWith('.webp'));
+
+    assert.deepEqual(catalog.flatMap(exercise => exercise.images).sort(), files.sort());
   });
 
   test('seeding again restores the catalog and keeps the ids', async () => {

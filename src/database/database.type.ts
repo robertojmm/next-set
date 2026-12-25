@@ -12,5 +12,6 @@ export interface ExerciseTable {
   primaryMuscles: string[];
   secondaryMuscles: Generated<string[]>;
   equipment: string | null;
+  images: Generated<string[]>;
   createdAt: ColumnType<Date, Date | undefined, never>;
 }
