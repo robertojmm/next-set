@@ -74,9 +74,10 @@ export function getRoutine(
                   'routineExercise.id',
                   'exercise.slug',
                   'exercise.name',
+                  'exercise.measure',
                   'routineExercise.sets',
-                  'routineExercise.minReps',
-                  'routineExercise.maxReps',
+                  'routineExercise.minTarget',
+                  'routineExercise.maxTarget',
                   'routineExercise.restSeconds',
                 ])
                 .whereRef('routineExercise.routineDayId', '=', 'routineDay.id')
@@ -154,13 +155,13 @@ async function insertDays(
     await trx
       .insertInto('routineExercise')
       .values(
-        exercises.map(({ slug, sets, minReps, maxReps, restSeconds }, index) => ({
+        exercises.map(({ slug, sets, minTarget, maxTarget, restSeconds }, index) => ({
           routineDayId,
           exerciseId: exerciseIds[slug],
           position: index,
           sets,
-          minReps,
-          maxReps,
+          minTarget,
+          maxTarget,
           restSeconds,
         })),
       )

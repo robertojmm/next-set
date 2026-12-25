@@ -2,6 +2,7 @@
   {
     "slug": "ab-roller",
     "name": "Ab Roller",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": ["shoulders"],
     "equipment": "other",
@@ -16,6 +17,7 @@
   {
     "slug": "arnold-dumbbell-press",
     "name": "Arnold Dumbbell Press",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": ["triceps"],
     "equipment": "dumbbell",
@@ -31,6 +33,7 @@
   {
     "slug": "barbell-bench-press-medium-grip",
     "name": "Barbell Bench Press - Medium Grip",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": "barbell",
@@ -46,6 +49,7 @@
   {
     "slug": "barbell-curl",
     "name": "Barbell Curl",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": ["forearms"],
     "equipment": "barbell",
@@ -61,6 +65,7 @@
   {
     "slug": "barbell-deadlift",
     "name": "Barbell Deadlift",
+    "measure": "reps",
     "primaryMuscles": ["glutes", "hamstrings", "quadriceps"],
     "secondaryMuscles": ["calves", "forearms", "lats", "lower back", "middle back", "traps"],
     "equipment": "barbell",
@@ -76,6 +81,7 @@
   {
     "slug": "barbell-glute-bridge",
     "name": "Barbell Glute Bridge",
+    "measure": "reps",
     "primaryMuscles": ["glutes"],
     "secondaryMuscles": ["calves", "hamstrings"],
     "equipment": "barbell",
@@ -89,6 +95,7 @@
   {
     "slug": "barbell-hip-thrust",
     "name": "Barbell Hip Thrust",
+    "measure": "reps",
     "primaryMuscles": ["glutes"],
     "secondaryMuscles": ["calves", "hamstrings"],
     "equipment": "barbell",
@@ -102,6 +109,7 @@
   {
     "slug": "barbell-incline-bench-press-medium-grip",
     "name": "Barbell Incline Bench Press - Medium Grip",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": "barbell",
@@ -120,6 +128,7 @@
   {
     "slug": "barbell-shrug",
     "name": "Barbell Shrug",
+    "measure": "reps",
     "primaryMuscles": ["traps"],
     "secondaryMuscles": [],
     "equipment": "barbell",
@@ -134,6 +143,7 @@
   {
     "slug": "barbell-squat",
     "name": "Barbell Squat",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["calves", "glutes", "hamstrings", "lower back"],
     "equipment": "barbell",
@@ -150,6 +160,7 @@
   {
     "slug": "barbell-walking-lunge",
     "name": "Barbell Walking Lunge",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["calves", "glutes", "hamstrings"],
     "equipment": "barbell",
@@ -164,6 +175,7 @@
   {
     "slug": "bench-dips",
     "name": "Bench Dips",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": ["chest", "shoulders"],
     "equipment": null,
@@ -178,6 +190,7 @@
   {
     "slug": "bent-over-barbell-row",
     "name": "Bent Over Barbell Row",
+    "measure": "reps",
     "primaryMuscles": ["middle back"],
     "secondaryMuscles": ["biceps", "lats", "shoulders"],
     "equipment": "barbell",
@@ -192,6 +205,7 @@
   {
     "slug": "butterfly",
     "name": "Butterfly",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -207,6 +221,7 @@
   {
     "slug": "cable-crossover",
     "name": "Cable Crossover",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders"],
     "equipment": "cable",
@@ -222,6 +237,7 @@
   {
     "slug": "cable-crunch",
     "name": "Cable Crunch",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": [],
     "equipment": "cable",
@@ -238,6 +254,7 @@
   {
     "slug": "cable-rope-overhead-triceps-extension",
     "name": "Cable Rope Overhead Triceps Extension",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": [],
     "equipment": "cable",
@@ -253,6 +270,7 @@
   {
     "slug": "cable-seated-lateral-raise",
     "name": "Cable Seated Lateral Raise",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": ["middle back", "traps"],
     "equipment": "cable",
@@ -270,6 +288,7 @@
   {
     "slug": "calf-press-on-the-leg-press-machine",
     "name": "Calf Press On The Leg Press Machine",
+    "measure": "reps",
     "primaryMuscles": ["calves"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -285,6 +304,7 @@
   {
     "slug": "chin-up",
     "name": "Chin-Up",
+    "measure": "reps",
     "primaryMuscles": ["lats"],
     "secondaryMuscles": ["biceps", "forearms", "middle back"],
     "equipment": null,
@@ -300,6 +320,7 @@
   {
     "slug": "close-grip-barbell-bench-press",
     "name": "Close-Grip Barbell Bench Press",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": ["chest", "shoulders"],
     "equipment": "barbell",
@@ -315,6 +336,7 @@
   {
     "slug": "close-grip-front-lat-pulldown",
     "name": "Close-Grip Front Lat Pulldown",
+    "measure": "reps",
     "primaryMuscles": ["lats"],
     "secondaryMuscles": ["biceps", "middle back", "shoulders"],
     "equipment": "cable",
@@ -331,6 +353,7 @@
   {
     "slug": "concentration-curls",
     "name": "Concentration Curls",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": ["forearms"],
     "equipment": "dumbbell",
@@ -346,6 +369,7 @@
   {
     "slug": "crunches",
     "name": "Crunches",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": [],
     "equipment": null,
@@ -362,6 +386,7 @@
   {
     "slug": "dead-bug",
     "name": "Dead Bug",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": [],
     "equipment": null,
@@ -379,6 +404,7 @@
   {
     "slug": "dips-chest-version",
     "name": "Dips - Chest Version",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": "other",
@@ -393,6 +419,7 @@
   {
     "slug": "dips-triceps-version",
     "name": "Dips - Triceps Version",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": ["chest", "shoulders"],
     "equipment": null,
@@ -407,6 +434,7 @@
   {
     "slug": "dumbbell-bench-press",
     "name": "Dumbbell Bench Press",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": "dumbbell",
@@ -422,6 +450,7 @@
   {
     "slug": "dumbbell-bicep-curl",
     "name": "Dumbbell Bicep Curl",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": ["forearms"],
     "equipment": "dumbbell",
@@ -436,6 +465,7 @@
   {
     "slug": "dumbbell-flyes",
     "name": "Dumbbell Flyes",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -451,6 +481,7 @@
   {
     "slug": "dumbbell-lunges",
     "name": "Dumbbell Lunges",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["calves", "glutes", "hamstrings"],
     "equipment": "dumbbell",
@@ -465,6 +496,7 @@
   {
     "slug": "dumbbell-shoulder-press",
     "name": "Dumbbell Shoulder Press",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": ["triceps"],
     "equipment": "dumbbell",
@@ -481,6 +513,7 @@
   {
     "slug": "dumbbell-shrug",
     "name": "Dumbbell Shrug",
+    "measure": "reps",
     "primaryMuscles": ["traps"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -495,6 +528,7 @@
   {
     "slug": "ez-bar-curl",
     "name": "EZ-Bar Curl",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": [],
     "equipment": "e-z curl bar",
@@ -510,6 +544,7 @@
   {
     "slug": "ez-bar-skullcrusher",
     "name": "EZ-Bar Skullcrusher",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": ["forearms"],
     "equipment": "e-z curl bar",
@@ -524,6 +559,7 @@
   {
     "slug": "face-pull",
     "name": "Face Pull",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": ["middle back"],
     "equipment": "cable",
@@ -535,6 +571,7 @@
   {
     "slug": "front-dumbbell-raise",
     "name": "Front Dumbbell Raise",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -549,6 +586,7 @@
   {
     "slug": "front-squat-clean-grip",
     "name": "Front Squat (Clean Grip)",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["abdominals", "glutes", "hamstrings"],
     "equipment": "barbell",
@@ -563,6 +601,7 @@
   {
     "slug": "goblet-squat",
     "name": "Goblet Squat",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["calves", "glutes", "hamstrings", "shoulders"],
     "equipment": "kettlebells",
@@ -576,6 +615,7 @@
   {
     "slug": "good-morning",
     "name": "Good Morning",
+    "measure": "reps",
     "primaryMuscles": ["hamstrings"],
     "secondaryMuscles": ["abdominals", "glutes", "lower back"],
     "equipment": "barbell",
@@ -589,6 +629,7 @@
   {
     "slug": "hack-squat",
     "name": "Hack Squat",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["calves", "glutes", "hamstrings"],
     "equipment": "machine",
@@ -606,6 +647,7 @@
   {
     "slug": "hammer-curls",
     "name": "Hammer Curls",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -621,6 +663,7 @@
   {
     "slug": "hanging-leg-raise",
     "name": "Hanging Leg Raise",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": [],
     "equipment": null,
@@ -635,6 +678,7 @@
   {
     "slug": "hyperextensions-back-extensions",
     "name": "Hyperextensions (Back Extensions)",
+    "measure": "reps",
     "primaryMuscles": ["lower back"],
     "secondaryMuscles": ["glutes", "hamstrings"],
     "equipment": "other",
@@ -651,6 +695,7 @@
   {
     "slug": "incline-dumbbell-curl",
     "name": "Incline Dumbbell Curl",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -665,6 +710,7 @@
   {
     "slug": "incline-dumbbell-press",
     "name": "Incline Dumbbell Press",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": "dumbbell",
@@ -682,6 +728,7 @@
   {
     "slug": "leg-extensions",
     "name": "Leg Extensions",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -696,6 +743,7 @@
   {
     "slug": "leg-press",
     "name": "Leg Press",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["calves", "glutes", "hamstrings"],
     "equipment": "machine",
@@ -711,6 +759,7 @@
   {
     "slug": "lying-leg-curls",
     "name": "Lying Leg Curls",
+    "measure": "reps",
     "primaryMuscles": ["hamstrings"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -725,6 +774,7 @@
   {
     "slug": "machine-bench-press",
     "name": "Machine Bench Press",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": "machine",
@@ -742,6 +792,7 @@
   {
     "slug": "machine-shoulder-military-press",
     "name": "Machine Shoulder (Military) Press",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": ["triceps"],
     "equipment": "machine",
@@ -757,6 +808,7 @@
   {
     "slug": "one-arm-dumbbell-row",
     "name": "One-Arm Dumbbell Row",
+    "measure": "reps",
     "primaryMuscles": ["middle back"],
     "secondaryMuscles": ["biceps", "lats", "shoulders"],
     "equipment": "dumbbell",
@@ -774,6 +826,7 @@
   {
     "slug": "one-legged-cable-kickback",
     "name": "One-Legged Cable Kickback",
+    "measure": "reps",
     "primaryMuscles": ["glutes"],
     "secondaryMuscles": ["hamstrings"],
     "equipment": "cable",
@@ -790,6 +843,7 @@
   {
     "slug": "pallof-press",
     "name": "Pallof Press",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": ["chest", "shoulders", "triceps"],
     "equipment": "cable",
@@ -806,6 +860,7 @@
   {
     "slug": "palms-up-barbell-wrist-curl-over-a-bench",
     "name": "Palms-Up Barbell Wrist Curl Over A Bench",
+    "measure": "reps",
     "primaryMuscles": ["forearms"],
     "secondaryMuscles": [],
     "equipment": "barbell",
@@ -823,6 +878,7 @@
   {
     "slug": "plank",
     "name": "Plank",
+    "measure": "time",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": [],
     "equipment": null,
@@ -835,6 +891,7 @@
   {
     "slug": "preacher-curl",
     "name": "Preacher Curl",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": [],
     "equipment": "barbell",
@@ -850,6 +907,7 @@
   {
     "slug": "pullups",
     "name": "Pullups",
+    "measure": "reps",
     "primaryMuscles": ["lats"],
     "secondaryMuscles": ["biceps", "middle back"],
     "equipment": null,
@@ -865,6 +923,7 @@
   {
     "slug": "pushups",
     "name": "Pushups",
+    "measure": "reps",
     "primaryMuscles": ["chest"],
     "secondaryMuscles": ["shoulders", "triceps"],
     "equipment": null,
@@ -879,6 +938,7 @@
   {
     "slug": "reverse-machine-flyes",
     "name": "Reverse Machine Flyes",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -893,6 +953,7 @@
   {
     "slug": "romanian-deadlift",
     "name": "Romanian Deadlift",
+    "measure": "reps",
     "primaryMuscles": ["hamstrings"],
     "secondaryMuscles": ["calves", "glutes", "lower back"],
     "equipment": "barbell",
@@ -908,6 +969,7 @@
   {
     "slug": "russian-twist",
     "name": "Russian Twist",
+    "measure": "reps",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": ["lower back"],
     "equipment": null,
@@ -923,6 +985,7 @@
   {
     "slug": "seated-bent-over-rear-delt-raise",
     "name": "Seated Bent-Over Rear Delt Raise",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -939,6 +1002,7 @@
   {
     "slug": "seated-cable-rows",
     "name": "Seated Cable Rows",
+    "measure": "reps",
     "primaryMuscles": ["middle back"],
     "secondaryMuscles": ["biceps", "lats", "shoulders"],
     "equipment": "cable",
@@ -954,6 +1018,7 @@
   {
     "slug": "seated-calf-raise",
     "name": "Seated Calf Raise",
+    "measure": "reps",
     "primaryMuscles": ["calves"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -970,6 +1035,7 @@
   {
     "slug": "seated-leg-curl",
     "name": "Seated Leg Curl",
+    "measure": "reps",
     "primaryMuscles": ["hamstrings"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -985,6 +1051,7 @@
   {
     "slug": "side-bridge",
     "name": "Side Bridge",
+    "measure": "time",
     "primaryMuscles": ["abdominals"],
     "secondaryMuscles": ["shoulders"],
     "equipment": null,
@@ -999,6 +1066,7 @@
   {
     "slug": "side-lateral-raise",
     "name": "Side Lateral Raise",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": [],
     "equipment": "dumbbell",
@@ -1013,6 +1081,7 @@
   {
     "slug": "split-squat-with-dumbbells",
     "name": "Split Squat with Dumbbells",
+    "measure": "reps",
     "primaryMuscles": ["quadriceps"],
     "secondaryMuscles": ["glutes", "hamstrings"],
     "equipment": "dumbbell",
@@ -1027,6 +1096,7 @@
   {
     "slug": "standing-biceps-cable-curl",
     "name": "Standing Biceps Cable Curl",
+    "measure": "reps",
     "primaryMuscles": ["biceps"],
     "secondaryMuscles": [],
     "equipment": "cable",
@@ -1041,6 +1111,7 @@
   {
     "slug": "standing-calf-raises",
     "name": "Standing Calf Raises",
+    "measure": "reps",
     "primaryMuscles": ["calves"],
     "secondaryMuscles": [],
     "equipment": "machine",
@@ -1056,6 +1127,7 @@
   {
     "slug": "standing-military-press",
     "name": "Standing Military Press",
+    "measure": "reps",
     "primaryMuscles": ["shoulders"],
     "secondaryMuscles": ["triceps"],
     "equipment": "barbell",
@@ -1072,6 +1144,7 @@
   {
     "slug": "straight-arm-pulldown",
     "name": "Straight-Arm Pulldown",
+    "measure": "reps",
     "primaryMuscles": ["lats"],
     "secondaryMuscles": [],
     "equipment": "cable",
@@ -1087,6 +1160,7 @@
   {
     "slug": "sumo-deadlift",
     "name": "Sumo Deadlift",
+    "measure": "reps",
     "primaryMuscles": ["hamstrings"],
     "secondaryMuscles": [
       "adductors",
@@ -1109,6 +1183,7 @@
   {
     "slug": "t-bar-row-with-handle",
     "name": "T-Bar Row with Handle",
+    "measure": "reps",
     "primaryMuscles": ["middle back"],
     "secondaryMuscles": ["biceps", "lats"],
     "equipment": "barbell",
@@ -1124,6 +1199,7 @@
   {
     "slug": "thigh-abductor",
     "name": "Thigh Abductor",
+    "measure": "reps",
     "primaryMuscles": ["abductors"],
     "secondaryMuscles": ["glutes"],
     "equipment": "machine",
@@ -1138,6 +1214,7 @@
   {
     "slug": "thigh-adductor",
     "name": "Thigh Adductor",
+    "measure": "reps",
     "primaryMuscles": ["adductors"],
     "secondaryMuscles": ["glutes", "hamstrings"],
     "equipment": "machine",
@@ -1152,6 +1229,7 @@
   {
     "slug": "triceps-pushdown",
     "name": "Triceps Pushdown",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": [],
     "equipment": "cable",
@@ -1167,6 +1245,7 @@
   {
     "slug": "triceps-pushdown-rope-attachment",
     "name": "Triceps Pushdown - Rope Attachment",
+    "measure": "reps",
     "primaryMuscles": ["triceps"],
     "secondaryMuscles": [],
     "equipment": "cable",
@@ -1182,6 +1261,7 @@
   {
     "slug": "wide-grip-lat-pulldown",
     "name": "Wide-Grip Lat Pulldown",
+    "measure": "reps",
     "primaryMuscles": ["lats"],
     "secondaryMuscles": ["biceps", "middle back", "shoulders"],
     "equipment": "cable",

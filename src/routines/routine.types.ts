@@ -1,3 +1,5 @@
+import type { Measure } from '@/database/database.type';
+
 export interface RoutineInput {
   name: string;
   days: RoutineDayInput[];
@@ -11,8 +13,8 @@ export interface RoutineDayInput {
 export interface RoutineExerciseInput {
   slug: string;
   sets: number;
-  minReps: number;
-  maxReps: number;
+  minTarget: number;
+  maxTarget: number;
   restSeconds: number;
 }
 
@@ -37,6 +39,7 @@ export interface RoutineDay {
 export interface RoutineExercise extends RoutineExerciseInput {
   id: string;
   name: string;
+  measure: Measure;
 }
 
 export class UnknownExerciseError extends Error {

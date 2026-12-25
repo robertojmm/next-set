@@ -49,6 +49,12 @@ export default async function RoutinesPage() {
       >
         New routine
       </Link>
+      <Link
+        href="/routines/import"
+        className="rounded-xl border border-neutral-700 p-4 text-center font-semibold hover:bg-neutral-900"
+      >
+        Create with an AI
+      </Link>
     </main>
   );
 }

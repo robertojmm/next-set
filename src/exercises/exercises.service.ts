@@ -1,11 +1,14 @@
-import { type Kysely, type Selectable, sql } from 'kysely';
+import { type Insertable, type Kysely, type Selectable, sql } from 'kysely';
 
 import type { Database, ExerciseTable } from '@/database/database.type';
 
 import catalog from './catalog.json';
 
 export type Exercise = Selectable<ExerciseTable>;
-export type ExerciseSummary = Pick<Exercise, 'slug' | 'name' | 'primaryMuscles' | 'equipment'>;
+export type ExerciseSummary = Pick<
+  Exercise,
+  'slug' | 'name' | 'measure' | 'primaryMuscles' | 'equipment'
+>;
 
 export interface ExerciseFilters {
   search?: string;
@@ -21,7 +24,7 @@ export function listExercises(
 ): Promise<ExerciseSummary[]> {
   let query = db
     .selectFrom('exercise')
-    .select(['slug', 'name', 'primaryMuscles', 'equipment'])
+    .select(['slug', 'name', 'measure', 'primaryMuscles', 'equipment'])
     .orderBy('name');
 
   if (search) {
@@ -64,10 +67,11 @@ export async function listMuscles(db: Kysely<Database>): Promise<string[]> {
 export async function seedExercises(db: Kysely<Database>): Promise<number> {
   await db
     .insertInto('exercise')
-    .values(catalog)
+    .values(catalog as Insertable<ExerciseTable>[])
     .onConflict(conflict =>
       conflict.column('slug').doUpdateSet(({ ref }) => ({
         name: ref('excluded.name'),
+        measure: ref('excluded.measure'),
         instructions: ref('excluded.instructions'),
         primaryMuscles: ref('excluded.primaryMuscles'),
         secondaryMuscles: ref('excluded.secondaryMuscles'),

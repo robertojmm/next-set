@@ -1,11 +1,12 @@
+import type { Measure } from '@/database/database.type';
 import type { RoutineInput } from '@/routines/routine.types';
 
 export interface EditorExercise {
   key: number;
   slug: string;
   sets: string;
-  minReps: string;
-  maxReps: string;
+  minTarget: string;
+  maxTarget: string;
   restSeconds: string;
 }
 
@@ -17,8 +18,13 @@ export interface EditorDay {
 
 let lastKey = 0;
 
-export function newExercise(slug: string): EditorExercise {
-  return { key: ++lastKey, slug, sets: '3', minReps: '8', maxReps: '12', restSeconds: '90' };
+const DEFAULT_TARGETS: Record<Measure, { minTarget: string; maxTarget: string }> = {
+  reps: { minTarget: '8', maxTarget: '12' },
+  time: { minTarget: '30', maxTarget: '60' },
+};
+
+export function newExercise(slug: string, measure: Measure): EditorExercise {
+  return { key: ++lastKey, slug, sets: '3', ...DEFAULT_TARGETS[measure], restSeconds: '90' };
 }
 
 export function newDay(position: number): EditorDay {
@@ -35,8 +41,8 @@ export function toEditorDays(days: RoutineInput['days']): EditorDay[] {
       key: ++lastKey,
       slug: exercise.slug,
       sets: String(exercise.sets),
-      minReps: String(exercise.minReps),
-      maxReps: String(exercise.maxReps),
+      minTarget: String(exercise.minTarget),
+      maxTarget: String(exercise.maxTarget),
       restSeconds: String(exercise.restSeconds),
     })),
   }));
@@ -50,8 +56,8 @@ export function toRoutineInput(name: string, days: EditorDay[]): RoutineInput {
       exercises: day.exercises.map(exercise => ({
         slug: exercise.slug,
         sets: Number(exercise.sets),
-        minReps: Number(exercise.minReps),
-        maxReps: Number(exercise.maxReps),
+        minTarget: Number(exercise.minTarget),
+        maxTarget: Number(exercise.maxTarget),
         restSeconds: Number(exercise.restSeconds),
       })),
     })),

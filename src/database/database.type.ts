@@ -36,8 +36,8 @@ export interface RoutineExerciseTable {
   exerciseId: string;
   position: number;
   sets: number;
-  minReps: number;
-  maxReps: number;
+  minTarget: number;
+  maxTarget: number;
   restSeconds: number;
 }
 
@@ -49,8 +49,11 @@ export interface InvitationTable {
   userId: string | null;
 }
 
+export type Measure = 'reps' | 'time';
+
 export interface ExerciseTable {
   id: Generated<string>;
+  measure: Generated<Measure>;
   slug: string;
   name: string;
   instructions: Generated<string[]>;

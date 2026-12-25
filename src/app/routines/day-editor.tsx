@@ -1,3 +1,4 @@
+import type { Measure } from '@/database/database.type';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
 
 import {
@@ -10,12 +11,21 @@ import {
 } from './editor-state';
 import { ItemControls } from './item-controls';
 
-const NUMBERS = [
-  { field: 'sets', label: 'Sets', min: 1, max: 20 },
-  { field: 'minReps', label: 'Min reps', min: 1, max: 100 },
-  { field: 'maxReps', label: 'Max reps', min: 1, max: 100 },
-  { field: 'restSeconds', label: 'Rest (s)', min: 0, max: 900 },
-] as const;
+const TARGETS: Record<Measure, { unit: string; max: number }> = {
+  reps: { unit: 'reps', max: 100 },
+  time: { unit: 'secs', max: 600 },
+};
+
+function numberFields(measure: Measure) {
+  const { unit, max } = TARGETS[measure];
+
+  return [
+    { field: 'sets', label: 'Sets', min: 1, max: 20 },
+    { field: 'minTarget', label: `Min ${unit}`, min: 1, max },
+    { field: 'maxTarget', label: `Max ${unit}`, min: 1, max },
+    { field: 'restSeconds', label: 'Rest (s)', min: 0, max: 900 },
+  ] as const;
+}
 
 export function DayEditor({
   day,
@@ -32,9 +42,17 @@ export function DayEditor({
   onMoveUp?: () => void;
   onMoveDown?: () => void;
 }) {
-  const names = new Map(exercises.map(({ slug, name }) => [slug, name]));
+  const bySlug = new Map(exercises.map(exercise => [exercise.slug, exercise]));
   const byMuscle = Map.groupBy(exercises, exercise => exercise.primaryMuscles[0]);
   const setExercises = (changed: EditorExercise[]) => onChange({ ...day, exercises: changed });
+
+  function addExercise(slug: string) {
+    const measure = bySlug.get(slug)?.measure;
+
+    if (measure) {
+      setExercises([...day.exercises, newExercise(slug, measure)]);
+    }
+  }
 
   return (
     <fieldset className="flex flex-col gap-4 rounded-xl border border-neutral-800 p-4">
@@ -56,7 +74,7 @@ export function DayEditor({
       </div>
 
       {day.exercises.map((exercise, index) => {
-        const name = names.get(exercise.slug) ?? exercise.slug;
+        const { name = exercise.slug, measure = 'reps' } = bySlug.get(exercise.slug) ?? {};
 
         return (
           <div key={exercise.key} className="flex flex-col gap-2 rounded-lg bg-neutral-900 p-3">
@@ -78,7 +96,7 @@ export function DayEditor({
               />
             </div>
             <div className="grid grid-cols-4 gap-2">
-              {NUMBERS.map(({ field, label, min, max }) => (
+              {numberFields(measure).map(({ field, label, min, max }) => (
                 <label key={field} className="flex flex-col gap-1 text-neutral-400 text-xs">
                   {label}
                   <input
@@ -104,7 +122,7 @@ export function DayEditor({
 
       <select
         value=""
-        onChange={event => setExercises([...day.exercises, newExercise(event.target.value)])}
+        onChange={event => addExercise(event.target.value)}
         aria-label={`Add an exercise to ${day.name}`}
         className="h-11 rounded-lg bg-neutral-900 px-3 text-lime-400"
       >

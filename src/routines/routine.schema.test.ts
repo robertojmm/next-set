@@ -3,7 +3,7 @@ import { describe, test } from 'node:test';
 
 import { isRoutineId, parseRoutine } from './routine.schema';
 
-const SQUAT = { slug: 'barbell-squat', sets: 3, minReps: 5, maxReps: 8, restSeconds: 180 };
+const SQUAT = { slug: 'barbell-squat', sets: 3, minTarget: 5, maxTarget: 8, restSeconds: 180 };
 
 function withExercise(changes: object) {
   return {
@@ -35,8 +35,8 @@ describe('parseRoutine', () => {
         'Day 1, exercise 2: Rest must be a whole number from 0 to 900',
       ],
       [
-        withExercise({ minReps: 10, maxReps: 8 }),
-        'Day 1, exercise 2: Max reps cannot be lower than min reps',
+        withExercise({ minTarget: 10, maxTarget: 8 }),
+        'Day 1, exercise 2: Max cannot be lower than min',
       ],
     ];
 

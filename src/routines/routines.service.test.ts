@@ -24,14 +24,14 @@ const FULL_BODY: RoutineInput = {
     {
       name: 'Day A',
       exercises: [
-        { slug: 'barbell-squat', sets: 3, minReps: 5, maxReps: 8, restSeconds: 180 },
-        { slug: 'pullups', sets: 3, minReps: 6, maxReps: 10, restSeconds: 120 },
-        { slug: 'plank', sets: 2, minReps: 1, maxReps: 1, restSeconds: 60 },
+        { slug: 'barbell-squat', sets: 3, minTarget: 5, maxTarget: 8, restSeconds: 180 },
+        { slug: 'pullups', sets: 3, minTarget: 6, maxTarget: 10, restSeconds: 120 },
+        { slug: 'plank', sets: 2, minTarget: 30, maxTarget: 60, restSeconds: 60 },
       ],
     },
     {
       name: 'Day B',
-      exercises: [{ slug: 'leg-press', sets: 4, minReps: 8, maxReps: 12, restSeconds: 90 }],
+      exercises: [{ slug: 'leg-press', sets: 4, minTarget: 8, maxTarget: 12, restSeconds: 90 }],
     },
   ],
 };
@@ -66,6 +66,10 @@ describe('routines', () => {
     assert.equal(routine?.id, id);
     assert.deepEqual(toInput(routine), FULL_BODY);
     assert.equal(routine.days[0].exercises[0].name, 'Barbell Squat');
+    assert.deepEqual(
+      routine.days[0].exercises.map(exercise => exercise.measure),
+      ['reps', 'reps', 'time'],
+    );
   });
 
   test('getRoutine keeps the order of the days and exercises', async () => {
@@ -86,7 +90,7 @@ describe('routines', () => {
     const input: RoutineInput = {
       name: 'Twice',
       days: [
-        { name: 'Day A', exercises: [squat, { ...squat, sets: 1, minReps: 20, maxReps: 20 }] },
+        { name: 'Day A', exercises: [squat, { ...squat, sets: 1, minTarget: 20, maxTarget: 20 }] },
       ],
     };
 
@@ -183,11 +187,11 @@ function toInput(routine: Routine | undefined): RoutineInput {
     name: routine.name,
     days: routine.days.map(day => ({
       name: day.name,
-      exercises: day.exercises.map(({ slug, sets, minReps, maxReps, restSeconds }) => ({
+      exercises: day.exercises.map(({ slug, sets, minTarget, maxTarget, restSeconds }) => ({
         slug,
         sets,
-        minReps,
-        maxReps,
+        minTarget,
+        maxTarget,
         restSeconds,
       })),
     })),

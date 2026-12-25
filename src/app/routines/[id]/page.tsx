@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import type { RoutineExercise } from '@/routines/routine.types';
+
 import { findRoutine } from '../find-routine';
 import { DeleteRoutineButton } from './delete-routine-button';
 
@@ -35,7 +37,7 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
                   {exercise.name}
                 </Link>
                 <p className="text-neutral-400 text-sm">
-                  {exercise.sets} × {formatReps(exercise)} · {exercise.restSeconds} s rest
+                  {exercise.sets} × {formatTarget(exercise)} · {exercise.restSeconds} s rest
                 </p>
               </li>
             ))}
@@ -54,6 +56,8 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
   );
 }
 
-function formatReps({ minReps, maxReps }: { minReps: number; maxReps: number }): string {
-  return minReps === maxReps ? `${minReps}` : `${minReps}-${maxReps}`;
+function formatTarget({ minTarget, maxTarget, measure }: RoutineExercise): string {
+  const target = minTarget === maxTarget ? `${minTarget}` : `${minTarget}-${maxTarget}`;
+
+  return measure === 'time' ? `${target} s` : target;
 }

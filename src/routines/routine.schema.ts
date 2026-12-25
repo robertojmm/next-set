@@ -18,11 +18,11 @@ const exercise = z
   .object({
     slug: z.string('An exercise is missing').min(1, 'An exercise is missing'),
     sets: wholeNumber('Sets', 1, 20),
-    minReps: wholeNumber('Min reps', 1, 100),
-    maxReps: wholeNumber('Max reps', 1, 100),
+    minTarget: wholeNumber('Min', 1, 600),
+    maxTarget: wholeNumber('Max', 1, 600),
     restSeconds: wholeNumber('Rest', 0, 900),
   })
-  .refine(({ minReps, maxReps }) => maxReps >= minReps, 'Max reps cannot be lower than min reps');
+  .refine(({ minTarget, maxTarget }) => maxTarget >= minTarget, 'Max cannot be lower than min');
 
 const routine: z.ZodType<RoutineInput> = z.object({
   name,
