@@ -18,7 +18,7 @@ pnpm dev        # http://localhost:3000
 
 ## Accounts
 
-Signing up needs an invitation. `pnpm invite` prints a link that works once, for 7 days. It uses the database in `DATABASE_URL`.
+Signing up needs an invitation: a link that works once, for 7 days. `pnpm invite` prints one for the first account, in the database of `DATABASE_URL`. From then on, any member can invite friends from the home page, with up to 3 invitations waiting at a time.
 
 ## On a phone
 

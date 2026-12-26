@@ -93,6 +93,7 @@ export interface InvitationTable {
   expiresAt: Date;
   usedAt: Date | null;
   userId: string | null;
+  invitedBy: string | null;
 }
 
 export type Measure = 'reps' | 'time';

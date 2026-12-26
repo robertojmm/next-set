@@ -4,6 +4,7 @@ import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { getToday } from '@/workouts/workouts.service';
 
+import { InviteFriend } from './invite-friend';
 import { SignOutButton } from './sign-out-button';
 import { startDay, startFree } from './workouts/actions';
 
@@ -65,6 +66,7 @@ export default async function HomePage() {
           </Link>
         ))}
       </nav>
+      <InviteFriend />
       <SignOutButton />
     </main>
   );

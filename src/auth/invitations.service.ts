@@ -4,19 +4,43 @@ import { type Kysely, sql } from 'kysely';
 import type { Database } from '@/database/database.type';
 
 const DAYS_TO_EXPIRE = 7;
+const MAX_WAITING = 3;
 
-export async function createInvitation(db: Kysely<Database>): Promise<string> {
+export async function createInvitation(
+  db: Kysely<Database>,
+  invitedBy: string | null = null,
+): Promise<string> {
   const code = randomBytes(24).toString('base64url');
 
   await db
     .insertInto('invitation')
     .values({
       codeHash: hashCode(code),
+      invitedBy,
       expiresAt: sql<Date>`now() + make_interval(days => ${DAYS_TO_EXPIRE})`,
     })
     .execute();
 
   return code;
+}
+
+export async function createFriendInvitation(
+  db: Kysely<Database>,
+  userId: string,
+): Promise<string | undefined> {
+  return db.transaction().execute(async trx => {
+    await trx.selectFrom('user').select('id').where('id', '=', userId).forUpdate().execute();
+
+    const waiting = await trx
+      .selectFrom('invitation')
+      .select('codeHash')
+      .where('invitedBy', '=', userId)
+      .where('usedAt', 'is', null)
+      .where('expiresAt', '>', sql<Date>`now()`)
+      .execute();
+
+    return waiting.length < MAX_WAITING ? createInvitation(trx, userId) : undefined;
+  });
 }
 
 export async function isInvitationOpen(db: Kysely<Database>, code: string): Promise<boolean> {
