@@ -7,6 +7,7 @@ import { FormError } from '@/components/form';
 import { findAlternatives } from '@/exercises/alternatives';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
 import { useTexts } from '@/i18n/language-provider';
+import { useRest } from '@/rest/rest-provider';
 import { readSet } from '@/workouts/set.schema';
 import type { Workout, WorkoutExercise } from '@/workouts/workout.types';
 import { getWorkoutName } from '@/workouts/workout-name';
@@ -16,10 +17,8 @@ import { DeleteWorkoutButton } from './delete-workout-button';
 import { ExerciseList } from './exercise-list';
 import { ExerciseView } from './exercise-view';
 import { RestNotifications } from './rest-notifications';
-import { RestTimer } from './rest-timer';
 import type { SetRow } from './set-rows';
 import { useOpenExercise } from './use-open-exercise';
-import { useRest } from './use-rest';
 import { useSetRows } from './use-set-rows';
 import { WorkoutHeader } from './workout-header';
 
@@ -59,7 +58,13 @@ export function WorkoutTracker({
     }
 
     const saving = sets.save(exercise, set);
-    rest.changeEnd(exercise.restSeconds > 0 ? Date.now() + exercise.restSeconds * 1000 : null);
+
+    if (exercise.restSeconds > 0) {
+      rest.start(exercise.restSeconds);
+    } else {
+      rest.stop();
+    }
+
     await saving;
   }
 
@@ -100,7 +105,7 @@ export function WorkoutTracker({
   }
 
   function finishWorkout() {
-    rest.changeEnd(null);
+    rest.stop();
     run(() => finish(workout.id), texts.workouts.finishFailed);
   }
 
@@ -181,10 +186,6 @@ export function WorkoutTracker({
           {pushPublicKey && <RestNotifications publicKey={pushPublicKey} />}
           <DeleteWorkoutButton workoutId={workout.id} isOpen />
         </>
-      )}
-
-      {rest.endsAt !== null && (
-        <RestTimer key={rest.endsAt} endsAt={rest.endsAt} onChange={rest.changeEnd} />
       )}
     </>
   );

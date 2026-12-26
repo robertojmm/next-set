@@ -306,6 +306,7 @@ export const en = {
     go: 'Go!',
     close: 'Close',
     skip: 'Skip',
+    goBack: 'To the workout',
   },
   progress: {
     title: 'Your progress',

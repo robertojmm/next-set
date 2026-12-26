@@ -320,6 +320,7 @@ export const es: typeof en = {
     go: '¡Dale!',
     close: 'Cerrar',
     skip: 'Saltar',
+    goBack: 'Al entreno',
   },
   progress: {
     title: 'Tu progreso',

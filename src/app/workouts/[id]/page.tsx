@@ -15,8 +15,6 @@ import { WorkoutHeader } from './workout-header';
 import { WorkoutSummary } from './workout-summary';
 import { WorkoutTracker } from './workout-tracker';
 
-export const maxDuration = 300;
-
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).workouts.title };
 }
@@ -37,7 +35,7 @@ export default async function WorkoutPage({ params }: PageProps<'/workouts/[id]'
   ]);
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-5 p-5 pb-32">
+    <main className="mx-auto flex max-w-md flex-col gap-5 p-5">
       {workout.finishedAt === null ? (
         <WorkoutTracker
           workout={workout}
