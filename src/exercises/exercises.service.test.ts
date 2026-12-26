@@ -29,7 +29,9 @@ describe('exercises', () => {
   });
 
   test('the catalog lists every drawing, and only those that exist', () => {
-    const files = readdirSync('public/exercises').filter(file => file.endsWith('.webp'));
+    const files = readdirSync('public/exercises', { recursive: true, encoding: 'utf8' })
+      .filter(file => file.endsWith('.webp'))
+      .map(file => file.replaceAll('\\', '/'));
 
     assert.deepEqual(catalog.flatMap(exercise => exercise.images).sort(), files.sort());
   });

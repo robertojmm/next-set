@@ -19,7 +19,7 @@
       "Rueda despacio hacia delante, estirando el cuerpo, mientras coges aire. Consejo: baja todo lo que puedas sin tocar el suelo con el cuerpo.",
       "Haz una pausa con el cuerpo estirado y vuelve a la posición inicial mientras sueltas el aire. Consejo: ve despacio y mantén el abdomen apretado en todo momento."
     ],
-    "images": []
+    "images": ["workout-guide/ab-roller-1.webp"]
   },
   {
     "slug": "arnold-dumbbell-press",
@@ -43,7 +43,10 @@
       "Haz una pausa de un segundo arriba y baja las mancuernas girando las palmas hacia ti, hasta la posición inicial, mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "everkinetic/arnold-dumbbell-press-1.webp",
+      "everkinetic/arnold-dumbbell-press-2.webp"
+    ]
   },
   {
     "slug": "barbell-bench-press-medium-grip",
@@ -115,7 +118,7 @@
       "Vuelve a la posición inicial doblando las rodillas e inclinando el torso desde la cintura, siempre con la espalda recta. Cuando los discos tocan el suelo, puedes empezar otra repetición.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/barbell-deadlift-1.webp", "everkinetic/barbell-deadlift-2.webp"]
   },
   {
     "slug": "barbell-glute-bridge",
@@ -135,7 +138,10 @@
       "Empuja con los talones y sube la cadera en vertical. El peso se apoya en la parte alta de la espalda y en los talones.",
       "Sube todo lo que puedas y vuelve a la posición inicial."
     ],
-    "images": []
+    "images": [
+      "workout-guide/barbell-glute-bridge-1.webp",
+      "workout-guide/barbell-glute-bridge-2.webp"
+    ]
   },
   {
     "slug": "barbell-hip-thrust",
@@ -155,7 +161,7 @@
       "Rueda la barra hasta dejarla justo encima de la cadera y apóyate en el banco, con los omóplatos cerca del borde superior.",
       "Empuja con los pies y sube la cadera en vertical. El peso se apoya en los omóplatos y en los pies. Sube todo lo que puedas y vuelve a la posición inicial."
     ],
-    "images": []
+    "images": ["workout-guide/barbell-hip-thrust-1.webp", "workout-guide/barbell-hip-thrust-2.webp"]
   },
   {
     "slug": "barbell-incline-bench-press-medium-grip",
@@ -230,7 +236,7 @@
       "Sube empujando el suelo con los talones y estirando las piernas mientras sueltas el aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/barbell-squat-1.webp", "everkinetic/barbell-squat-2.webp"]
   },
   {
     "slug": "barbell-walking-lunge",
@@ -252,7 +258,10 @@
       "Empuja con el talón del pie adelantado y estira las dos rodillas para subir.",
       "Da un paso con el pie de atrás y repite la zancada con la otra pierna."
     ],
-    "images": []
+    "images": [
+      "everkinetic/barbell-walking-lunge-1.webp",
+      "everkinetic/barbell-walking-lunge-2.webp"
+    ]
   },
   {
     "slug": "bench-dips",
@@ -370,7 +379,7 @@
       "Vuelve despacio a la posición inicial mientras coges aire. Consejo: mantén la tensión en el abdomen y no pongas tanto peso que el trabajo lo haga la zona lumbar.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["workout-guide/cable-crunch-1.webp"]
   },
   {
     "slug": "cable-rope-overhead-triceps-extension",
@@ -394,7 +403,10 @@
       "Vuelve a la posición inicial contrayendo los tríceps mientras sueltas el aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "workout-guide/cable-rope-overhead-triceps-extension-1.webp",
+      "workout-guide/cable-rope-overhead-triceps-extension-2.webp"
+    ]
   },
   {
     "slug": "cable-seated-lateral-raise",
@@ -446,7 +458,10 @@
       "Vuelve despacio a la posición inicial mientras coges aire, hasta estirar los gemelos.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "everkinetic/calf-press-on-the-leg-press-machine-1.webp",
+      "everkinetic/calf-press-on-the-leg-press-machine-2.webp"
+    ]
   },
   {
     "slug": "chin-up",
@@ -520,7 +535,10 @@
       "Aguanta un segundo juntando los omóplatos y sube la barra despacio hasta estirar los brazos y los dorsales, mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "everkinetic/close-grip-front-lat-pulldown-1.webp",
+      "everkinetic/close-grip-front-lat-pulldown-2.webp"
+    ]
   },
   {
     "slug": "concentration-curls",
@@ -544,7 +562,7 @@
       "Baja la mancuerna con control hasta la posición inicial.",
       "Completa las repeticiones y repite con el brazo izquierdo."
     ],
-    "images": []
+    "images": ["everkinetic/concentration-curls-1.webp", "everkinetic/concentration-curls-2.webp"]
   },
   {
     "slug": "crunches",
@@ -598,7 +616,7 @@
       "Sin perder la tensión, vuelve con la pierna a la posición inicial.",
       "Repite con el otro lado y sigue alternando hasta completar la serie."
     ],
-    "images": []
+    "images": ["workout-guide/dead-bug-1.webp", "workout-guide/dead-bug-2.webp"]
   },
   {
     "slug": "dips-chest-version",
@@ -620,7 +638,7 @@
       "Sube con la fuerza del pecho hasta la posición inicial mientras sueltas el aire. Consejo: aprieta el pecho un segundo arriba.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/dips-chest-version-1.webp", "everkinetic/dips-chest-version-2.webp"]
   },
   {
     "slug": "dips-triceps-version",
@@ -642,7 +660,10 @@
       "Suelta el aire y empuja con los tríceps hasta la posición inicial.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "workout-guide/dips-triceps-version-1.webp",
+      "workout-guide/dips-triceps-version-2.webp"
+    ]
   },
   {
     "slug": "dumbbell-bench-press",
@@ -712,7 +733,7 @@
       "Vuelve a la posición inicial por el mismo arco, apretando el pecho mientras sueltas el aire.",
       "Aguanta un segundo y repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/dumbbell-flyes-1.webp", "everkinetic/dumbbell-flyes-2.webp"]
   },
   {
     "slug": "dumbbell-lunges",
@@ -806,7 +827,7 @@
       "Coge aire y baja la barra despacio hasta la posición inicial.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["workout-guide/ez-bar-curl-1.webp", "workout-guide/ez-bar-curl-2.webp"]
   },
   {
     "slug": "ez-bar-skullcrusher",
@@ -828,7 +849,7 @@
       "Estira los codos para volver a la posición inicial mientras sueltas el aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/ez-bar-skullcrusher-1.webp", "everkinetic/ez-bar-skullcrusher-2.webp"]
   },
   {
     "slug": "face-pull",
@@ -844,7 +865,7 @@
     "instructionsEs": [
       "De cara a una polea alta con una cuerda o dos asas, tira del peso directamente hacia la cara separando las manos. Mantén los brazos paralelos al suelo."
     ],
-    "images": []
+    "images": ["workout-guide/face-pull-1.webp", "workout-guide/face-pull-2.webp"]
   },
   {
     "slug": "front-dumbbell-raise",
@@ -866,7 +887,7 @@
       "Baja la mancuerna despacio mientras subes la derecha.",
       "Sigue alternando hasta completar las repeticiones con cada brazo."
     ],
-    "images": []
+    "images": ["everkinetic/front-dumbbell-raise-1.webp", "everkinetic/front-dumbbell-raise-2.webp"]
   },
   {
     "slug": "front-squat-clean-grip",
@@ -908,7 +929,7 @@
       "Baja entre las piernas hasta que los isquios toquen los gemelos, con el pecho y la cabeza altos y la espalda recta.",
       "Abajo, haz una pausa y usa los codos para empujar las rodillas hacia fuera. Vuelve a la posición inicial y haz entre 10 y 20 repeticiones."
     ],
-    "images": []
+    "images": ["workout-guide/goblet-squat-1.webp", "workout-guide/goblet-squat-2.webp"]
   },
   {
     "slug": "good-morning",
@@ -956,7 +977,7 @@
       "Sube empujando sobre todo con los talones mientras sueltas el aire, hasta la posición inicial.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/hack-squat-1.webp", "everkinetic/hack-squat-2.webp"]
   },
   {
     "slug": "hammer-curls",
@@ -1002,7 +1023,7 @@
       "Vuelve despacio a la posición inicial mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["workout-guide/hanging-leg-raise-1.webp", "workout-guide/hanging-leg-raise-2.webp"]
   },
   {
     "slug": "hyperextensions-back-extensions",
@@ -1050,7 +1071,10 @@
       "Baja las mancuernas despacio hasta la posición inicial mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "everkinetic/incline-dumbbell-curl-1.webp",
+      "everkinetic/incline-dumbbell-curl-2.webp"
+    ]
   },
   {
     "slug": "incline-dumbbell-press",
@@ -1100,7 +1124,7 @@
       "Baja el peso despacio mientras coges aire, sin pasar de los 90 grados.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/leg-extensions-1.webp", "everkinetic/leg-extensions-2.webp"]
   },
   {
     "slug": "leg-press",
@@ -1124,7 +1148,7 @@
       "Empuja sobre todo con los talones, usando los cuádriceps, hasta la posición inicial mientras sueltas el aire.",
       "Repite hasta completar las repeticiones y, al terminar, pon bien los seguros para que la plataforma no pueda caerte encima."
     ],
-    "images": []
+    "images": ["everkinetic/leg-press-1.webp", "everkinetic/leg-press-2.webp"]
   },
   {
     "slug": "lying-leg-curls",
@@ -1174,7 +1198,7 @@
       "Repite hasta completar las repeticiones.",
       "Al terminar, pisa otra vez la palanca y deja las asas despacio en su sitio."
     ],
-    "images": []
+    "images": ["everkinetic/machine-bench-press-1.webp", "everkinetic/machine-bench-press-2.webp"]
   },
   {
     "slug": "machine-shoulder-military-press",
@@ -1198,7 +1222,10 @@
       "Baja las asas despacio hasta la posición inicial mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "everkinetic/machine-shoulder-military-press-1.webp",
+      "everkinetic/machine-shoulder-military-press-2.webp"
+    ]
   },
   {
     "slug": "one-arm-dumbbell-row",
@@ -1226,7 +1253,10 @@
       "Repite hasta completar las repeticiones.",
       "Cambia de lado y repite con el otro brazo."
     ],
-    "images": []
+    "images": [
+      "workout-guide/one-arm-dumbbell-row-1.webp",
+      "workout-guide/one-arm-dumbbell-row-2.webp"
+    ]
   },
   {
     "slug": "one-legged-cable-kickback",
@@ -1252,7 +1282,10 @@
       "Repite hasta completar las repeticiones.",
       "Cambia de pierna y repite."
     ],
-    "images": []
+    "images": [
+      "everkinetic/one-legged-cable-kickback-1.webp",
+      "everkinetic/one-legged-cable-kickback-2.webp"
+    ]
   },
   {
     "slug": "pallof-press",
@@ -1278,7 +1311,7 @@
       "Aguanta varios segundos antes de volver a la posición inicial.",
       "Al terminar la serie, repite mirando hacia el otro lado."
     ],
-    "images": []
+    "images": ["workout-guide/pallof-press-1.webp", "workout-guide/pallof-press-2.webp"]
   },
   {
     "slug": "palms-up-barbell-wrist-curl-over-a-bench",
@@ -1324,7 +1357,7 @@
       "Colócate boca abajo, apoyando el peso en las puntas de los pies y los antebrazos, con los codos justo debajo de los hombros.",
       "Mantén el cuerpo recto y aguanta todo el tiempo que puedas. Para hacerlo más difícil, levanta un brazo o una pierna."
     ],
-    "images": []
+    "images": ["workout-guide/plank-1.webp"]
   },
   {
     "slug": "preacher-curl",
@@ -1372,7 +1405,7 @@
       "Aguanta un segundo y baja despacio mientras coges aire, hasta estirar los brazos y los dorsales.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/pullups-1.webp", "everkinetic/pullups-2.webp"]
   },
   {
     "slug": "pushups",
@@ -1394,7 +1427,7 @@
       "Suelta el aire y empuja hasta la posición inicial, apretando el pecho.",
       "Haz una breve pausa arriba y vuelve a bajar, tantas veces como necesites."
     ],
-    "images": []
+    "images": ["everkinetic/pushups-1.webp", "everkinetic/pushups-2.webp"]
   },
   {
     "slug": "reverse-machine-flyes",
@@ -1440,7 +1473,7 @@
       "Cuando estés de pie del todo, baja la barra llevando la cadera hacia atrás y doblando las rodillas solo un poco, a diferencia de la sentadilla. Consejo: coge aire antes de bajar, mantén el pecho alto y suéltalo al completar el movimiento.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/romanian-deadlift-1.webp", "everkinetic/romanian-deadlift-2.webp"]
   },
   {
     "slug": "russian-twist",
@@ -1464,7 +1497,7 @@
       "Aguanta un segundo y vuelve a la posición inicial. Haz lo mismo hacia el otro lado.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["workout-guide/russian-twist-1.webp", "workout-guide/russian-twist-2.webp"]
   },
   {
     "slug": "seated-bent-over-rear-delt-raise",
@@ -1540,7 +1573,7 @@
       "Súbelos todo lo que puedas contrayendo los gemelos mientras sueltas el aire. Aguanta un segundo arriba.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/seated-calf-raise-1.webp", "everkinetic/seated-calf-raise-2.webp"]
   },
   {
     "slug": "seated-leg-curl",
@@ -1586,7 +1619,7 @@
       "Sube la cadera hasta que el cuerpo forme una línea recta y aguanta sin dejarla caer ni girar el tronco.",
       "Baja la cadera con control y repite con el otro lado."
     ],
-    "images": []
+    "images": ["everkinetic/side-bridge-1.webp", "everkinetic/side-bridge-2.webp"]
   },
   {
     "slug": "side-lateral-raise",
@@ -1630,7 +1663,10 @@
       "Baja el cuerpo doblando la rodilla y la cadera, con buena postura y la rodilla de delante en línea con el pie.",
       "Abajo, empuja con el talón y estira la rodilla y la cadera hasta la posición inicial."
     ],
-    "images": []
+    "images": [
+      "workout-guide/split-squat-with-dumbbells-1.webp",
+      "workout-guide/split-squat-with-dumbbells-2.webp"
+    ]
   },
   {
     "slug": "standing-biceps-cable-curl",
@@ -1676,7 +1712,10 @@
       "Baja los talones despacio mientras coges aire, hasta estirar los gemelos.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "workout-guide/standing-calf-raises-1.webp",
+      "workout-guide/standing-calf-raises-2.webp"
+    ]
   },
   {
     "slug": "standing-military-press",
@@ -1702,7 +1741,10 @@
       "Súbela hasta la posición inicial mientras sueltas el aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "workout-guide/standing-military-press-1.webp",
+      "workout-guide/standing-military-press-2.webp"
+    ]
   },
   {
     "slug": "straight-arm-pulldown",
@@ -1726,7 +1768,10 @@
       "Vuelve a la posición inicial con los brazos rectos mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "everkinetic/straight-arm-pulldown-1.webp",
+      "everkinetic/straight-arm-pulldown-2.webp"
+    ]
   },
   {
     "slug": "sumo-deadlift",
@@ -1756,7 +1801,7 @@
       "Cuando la barra pase de las rodillas, échate hacia atrás y lleva la cadera hacia la barra, juntando los omóplatos.",
       "Devuelve la barra al suelo doblando la cadera y controlando la bajada."
     ],
-    "images": []
+    "images": ["workout-guide/sumo-deadlift-1.webp", "workout-guide/sumo-deadlift-2.webp"]
   },
   {
     "slug": "t-bar-row-with-handle",
@@ -1780,7 +1825,10 @@
       "Tira del peso hacia la parte alta del abdomen, juntando los omóplatos y doblando los codos. No des tirones ni cojas impulso.",
       "Tras una breve pausa, vuelve a la posición inicial."
     ],
-    "images": []
+    "images": [
+      "everkinetic/t-bar-row-with-handle-1.webp",
+      "everkinetic/t-bar-row-with-handle-2.webp"
+    ]
   },
   {
     "slug": "thigh-abductor",
@@ -1802,7 +1850,7 @@
       "Aguanta un segundo y vuelve a la posición inicial mientras coges aire. Consejo: no muevas el torso, para no hacerte daño.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/thigh-abductor-1.webp", "everkinetic/thigh-abductor-2.webp"]
   },
   {
     "slug": "thigh-adductor",
@@ -1824,7 +1872,7 @@
       "Aguanta un segundo y vuelve a la posición inicial mientras coges aire. Consejo: no muevas el torso ni des tirones, para no hacerte daño.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["everkinetic/thigh-adductor-1.webp", "everkinetic/thigh-adductor-2.webp"]
   },
   {
     "slug": "triceps-pushdown",
@@ -1848,7 +1896,7 @@
       "Aguanta un segundo y sube la barra despacio hasta la posición inicial mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": ["workout-guide/triceps-pushdown-1.webp", "workout-guide/triceps-pushdown-2.webp"]
   },
   {
     "slug": "triceps-pushdown-rope-attachment",
@@ -1872,7 +1920,10 @@
       "Aguanta un segundo y sube la cuerda despacio hasta la posición inicial mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "workout-guide/triceps-pushdown-rope-attachment-1.webp",
+      "workout-guide/triceps-pushdown-rope-attachment-2.webp"
+    ]
   },
   {
     "slug": "wide-grip-lat-pulldown",
@@ -1898,6 +1949,9 @@
       "Aguanta un segundo juntando los omóplatos y sube la barra despacio hasta estirar los brazos y los dorsales, mientras coges aire.",
       "Repite hasta completar las repeticiones."
     ],
-    "images": []
+    "images": [
+      "workout-guide/wide-grip-lat-pulldown-1.webp",
+      "workout-guide/wide-grip-lat-pulldown-2.webp"
+    ]
   }
 ]

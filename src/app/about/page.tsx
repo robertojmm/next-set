@@ -4,7 +4,9 @@ import type { ReactNode } from 'react';
 
 import { requireUser } from '@/auth/session';
 import { AppVersion } from '@/components/app-version';
+import { DrawingCredit } from '@/components/drawing-credit';
 import { PageHeader } from '@/components/page-header';
+import { DRAWING_SOURCES } from '@/exercises/drawing-source';
 import { getTexts } from '@/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const user = await requireUser();
-  const { about: texts, account, exercises, more } = await getTexts();
+  const { about: texts, account, more } = await getTexts();
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-5">
@@ -50,15 +52,11 @@ export default async function AboutPage() {
           </ExternalLink>
           , {texts.publicDomain}
         </p>
-        <p>
-          {exercises.drawingsBy}{' '}
-          <ExternalLink href="https://github.com/everkinetic/data">Everkinetic</ExternalLink>,{' '}
-          {exercises.via} <ExternalLink href="https://wger.de">wger</ExternalLink>,{' '}
-          {exercises.resized} ·{' '}
-          <ExternalLink href="https://creativecommons.org/licenses/by-sa/3.0/">
-            CC BY-SA 3.0
-          </ExternalLink>
-        </p>
+        {DRAWING_SOURCES.map(source => (
+          <p key={source}>
+            <DrawingCredit source={source} />
+          </p>
+        ))}
       </Card>
 
       <div className="text-center">

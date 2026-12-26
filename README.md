@@ -55,7 +55,7 @@
 - **Workouts** in any order: pick an exercise, tick each set, add or remove sets, and add, remove or swap exercises on the go without changing the routine. The weights and repetitions of the last time are already filled in.
 - **Rest timer** that starts with each set, and can notify the phone when the rest ends, even locked or with the app closed.
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
-- **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
+- **80 exercises** with their muscles, equipment and instructions, 75 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
 - **Discarded exercises.** Whoever cannot do an exercise, or has no machine for it, discards it. It is no longer offered in new routines or in the prompt for the AI, and the routines that have it propose others for the same muscle.
 - **History** of every workout, to download as CSV for a spreadsheet, or as JSON together with the routines.
 - **In English and Spanish**, exercises and their instructions included.
@@ -185,7 +185,11 @@ A function waits for each rest to end and then sends its notification. It can ru
 
 The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here. The Spanish texts are a translation made for this app.
 
-The drawings in `public/exercises`, also seen in a screenshot, are by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They have been resized and converted to WebP, and keep that license.
+The drawings in `public/exercises`, also seen in a screenshot, are not covered by the license of the code. They have been cropped, resized and converted to WebP, and keep their own licenses:
+
+- In `everkinetic/`, by [Everkinetic](https://github.com/everkinetic/data), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- In `workout-guide/`, by [Bryl Lim](https://bryllim.com) for [Workout Guide](https://github.com/bryllim/workout-guide), based on those of Everkinetic, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They have also been recolored.
+- The rest, by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## License
 

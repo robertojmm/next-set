@@ -5,8 +5,10 @@ import { notFound } from 'next/navigation';
 import { cache } from 'react';
 
 import { requireUser } from '@/auth/session';
+import { DrawingCredit } from '@/components/drawing-credit';
 import { getDatabase } from '@/database/connection';
 import { listDiscarded } from '@/exercises/discarded.service';
+import { getDrawingSource } from '@/exercises/drawing-source';
 import { getExerciseBySlug } from '@/exercises/exercises.service';
 import { getLanguage, getTexts } from '@/i18n/server';
 import { listRoutinesWith } from '@/routines/routines.service';
@@ -69,18 +71,7 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
             ))}
           </div>
           <figcaption className="text-neutral-500 text-xs">
-            {texts.drawingsBy}{' '}
-            <a href="https://github.com/everkinetic/data" className="underline">
-              Everkinetic
-            </a>
-            , {texts.via}{' '}
-            <a href="https://wger.de" className="underline">
-              wger
-            </a>
-            , {texts.resized} ·{' '}
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">
-              CC BY-SA 3.0
-            </a>
+            <DrawingCredit source={getDrawingSource(exercise.images[0])} />
           </figcaption>
         </figure>
       )}
