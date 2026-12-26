@@ -25,10 +25,14 @@
 
 <table align="center">
   <tr>
-    <td><img src="screenshots/sets.webp" alt="The sets of an exercise, with what was lifted the last time and the rest timer" width="200" /></td>
-    <td><img src="screenshots/workout.webp" alt="A workout, with its exercises and how many sets of each are done" width="200" /></td>
-    <td><img src="screenshots/exercise.webp" alt="How to do an exercise, with drawings, muscles and instructions" width="200" /></td>
-    <td><img src="screenshots/trainer.webp" alt="The questions that make the prompt for an AI to design a routine" width="200" /></td>
+    <td><img src="screenshots/sets.webp" alt="The sets of an exercise, with what was lifted the last time and the rest timer" width="230" /></td>
+    <td><img src="screenshots/raise.webp" alt="An exercise that offers to add weight, as every set reached its highest target the last time" width="230" /></td>
+    <td><img src="screenshots/progress.webp" alt="The progress of an exercise, with its best set and the charts of weight and repetitions" width="230" /></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/workout.webp" alt="A workout, with its exercises and how many sets of each are done" width="230" /></td>
+    <td><img src="screenshots/exercise.webp" alt="An exercise, with drawings, muscles and equipment" width="230" /></td>
+    <td><img src="screenshots/trainer.webp" alt="The questions that make the prompt for an AI to design a routine" width="230" /></td>
   </tr>
 </table>
 
@@ -53,7 +57,7 @@
 
 - **Routines** with as many days as wanted. The home page proposes the day that comes next, and a free workout is always one tap away.
 - **Workouts** in any order: pick an exercise, tick each set, add or remove sets, and add, remove or swap exercises on the go without changing the routine. The weights and repetitions of the last time are already filled in, and when every set reached its highest target, it offers to add weight.
-- **Rest timer** that starts with each set, stays in sight on every page, beeps when the rest is over, and can notify the phone when the rest ends, even locked or with the app closed.
+- **Rest timer** that starts with each set, stays in sight on every page and beeps at the end. It can also notify the phone, even locked or with the app closed.
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 75 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
 - **Progress** of each exercise: the best set ever, and a chart of the heaviest one of each workout.
@@ -77,18 +81,20 @@
 - **A workout copies the plan when it starts.** Changing or deleting a routine later never alters the workouts already done.
 - **One open workout per user**, guaranteed by a [partial unique index](src/database/migrations/006_workouts.ts) and not only by the code.
 - **Functions instead of layers.** The services are plain functions that receive the database. For an app of this size, a hexagonal architecture would be more code than logic.
-- **No API of its own.** Pages read the database in server components and write through server actions, which check the session and validate what they receive.
+- **No API of its own.** Pages read the database in server components and write through server actions, which check the session and validate what they receive. The only endpoints are those of Better Auth and the [download of the data](src/app/account/download/%5Bformat%5D/route.ts), as a browser needs a url to save a file.
 - **No email.** Accounts only need a username and a password. Whoever forgets the password sets a new one with a recovery code, which works once and gives another.
-
-- **The language is in a cookie, not in the URL.** Every page but the sign-in is private, so there is nothing for a search engine to index, and links work for everybody. Until one is chosen, it is that of the browser.
+- **The language is in a cookie, not in the URL.** The pages with content are private, so there is nothing for a search engine to index, and links work for everybody. Until one is chosen, it is that of the browser.
 - **Texts without a library.** Each language is a [typed object](src/i18n/en.ts), with functions for plurals and values. A missing translation does not compile.
+- **Progress is what was lifted, not a formula.** The [chart](src/app/exercises/%5Bslug%5D/progress-chart.tsx) shows the heaviest set of each workout, with weight and repetitions apart, instead of an estimated strength. It is plain SVG, with no library.
+- **The app proposes, the user decides.** Adding weight takes a tap, and [discarding an exercise](src/exercises/discarded.service.ts) marks it in the routines that have it, but never removes it from them.
 
 ## Privacy and security
 
 - Signing up needs an invitation, except for the demos, and every page needs a session, other than those to sign in, sign up and recover the account.
 - Every query on routines and workouts is limited to their owner.
 - Only a SHA-256 hash of each invitation and recovery code is kept, so neither can be read from the database.
-- Recovering an account closes all its sessions, in the [same transaction](src/auth/recovery.service.ts) that uses up the code. Attempts are limited to 10 every 15 minutes from the same IP address.
+- Recovering an account closes all its sessions, in the [same transaction](src/auth/recovery.service.ts) that uses up the code.
+- Attempts to recover an account, and those to change the password or delete the account, are limited to 10 every 15 minutes from the same IP address. Signing in is limited too.
 - Neither the IP address nor the browser of each session is stored with it. To limit repeated attempts, only a [keyed hash](src/auth/visitor-limit.ts) of the IP address is kept, for a day at most.
 - Members can change their password, which closes their other sessions, download their data, and delete their account with everything in it. An [About page](src/app/about/page.tsx) tells them what is kept.
 - Notifications carry no data: they only say that the rest is over. The server only sends them to the [push services of the browsers](src/notifications/push-endpoint.ts).
@@ -178,7 +184,9 @@ Migrations do not run on their own. With `DATABASE_URL` and `APP_URL` of product
 pnpm exec tsx --env-file=.env.prod src/database/migrate.ts
 ```
 
-The first time, load the catalog and make the first invitation in the same way, with `src/exercises/seed.ts` and `src/auth/invite.ts`. Load it again whenever `catalog.json` changes: it updates the exercises and keeps the workouts.
+The first time, load the catalog and make the first invitation in the same way, with `src/exercises/seed.ts` and `src/auth/invite.ts`.
+
+Load the catalog again whenever `catalog.json` changes. Do it once the new version is deployed, unlike the migrations, as the drawings it refers to come with the code. It updates the exercises and keeps the workouts.
 
 A function waits for each rest to end and then sends its notification. It can run for up to 5 minutes, so rests longer than 4 minutes and 45 seconds do not notify.
 
@@ -186,11 +194,11 @@ A function waits for each rest to end and then sends its notification. It can ru
 
 The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here. The Spanish texts are a translation made for this app.
 
-The drawings in `public/exercises`, also seen in a screenshot, are not covered by the license of the code. They have been cropped, resized and converted to WebP, and keep their own licenses:
+The drawings in `public/exercises`, also seen in the screenshots, are not covered by the license of the code. They have been cropped, resized and converted to WebP, and keep their own licenses:
 
 - In `everkinetic/`, by [Everkinetic](https://github.com/everkinetic/data), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - In `workout-guide/`, by [Bryl Lim](https://bryllim.com) for [Workout Guide](https://github.com/bryllim/workout-guide), based on those of Everkinetic, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They have also been recolored.
-- The rest, by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Outside those folders, by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## License
 
