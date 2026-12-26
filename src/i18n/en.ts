@@ -33,11 +33,41 @@ export const en = {
     routines: 'My routines',
     getRecoveryCode: 'Get your recovery code',
     whyRecoveryCode: 'Without it, you cannot get back in if you forget your password.',
+  },
+  more: {
+    title: 'More',
+    demoNotice: 'This is a demo. It deletes itself after 24 hours, with everything in it.',
     signOut: 'Sign out',
     leaveDemo: 'Leave the demo',
   },
+  account: {
+    title: 'Account',
+    changePassword: 'Change password',
+    currentPassword: 'Current password',
+    newPassword: 'New password',
+    newPasswordHint: 'At least 8 characters. It signs you out of your other devices.',
+    savePassword: 'Save password',
+    passwordChanged: 'Password changed. You are signed out of your other devices.',
+    forgotCurrent: 'Forgot the current one? Sign out and set another with your recovery code.',
+    whyCode: 'It is the only way back in if you forget your password.',
+    delete: 'Delete account',
+    whatIsDeleted: 'Your routines and your workouts are deleted. This cannot be undone.',
+    deleteMine: 'Delete my account',
+    deleteWarning:
+      'Your user, your routines and all your workouts will be deleted for good. This cannot be undone.',
+    passwordToConfirm: 'Type your password to confirm',
+    deleteForGood: 'Delete for good',
+    problems: {
+      wrongPassword: 'That is not your password.',
+      busy: 'Too many attempts. Wait 15 minutes and try again.',
+    },
+  },
   invite: {
     button: 'Invite a friend',
+    about:
+      'Make a link for somebody to create an account. Each link is good for one account and lasts 7 days.',
+    limit: 'You can have up to 3 invitations waiting at a time.',
+    create: 'Create a link',
     tooMany:
       'You already have 3 invitations waiting. Each one is freed when it is used, or after 7 days.',
     failed: 'The invitation could not be created. Try again.',

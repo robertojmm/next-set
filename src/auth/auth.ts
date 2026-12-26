@@ -8,6 +8,8 @@ import { getDatabase } from '@/database/connection';
 import type { Database } from '@/database/database.type';
 import { requireEnv } from '@/env';
 
+import { isWithinLimit } from './visitor-limit';
+
 const ONE_DAY = 60 * 60 * 24;
 
 export function createAuth({
@@ -26,7 +28,18 @@ export function createAuth({
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
     disabledPaths: ['/sign-up/email', '/sign-in/email', '/is-username-available'],
     user: { additionalFields: { isDemo: { type: 'boolean', input: false, defaultValue: false } } },
-    rateLimit: { storage: 'database', modelName: 'rate_limit' },
+    rateLimit: {
+      customStorage: {
+        consume: async (key, { window, max }) => ({
+          allowed: await isWithinLimit(
+            db,
+            { ip: key, secret },
+            { name: `auth-${window}`, max, windowMs: window * 1000 },
+          ),
+          retryAfter: null,
+        }),
+      },
+    },
     session: { expiresIn: 90 * ONE_DAY, updateAge: ONE_DAY },
     advanced: {
       ipAddress: { ipAddressHeaders: ['x-real-ip', 'x-forwarded-for'] },

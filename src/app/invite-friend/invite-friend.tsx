@@ -52,17 +52,19 @@ export function InviteFriend() {
 
   if (!link) {
     return (
-      <div className="flex flex-col gap-2">
+      <>
+        <p className="text-neutral-300">{texts.invite.about}</p>
+        <p className="text-neutral-400 text-sm">{texts.invite.limit}</p>
         <button
           type="button"
           onClick={invite}
           disabled={isPending}
-          className="cursor-pointer p-2 text-lime-400 text-sm disabled:opacity-40"
+          className="h-12 cursor-pointer rounded-xl bg-lime-400 font-semibold text-neutral-950 disabled:opacity-60"
         >
-          {texts.invite.button}
+          {texts.invite.create}
         </button>
         <FormError>{problem}</FormError>
-      </div>
+      </>
     );
   }
 

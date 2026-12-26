@@ -14,6 +14,7 @@ const MAIN_BUTTON =
 
 export function NewCode({ username, hasCode }: { username: string; hasCode: boolean }) {
   const { back, recovery: texts } = useTexts();
+  const returnTo = hasCode ? '/account' : '/';
   const [code, setCode] = useState<string | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -33,7 +34,7 @@ export function NewCode({ username, hasCode }: { username: string; hasCode: bool
     return (
       <>
         <RecoveryCodePanel code={code} username={username} />
-        <Link href="/" className={MAIN_BUTTON}>
+        <Link href={returnTo} className={MAIN_BUTTON}>
           {texts.saved}
         </Link>
       </>
@@ -46,7 +47,7 @@ export function NewCode({ username, hasCode }: { username: string; hasCode: bool
         {hasCode ? texts.replace : texts.create}
       </button>
       <FormError>{hasFailed && texts.createFailed}</FormError>
-      <Link href="/" className="p-2 text-center text-neutral-400 text-sm">
+      <Link href={returnTo} className="p-2 text-center text-neutral-400 text-sm">
         {hasCode ? back : texts.notNow}
       </Link>
     </>

@@ -2,17 +2,11 @@ import Link from 'next/link';
 
 import { findRecoveryCodeDate } from '@/auth/recovery.service';
 import { requireUser } from '@/auth/session';
-import { AppVersion } from '@/components/app-version';
 import { getDatabase } from '@/database/connection';
-import { LanguagePicker } from '@/i18n/language-picker';
 import { getTexts } from '@/i18n/server';
-import { getPushPublicKey } from '@/notifications/push';
 import { getWorkoutName } from '@/workouts/workout-name';
 import { getToday } from '@/workouts/workouts.service';
 
-import { InviteFriend } from './invite-friend';
-import { SignOutButton } from './sign-out-button';
-import { TestNotification } from './test-notification';
 import { startDay, startFree } from './workouts/actions';
 
 export default async function HomePage() {
@@ -27,12 +21,11 @@ export default async function HomePage() {
     { href: '/routines', label: texts.home.routines },
     { href: '/workouts', label: texts.workouts.history },
     { href: '/exercises', label: texts.exercises.title },
+    { href: '/more', label: texts.more.title },
   ];
 
   return (
-    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 py-20">
-      <LanguagePicker />
-      {!user.isDemo && <TestNotification publicKey={getPushPublicKey()} />}
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
       <h1 className="font-bold text-3xl">
         {texts.home.greeting(user.displayUsername ?? user.name)}
       </h1>
@@ -78,7 +71,7 @@ export default async function HomePage() {
         </form>
       )}
 
-      <nav className="grid grid-cols-3 gap-2">
+      <nav className="grid grid-cols-2 gap-2">
         {links.map(({ href, label }) => (
           <Link
             key={href}
@@ -95,14 +88,6 @@ export default async function HomePage() {
           <span className="block text-neutral-400">{texts.home.whyRecoveryCode}</span>
         </Link>
       )}
-      {!user.isDemo && <InviteFriend />}
-      {recoveryCodeDate && (
-        <Link href="/recovery-code" className="p-2 text-center text-neutral-400 text-sm">
-          {texts.recovery.code}
-        </Link>
-      )}
-      <SignOutButton label={user.isDemo ? texts.home.leaveDemo : texts.home.signOut} />
-      <AppVersion />
     </main>
   );
 }

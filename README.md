@@ -87,7 +87,8 @@
 - Every query on routines and workouts is limited to their owner.
 - Only a SHA-256 hash of each invitation and recovery code is kept, so neither can be read from the database.
 - Recovering an account closes all its sessions, in the [same transaction](src/auth/recovery.service.ts) that uses up the code. Attempts are limited to 10 every 15 minutes from the same IP address.
-- Neither the IP address nor the browser of each session is stored with it.
+- Neither the IP address nor the browser of each session is stored with it. To limit repeated attempts, only a [keyed hash](src/auth/visitor-limit.ts) of the IP address is kept, for a day at most.
+- Members can change their password, which closes their other sessions, and delete their account with everything in it.
 - Notifications carry no data: they only say that the rest is over. The server only sends them to the [push services of the browsers](src/notifications/push-endpoint.ts).
 
 ## Stack
@@ -134,7 +135,7 @@ pnpm build
 
 ## Accounts
 
-An invitation is a link that creates one account and lasts 7 days. `pnpm invite` prints one, for the first account. From then on, any member can invite friends from the home page, with up to 3 invitations waiting at a time.
+An invitation is a link that creates one account and lasts 7 days. `pnpm invite` prints one, for the first account. From then on, any member can invite friends from the More page, with up to 3 invitations waiting at a time.
 
 ### Demo accounts
 
@@ -153,7 +154,7 @@ Migrations are in `src/database/migrations`, listed in its `index.ts`, and are r
 
 ## Versioning
 
-Before every push, raise the minor version with `pnpm version:minor`, or the patch version with `pnpm version:patch`. The app shows it on the home and sign-in pages.
+Before every push, raise the minor version with `pnpm version:minor`, or the patch version with `pnpm version:patch`. The app shows it on the More and sign-in pages.
 
 ## Deployment (Vercel)
 

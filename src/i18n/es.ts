@@ -35,11 +35,41 @@ export const es: typeof en = {
     routines: 'Mis rutinas',
     getRecoveryCode: 'Crea tu código de recuperación',
     whyRecoveryCode: 'Sin él no podrás volver a entrar si olvidas la contraseña.',
+  },
+  more: {
+    title: 'Más',
+    demoNotice: 'Estás en una demo. Se borra sola a las 24 horas, con todo lo que contiene.',
     signOut: 'Cerrar sesión',
     leaveDemo: 'Salir de la demo',
   },
+  account: {
+    title: 'Cuenta',
+    changePassword: 'Cambiar la contraseña',
+    currentPassword: 'Contraseña actual',
+    newPassword: 'Contraseña nueva',
+    newPasswordHint: 'Al menos 8 caracteres. Se cerrará la sesión en tus otros dispositivos.',
+    savePassword: 'Guardar la contraseña',
+    passwordChanged: 'Contraseña cambiada. Se ha cerrado la sesión en tus otros dispositivos.',
+    forgotCurrent: '¿No recuerdas la actual? Cierra sesión y usa tu código de recuperación.',
+    whyCode: 'Es la única forma de volver a entrar si olvidas la contraseña.',
+    delete: 'Borrar la cuenta',
+    whatIsDeleted: 'Se borran tus rutinas y tus entrenos. No se puede deshacer.',
+    deleteMine: 'Borrar mi cuenta',
+    deleteWarning:
+      'Se borrarán para siempre tu usuario, tus rutinas y todos tus entrenos. No se puede deshacer.',
+    passwordToConfirm: 'Escribe tu contraseña para confirmarlo',
+    deleteForGood: 'Borrar para siempre',
+    problems: {
+      wrongPassword: 'Esa no es tu contraseña.',
+      busy: 'Demasiados intentos. Espera 15 minutos y vuelve a probar.',
+    },
+  },
   invite: {
     button: 'Invitar a un amigo',
+    about:
+      'Crea un enlace para que alguien se haga una cuenta. Cada enlace sirve para una sola cuenta y dura 7 días.',
+    limit: 'Puedes tener hasta 3 invitaciones pendientes a la vez.',
+    create: 'Crear un enlace',
     tooMany:
       'Ya tienes 3 invitaciones pendientes. Cada una se libera cuando se usa, o a los 7 días.',
     failed: 'No se ha podido crear la invitación. Inténtalo de nuevo.',

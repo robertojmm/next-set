@@ -3,6 +3,8 @@
 import { useRouter } from 'next/navigation';
 
 import { authClient } from '@/auth/auth-client';
+import { Icon } from '@/components/icon';
+import { MENU_ROW } from '@/components/menu';
 
 export function SignOutButton({ label }: { label: string }) {
   const router = useRouter();
@@ -14,7 +16,12 @@ export function SignOutButton({ label }: { label: string }) {
   }
 
   return (
-    <button type="button" onClick={signOut} className="cursor-pointer p-2 text-neutral-400 text-sm">
+    <button
+      type="button"
+      onClick={signOut}
+      className={`${MENU_ROW} cursor-pointer text-red-400 hover:bg-neutral-800`}
+    >
+      <Icon name="signOut" />
       {label}
     </button>
   );

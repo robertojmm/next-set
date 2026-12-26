@@ -23,14 +23,18 @@ export default async function SignInPage() {
 
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
-      <LanguagePicker />
+      <div className="absolute top-5 left-5">
+        <LanguagePicker />
+      </div>
       <h1 className="font-bold text-3xl">Next Set</h1>
       <SignInForm />
       <Link href="/recover" className="text-center text-neutral-400 text-sm underline">
         {texts.signIn.forgotPassword}
       </Link>
       <DemoButton />
-      <AppVersion />
+      <div className="absolute right-5 bottom-5">
+        <AppVersion />
+      </div>
     </main>
   );
 }

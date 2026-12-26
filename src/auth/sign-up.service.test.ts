@@ -46,7 +46,6 @@ describe('accounts', () => {
     );
 
     assert.ok(expected.includes('user.display_username'));
-    assert.ok(expected.includes('rate_limit.last_request'));
     assert.deepEqual(
       expected.filter(column => !columns.includes(column)),
       [],

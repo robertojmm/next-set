@@ -12,7 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RecoverPage() {
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
-      <LanguagePicker />
+      <div className="absolute top-5 left-5">
+        <LanguagePicker />
+      </div>
       <RecoverForm />
     </main>
   );

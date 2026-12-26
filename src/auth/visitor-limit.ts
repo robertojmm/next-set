@@ -3,6 +3,8 @@ import { type Kysely, sql } from 'kysely';
 
 import type { Database } from '@/database/database.type';
 
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
 export interface Visitor {
   ip: string | null;
   secret: string;
@@ -26,8 +28,15 @@ export async function isWithinLimit(
 
   await db
     .deleteFrom('rateLimit')
-    .where('key', 'like', `${name}:%`)
-    .where('lastRequest', '<=', String(now.getTime() - windowMs))
+    .where(eb =>
+      eb.or([
+        eb('lastRequest', '<=', String(now.getTime() - ONE_DAY_MS)),
+        eb.and([
+          eb('key', 'like', `${name}:%`),
+          eb('lastRequest', '<=', String(now.getTime() - windowMs)),
+        ]),
+      ]),
+    )
     .execute();
 
   const { count } = await db
