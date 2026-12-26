@@ -50,6 +50,7 @@
 - [Database](#database)
 - [Versioning](#versioning)
 - [Deployment (Vercel)](#deployment-vercel)
+- [How it was built](#how-it-was-built)
 - [Credits](#credits)
 - [License](#license)
 
@@ -189,6 +190,14 @@ The first time, load the catalog and make the first invitation in the same way, 
 Load the catalog again whenever `catalog.json` changes. Do it once the new version is deployed, unlike the migrations, as the drawings it refers to come with the code. It updates the exercises and keeps the workouts.
 
 A function waits for each rest to end and then sends its notification. It can run for up to 5 minutes, so rests longer than 4 minutes and 45 seconds do not notify.
+
+## How it was built
+
+I built this project with Claude Code, which wrote most of the code. I decided what to build and how it should behave, and reviewed the work in small steps before each commit.
+
+- **My decisions:** access only by invitation, with members able to invite others; migrations written with Kysely's builder; discarding an exercise when the gym lacks the machine, which routines then take into account.
+- **How changes are checked:** service tests run against PGlite, an in-memory Postgres, and CI runs on every push.
+- **Why this stack:** I work mainly with NestJS, and I wanted to learn Next.js by building something I use.
 
 ## Credits
 
