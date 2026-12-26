@@ -62,6 +62,43 @@ export const en = {
       busy: 'Too many attempts. Wait 15 minutes and try again.',
     },
   },
+  download: {
+    title: 'Your data',
+    about: 'Download your routines and all your workouts.',
+    formats: 'CSV has your workouts, one row per set, to open in Excel. JSON has everything.',
+    beforeDeleting: 'Want to keep your workouts?',
+    first: 'Download them before you go on.',
+    columns: ['Date', 'Routine', 'Workout', 'Exercise', 'Set', 'Weight (kg)', 'Reps', 'Seconds'],
+  },
+  install: {
+    button: 'Install the app',
+    onApple: 'In Safari, tap Share and choose "Add to Home Screen".',
+    fromMenu:
+      'Open the browser menu and choose "Install app" or "Add to Home screen". If you do not see it, you may have it installed already.',
+  },
+  about: {
+    link: 'About and privacy',
+    title: 'About Next Set',
+    summary:
+      'Log your workouts set by set: what comes next, what you lifted last time and when the rest is over.',
+    whatWeKeep: 'What we keep about you',
+    kept: [
+      'Your username, and a hash of your password and of your recovery code. Never the password or the code themselves.',
+      'Your routines and your workouts. No other user can see them.',
+      'The invitations you create, and which one you signed up with.',
+      'If you turn on the notifications, the address to reach your phone.',
+      'A hash of your IP address, for a day at most, to limit repeated attempts.',
+      'A cookie for your session and another for the language.',
+    ],
+    whoElse: 'Who else is involved',
+    hosting:
+      'The app runs on Vercel and its database on Neon, so your data and your visits go through them. Notifications go through the service of your browser, and only say that the rest is over.',
+    noAds: 'We do not ask for your email, and there are no ads or analytics.',
+    yourChoice: 'Download or delete your data whenever you want in',
+    credits: 'Credits',
+    exercisesFrom: 'Exercises from',
+    publicDomain: 'in the public domain. The Spanish translation is our own.',
+  },
   invite: {
     button: 'Invite a friend',
     about:

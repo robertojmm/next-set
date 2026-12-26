@@ -9,6 +9,7 @@ import { LanguagePicker } from '@/i18n/language-picker';
 import { getTexts } from '@/i18n/server';
 import { getPushPublicKey } from '@/notifications/push';
 
+import { InstallButton } from './install-button';
 import { SignOutButton } from './sign-out-button';
 import { TestNotification } from './test-notification';
 
@@ -31,6 +32,7 @@ export default async function MorePage() {
           <MenuLink href="/invite-friend" icon="invite">
             {texts.invite.button}
           </MenuLink>
+          <InstallButton />
         </MenuGroup>
       )}
 
@@ -43,13 +45,16 @@ export default async function MorePage() {
         {!user.isDemo && <TestNotification publicKey={getPushPublicKey()} />}
       </MenuGroup>
 
-      {!user.isDemo && (
-        <MenuGroup>
+      <MenuGroup>
+        {!user.isDemo && (
           <MenuLink href="/account" icon="key">
             {texts.account.title}
           </MenuLink>
-        </MenuGroup>
-      )}
+        )}
+        <MenuLink href="/about" icon="info">
+          {texts.about.link}
+        </MenuLink>
+      </MenuGroup>
 
       <MenuGroup>
         <SignOutButton label={user.isDemo ? texts.more.leaveDemo : texts.more.signOut} />

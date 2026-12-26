@@ -56,11 +56,11 @@
 - **Rest timer** that starts with each set, and can notify the phone when the rest ends, even locked or with the app closed.
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
-- **History** of every workout.
+- **History** of every workout, to download as CSV for a spreadsheet, or as JSON together with the routines.
 - **In English and Spanish**, exercises and their instructions included.
 - **Accounts** by invitation, with a recovery code in case the password is forgotten.
 - **A demo** to try it without an invitation.
-- **Installable** on Android as an app. Opening it needs a connection.
+- **Installable** as an app, from the More page. Opening it needs a connection.
 
 ## Highlights
 
@@ -88,7 +88,7 @@
 - Only a SHA-256 hash of each invitation and recovery code is kept, so neither can be read from the database.
 - Recovering an account closes all its sessions, in the [same transaction](src/auth/recovery.service.ts) that uses up the code. Attempts are limited to 10 every 15 minutes from the same IP address.
 - Neither the IP address nor the browser of each session is stored with it. To limit repeated attempts, only a [keyed hash](src/auth/visitor-limit.ts) of the IP address is kept, for a day at most.
-- Members can change their password, which closes their other sessions, and delete their account with everything in it.
+- Members can change their password, which closes their other sessions, download their data, and delete their account with everything in it. An [About page](src/app/about/page.tsx) tells them what is kept.
 - Notifications carry no data: they only say that the rest is over. The server only sends them to the [push services of the browsers](src/notifications/push-endpoint.ts).
 
 ## Stack

@@ -64,6 +64,53 @@ export const es: typeof en = {
       busy: 'Demasiados intentos. Espera 15 minutos y vuelve a probar.',
     },
   },
+  download: {
+    title: 'Tus datos',
+    about: 'Descarga tus rutinas y todos tus entrenos.',
+    formats:
+      'El CSV lleva tus entrenos, con una fila por serie, para abrirlo en Excel. El JSON lo lleva todo.',
+    beforeDeleting: '¿Quieres conservar tus entrenos?',
+    first: 'Descárgalos antes de seguir.',
+    columns: [
+      'Fecha',
+      'Rutina',
+      'Entreno',
+      'Ejercicio',
+      'Serie',
+      'Peso (kg)',
+      'Repeticiones',
+      'Segundos',
+    ],
+  },
+  install: {
+    button: 'Instalar la app',
+    onApple: 'En Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».',
+    fromMenu:
+      'Abre el menú del navegador y elige «Instalar aplicación» o «Añadir a pantalla de inicio». Si no aparece, puede que ya la tengas instalada.',
+  },
+  about: {
+    link: 'Acerca de y privacidad',
+    title: 'Acerca de Next Set',
+    summary:
+      'Apunta tus entrenos serie a serie: qué toca hoy, cuánto levantaste la última vez y cuándo acaba el descanso.',
+    whatWeKeep: 'Qué guardamos de ti',
+    kept: [
+      'Tu usuario, y una huella de tu contraseña y de tu código de recuperación. Nunca la contraseña ni el código.',
+      'Tus rutinas y tus entrenos. Ningún otro usuario puede verlos.',
+      'Las invitaciones que creas, y con cuál te registraste.',
+      'Si activas las notificaciones, la dirección para avisar a tu móvil.',
+      'Una huella de tu IP, un día como máximo, para frenar los intentos repetidos.',
+      'Una cookie para tu sesión y otra para el idioma.',
+    ],
+    whoElse: 'Quién más interviene',
+    hosting:
+      'La app está alojada en Vercel y su base de datos en Neon, así que tus datos y tus visitas pasan por ellos. Las notificaciones pasan por el servicio de tu navegador, y solo dicen que ha acabado el descanso.',
+    noAds: 'No pedimos tu correo, y no hay publicidad ni analítica.',
+    yourChoice: 'Descarga o borra tus datos cuando quieras en',
+    credits: 'Créditos',
+    exercisesFrom: 'Ejercicios de',
+    publicDomain: 'de dominio público, con traducción propia.',
+  },
   invite: {
     button: 'Invitar a un amigo',
     about:
