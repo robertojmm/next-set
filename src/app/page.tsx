@@ -1,11 +1,14 @@
 import Link from 'next/link';
 
 import { requireUser } from '@/auth/session';
+import { AppVersion } from '@/components/app-version';
 import { getDatabase } from '@/database/connection';
+import { getPushPublicKey } from '@/notifications/push';
 import { getToday } from '@/workouts/workouts.service';
 
 import { InviteFriend } from './invite-friend';
 import { SignOutButton } from './sign-out-button';
+import { TestNotification } from './test-notification';
 import { startDay, startFree } from './workouts/actions';
 
 const LINKS = [
@@ -19,7 +22,8 @@ export default async function HomePage() {
   const { open, next } = await getToday(getDatabase(), user.id);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 py-20">
+      <TestNotification publicKey={getPushPublicKey()} />
       <h1 className="font-bold text-3xl">Hi, {user.displayUsername ?? user.name}</h1>
 
       {open && (
@@ -68,6 +72,7 @@ export default async function HomePage() {
       </nav>
       <InviteFriend />
       <SignOutButton />
+      <AppVersion />
     </main>
   );
 }

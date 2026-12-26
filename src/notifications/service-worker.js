@@ -1,3 +1,5 @@
+self.addEventListener('install', () => self.skipWaiting());
+
 self.addEventListener('push', event => event.waitUntil(showRestEnd()));
 
 self.addEventListener('notificationclick', event => {
@@ -5,18 +7,25 @@ self.addEventListener('notificationclick', event => {
   event.waitUntil(openApp());
 });
 
+const TITLE = 'Rest is over';
+const OPTIONS = {
+  body: 'Time for the next set.',
+  icon: '/icons/icon-192.png',
+  tag: 'rest',
+  renotify: true,
+  vibrate: [200, 100, 200],
+};
+
 async function showRestEnd() {
   const windows = await findWindows();
-  const isAppVisible = windows.some(({ visibilityState }) => visibilityState === 'visible');
+  const visible = windows.filter(({ visibilityState }) => visibilityState === 'visible');
 
-  if (!isAppVisible) {
-    await self.registration.showNotification('Rest is over', {
-      body: 'Time for the next set.',
-      icon: '/icons/icon-192.png',
-      tag: 'rest',
-      renotify: true,
-      vibrate: [200, 100, 200],
-    });
+  if (visible.length === 0) {
+    await self.registration.showNotification(TITLE, OPTIONS);
+  }
+
+  for (const window of visible) {
+    window.postMessage({ title: TITLE, options: OPTIONS });
   }
 }
 

@@ -5,7 +5,7 @@ import type { Kysely } from 'kysely';
 import type { Database } from '@/database/database.type';
 import { createTestDatabase } from '@/database/test-support/test-database';
 
-import { cancelRest, endRest, saveSubscription, startRest } from './rest.service';
+import { cancelRest, endRest, notifyDevices, saveSubscription, startRest } from './rest.service';
 
 const ANA = 'ana';
 const LUIS = 'luis';
@@ -87,6 +87,18 @@ describe('rest notifications', () => {
 
     await endRest(db, LUIS, await startRest(db, LUIS), send);
     assert.deepEqual(sent, [PHONE]);
+  });
+
+  test('counts the devices reached, even when another one fails', async () => {
+    await saveSubscription(db, ANA, PHONE);
+    await saveSubscription(db, ANA, LAPTOP);
+
+    const reached = await notifyDevices(db, ANA, async endpoint =>
+      endpoint === PHONE ? 'sent' : 'expired',
+    );
+
+    assert.equal(reached, 1);
+    assert.equal(await notifyDevices(db, LUIS, send), 0);
   });
 
   test('forgets the devices that are gone', async () => {

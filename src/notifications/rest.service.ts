@@ -46,25 +46,39 @@ export async function endRest(
     .returning('id')
     .executeTakeFirst();
 
-  if (!ended) {
-    return;
+  if (ended) {
+    await notifyDevices(db, userId, send);
   }
+}
 
+export async function notifyDevices(
+  db: Kysely<Database>,
+  userId: string,
+  send: SendPush,
+): Promise<number> {
   const subscriptions = await db
     .selectFrom('pushSubscription')
     .select('endpoint')
     .where('userId', '=', userId)
     .execute();
 
-  await Promise.all(
+  const results = await Promise.all(
     subscriptions.map(async ({ endpoint }) => {
       try {
-        if ((await send(endpoint)) === 'expired') {
+        const result = await send(endpoint);
+
+        if (result === 'expired') {
           await db.deleteFrom('pushSubscription').where('endpoint', '=', endpoint).execute();
         }
+
+        return result;
       } catch (error) {
         console.error('A rest notification could not be sent', error);
+
+        return 'failed';
       }
     }),
   );
+
+  return results.filter(result => result === 'sent').length;
 }

@@ -8,9 +8,10 @@ import { getDatabase } from '@/database/connection';
 
 import { getPushPublicKey, sendPush } from './push';
 import { isPushEndpoint } from './push-endpoint';
-import { cancelRest, endRest, saveSubscription, startRest } from './rest.service';
+import { cancelRest, endRest, notifyDevices, saveSubscription, startRest } from './rest.service';
 
 const MAX_SECONDS = 285;
+const TEST_DELAY_MS = 5000;
 
 export async function subscribe(endpoint: string): Promise<boolean> {
   const user = await requireUser();
@@ -45,4 +46,15 @@ export async function cancelRestEnd(): Promise<void> {
   const user = await requireUser();
 
   await cancelRest(getDatabase(), user.id);
+}
+
+export async function testNotification(): Promise<boolean> {
+  const user = await requireUser();
+  const sending = setTimeout(TEST_DELAY_MS).then(() =>
+    notifyDevices(getDatabase(), user.id, sendPush),
+  );
+
+  after(() => sending);
+
+  return (await sending) > 0;
 }
