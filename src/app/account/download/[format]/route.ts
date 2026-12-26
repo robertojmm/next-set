@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server';
 
 import { requireMember } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { listDiscarded } from '@/exercises/discarded.service';
 import { readTimeZone, toCsv } from '@/export/csv';
 import { exportRoutines, exportWorkouts } from '@/export/export.service';
 import { getLanguage } from '@/i18n/server';
@@ -33,6 +34,7 @@ export async function GET(
             exportedAt: now,
             routines: await exportRoutines(db, id, language),
             workouts,
+            discardedExercises: await listDiscarded(db, id),
           },
           null,
           2,

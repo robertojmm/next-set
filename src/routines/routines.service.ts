@@ -52,6 +52,24 @@ export async function listRoutines(
   return routines.map(routine => ({ ...routine, dayCount: Number(routine.dayCount) }));
 }
 
+export function listRoutinesWith(
+  db: Kysely<Database>,
+  userId: string,
+  slug: string,
+): Promise<{ id: string; name: string }[]> {
+  return db
+    .selectFrom('routine')
+    .innerJoin('routineDay', 'routineDay.routineId', 'routine.id')
+    .innerJoin('routineExercise', 'routineExercise.routineDayId', 'routineDay.id')
+    .innerJoin('exercise', 'exercise.id', 'routineExercise.exerciseId')
+    .select(['routine.id', 'routine.name'])
+    .distinct()
+    .where('routine.userId', '=', userId)
+    .where('exercise.slug', '=', slug)
+    .orderBy('routine.name')
+    .execute();
+}
+
 export function getRoutine(
   db: Kysely<Database>,
   userId: string,

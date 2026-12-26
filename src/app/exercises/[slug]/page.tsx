@@ -6,8 +6,12 @@ import { cache } from 'react';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { listDiscarded } from '@/exercises/discarded.service';
 import { getExerciseBySlug } from '@/exercises/exercises.service';
 import { getLanguage, getTexts } from '@/i18n/server';
+import { listRoutinesWith } from '@/routines/routines.service';
+
+import { DiscardSection } from './discard-section';
 
 const findExercise = cache(async (slug: string) =>
   getExerciseBySlug(getDatabase(), await getLanguage(), slug),
@@ -24,14 +28,17 @@ export async function generateMetadata({
 }
 
 export default async function ExercisePage({ params }: PageProps<'/exercises/[slug]'>) {
-  await requireUser();
-
+  const user = await requireUser();
   const exercise = await findExercise((await params).slug);
 
   if (!exercise) {
     notFound();
   }
 
+  const [discarded, routines] = await Promise.all([
+    listDiscarded(getDatabase(), user.id),
+    listRoutinesWith(getDatabase(), user.id, exercise.slug),
+  ]);
   const { exercises: texts, noEquipment, ...names } = await getTexts();
   const listMuscles = (muscles: string[]) =>
     muscles.map(muscle => names.muscles[muscle] ?? muscle).join(', ');
@@ -112,6 +119,12 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
       >
         {texts.videos}
       </a>
+
+      <DiscardSection
+        slug={exercise.slug}
+        isDiscarded={discarded.includes(exercise.slug)}
+        routines={routines}
+      />
     </main>
   );
 }

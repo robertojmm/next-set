@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { listDiscarded } from '@/exercises/discarded.service';
 import { listExercises } from '@/exercises/exercises.service';
 import { getLanguage, getTexts } from '@/i18n/server';
 import { getPushPublicKey } from '@/notifications/push';
@@ -30,12 +31,17 @@ export default async function WorkoutPage({ params }: PageProps<'/workouts/[id]'
     notFound();
   }
 
+  const [exercises, discarded] = await Promise.all([
+    listExercises(getDatabase(), language),
+    listDiscarded(getDatabase(), user.id),
+  ]);
+
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-5 pb-32">
       {workout.finishedAt === null ? (
         <WorkoutTracker
           workout={workout}
-          exercises={await listExercises(getDatabase(), language)}
+          exercises={exercises.filter(({ slug }) => !discarded.includes(slug))}
           pushPublicKey={user.isDemo ? undefined : getPushPublicKey()}
         />
       ) : (

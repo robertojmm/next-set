@@ -27,6 +27,15 @@ export function newExercise(slug: string, measure: Measure): EditorExercise {
   return { key: ++lastKey, slug, sets: '3', ...DEFAULT_TARGETS[measure], restSeconds: '90' };
 }
 
+export function swapExercise(
+  exercise: EditorExercise,
+  slug: string,
+  from: Measure,
+  to: Measure,
+): EditorExercise {
+  return { ...exercise, slug, ...(from !== to && DEFAULT_TARGETS[to]) };
+}
+
 export function newDay(position: number, nameDay: (letter: string) => string): EditorDay {
   const letter = position < 26 ? String.fromCharCode(65 + position) : `${position + 1}`;
 

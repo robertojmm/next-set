@@ -11,7 +11,13 @@ import type { RoutineInput } from '@/routines/routine.types';
 import { RoutineEditor } from '../routine-editor';
 import { PromptBuilder } from './prompt-builder';
 
-export function RoutineImport({ exercises }: { exercises: ExerciseSummary[] }) {
+export function RoutineImport({
+  exercises,
+  discarded,
+}: {
+  exercises: ExerciseSummary[];
+  discarded: string[];
+}) {
   const { routineProblems, trainer: texts } = useTexts();
   const [answer, setAnswer] = useState('');
   const [problem, setProblem] = useState<string | null>(null);
@@ -33,7 +39,12 @@ export function RoutineImport({ exercises }: { exercises: ExerciseSummary[] }) {
     return (
       <>
         <p className="text-neutral-400">{texts.notSavedYet}</p>
-        <RoutineEditor routineId={null} initial={routine} exercises={exercises} />
+        <RoutineEditor
+          routineId={null}
+          initial={routine}
+          exercises={exercises}
+          discarded={discarded}
+        />
         <button
           type="button"
           onClick={() => setRoutine(null)}
@@ -47,7 +58,7 @@ export function RoutineImport({ exercises }: { exercises: ExerciseSummary[] }) {
 
   return (
     <>
-      <PromptBuilder exercises={exercises} />
+      <PromptBuilder exercises={exercises.filter(({ slug }) => !discarded.includes(slug))} />
       <form onSubmit={read} className="flex flex-col gap-4">
         <h2 className="font-semibold text-xl">{texts.pasteTitle}</h2>
         <p className="text-neutral-400">{texts.pasteExplanation}</p>

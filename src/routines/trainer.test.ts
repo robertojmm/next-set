@@ -45,6 +45,12 @@ describe('buildTrainerPrompt', () => {
     assert.match(buildTrainerPrompt(ANSWERS, EXERCISES, 'es'), /of its days in Spanish/);
   });
 
+  test('leaves out the exercises it is not given', () => {
+    const exercises = EXERCISES.filter(({ slug }) => slug !== 'leg-press');
+
+    assert.ok(!buildTrainerPrompt(ANSWERS, exercises, 'en').includes('\n- leg-press: '));
+  });
+
   test('includes the notes', () => {
     const prompt = buildTrainerPrompt({ ...ANSWERS, notes: ' Bad knee ' }, EXERCISES, 'en');
 

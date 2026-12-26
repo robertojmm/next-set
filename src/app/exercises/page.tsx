@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { listDiscarded } from '@/exercises/discarded.service';
 import { listExercises, listMuscles } from '@/exercises/exercises.service';
 import { getLanguage, getTexts } from '@/i18n/server';
 
@@ -14,19 +15,28 @@ export async function generateMetadata(): Promise<Metadata> {
 const USES_MACHINE: Record<string, boolean | undefined> = { yes: true, no: false };
 
 export default async function ExercisesPage({ searchParams }: PageProps<'/exercises'>) {
-  await requireUser();
+  const user = await requireUser();
 
-  const { exercises: texts, homeLink, noEquipment, ...names } = await getTexts();
+  const {
+    discarded: discardedTexts,
+    exercises: texts,
+    homeLink,
+    noEquipment,
+    ...names
+  } = await getTexts();
   const language = await getLanguage();
   const params = await searchParams;
   const search = readParam(params.search);
   const muscle = readParam(params.muscle);
   const machine = readParam(params.machine);
+  const onlyDiscarded = readParam(params.discarded) === 'yes';
   const db = getDatabase();
-  const [exercises, muscles] = await Promise.all([
+  const [found, muscles, discarded] = await Promise.all([
     listExercises(db, language, { search, muscle, usesMachine: USES_MACHINE[machine] }),
     listMuscles(db),
+    listDiscarded(db, user.id),
   ]);
+  const exercises = onlyDiscarded ? found.filter(({ slug }) => discarded.includes(slug)) : found;
 
   const muscleOptions = muscles
     .map(value => ({ value, label: names.muscles[value] ?? value }))
@@ -85,7 +95,20 @@ export default async function ExercisesPage({ searchParams }: PageProps<'/exerci
         </button>
       </Form>
 
-      <p className="text-neutral-400 text-sm">{texts.count(exercises.length)}</p>
+      <div className="flex items-center justify-between gap-3 text-neutral-400 text-sm">
+        <p>{texts.count(exercises.length)}</p>
+        {onlyDiscarded ? (
+          <Link href="/exercises" className="py-2 text-lime-400">
+            {discardedTexts.seeAll}
+          </Link>
+        ) : (
+          discarded.length > 0 && (
+            <Link href="/exercises?discarded=yes" className="py-2 text-lime-400">
+              {discardedTexts.seeDiscarded(discarded.length)}
+            </Link>
+          )
+        )}
+      </div>
 
       <ul className="flex flex-col gap-2">
         {exercises.map(exercise => (
@@ -101,6 +124,9 @@ export default async function ExercisesPage({ searchParams }: PageProps<'/exerci
                   ? (names.equipment[exercise.equipment] ?? exercise.equipment)
                   : noEquipment}
               </span>
+              {discarded.includes(exercise.slug) && (
+                <span className="text-amber-400 text-sm">{discardedTexts.mark}</span>
+              )}
             </Link>
           </li>
         ))}

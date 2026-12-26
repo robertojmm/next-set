@@ -23,10 +23,12 @@ export function RoutineEditor({
   routineId,
   initial,
   exercises,
+  discarded,
 }: {
   routineId: string | null;
   initial: RoutineInput;
   exercises: ExerciseSummary[];
+  discarded: string[];
 }) {
   const { dayName, editor: texts } = useTexts();
   const router = useRouter();
@@ -68,6 +70,7 @@ export function RoutineEditor({
           key={day.key}
           day={day}
           exercises={exercises}
+          discarded={discarded}
           onChange={changed => setDays(replaceItem(days, changed))}
           onRemove={() => setDays(removeItem(days, day.key))}
           onMoveUp={index > 0 ? () => setDays(moveItem(days, index, index - 1)) : undefined}

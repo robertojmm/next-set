@@ -2,6 +2,7 @@ import type { ColumnType, Generated } from 'kysely';
 
 export interface Database {
   account: AccountTable;
+  discardedExercise: DiscardedExerciseTable;
   exercise: ExerciseTable;
   invitation: InvitationTable;
   pushSubscription: PushSubscriptionTable;
@@ -16,6 +17,11 @@ export interface Database {
   workout: WorkoutTable;
   workoutExercise: WorkoutExerciseTable;
   workoutSet: WorkoutSetTable;
+}
+
+export interface DiscardedExerciseTable {
+  userId: string;
+  exerciseId: string;
 }
 
 export interface PushSubscriptionTable {

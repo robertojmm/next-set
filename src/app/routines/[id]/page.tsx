@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { requireUser } from '@/auth/session';
+import { getDatabase } from '@/database/connection';
+import { listDiscarded } from '@/exercises/discarded.service';
 import { formatTarget } from '@/exercises/format';
 import { getTexts } from '@/i18n/server';
 
@@ -15,8 +18,13 @@ export async function generateMetadata({ params }: PageProps<'/routines/[id]'>):
 }
 
 export default async function RoutinePage({ params }: PageProps<'/routines/[id]'>) {
-  const { rest, routines: texts } = await getTexts();
+  const user = await requireUser();
+  const { discarded: discardedTexts, rest, routines: texts } = await getTexts();
   const routine = await findRoutine((await params).id);
+  const discarded = await listDiscarded(getDatabase(), user.id);
+  const hasDiscarded = routine.days.some(day =>
+    day.exercises.some(({ slug }) => discarded.includes(slug)),
+  );
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-5">
@@ -26,6 +34,12 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
         </Link>
         <h1 className="break-words font-bold text-3xl">{routine.name}</h1>
       </header>
+
+      {hasDiscarded && (
+        <p className="rounded-xl bg-neutral-900 p-4 text-amber-400 text-sm">
+          {discardedTexts.inRoutine}
+        </p>
+      )}
 
       {routine.days.length === 0 && <p className="text-neutral-400">{texts.noDays}</p>}
 
@@ -42,6 +56,9 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
                 <p className="text-neutral-400 text-sm">
                   {exercise.sets} × {formatTarget(exercise)} · {rest(exercise.restSeconds)}
                 </p>
+                {discarded.includes(exercise.slug) && (
+                  <p className="text-amber-400 text-sm">{discardedTexts.mark}</p>
+                )}
               </li>
             ))}
           </ol>

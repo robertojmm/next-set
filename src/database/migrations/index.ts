@@ -11,6 +11,7 @@ import * as invitedBy from './008_invited_by';
 import * as demoAccounts from './009_demo_accounts';
 import * as recoveryCodes from './010_recovery_codes';
 import * as exercisesInSpanish from './011_exercises_in_spanish';
+import * as discardedExercises from './012_discarded_exercises';
 
 export const MIGRATIONS: Record<string, Migration> = {
   '001_exercises': exercises,
@@ -24,4 +25,5 @@ export const MIGRATIONS: Record<string, Migration> = {
   '009_demo_accounts': demoAccounts,
   '010_recovery_codes': recoveryCodes,
   '011_exercises_in_spanish': exercisesInSpanish,
+  '012_discarded_exercises': discardedExercises,
 };

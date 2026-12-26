@@ -56,6 +56,7 @@
 - **Rest timer** that starts with each set, and can notify the phone when the rest ends, even locked or with the app closed.
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
+- **Discarded exercises.** Whoever cannot do an exercise, or has no machine for it, discards it. It is no longer offered in new routines or in the prompt for the AI, and the routines that have it propose others for the same muscle.
 - **History** of every workout, to download as CSV for a spreadsheet, or as JSON together with the routines.
 - **In English and Spanish**, exercises and their instructions included.
 - **Accounts** by invitation, with a recovery code in case the password is forgotten.

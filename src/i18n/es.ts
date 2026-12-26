@@ -96,7 +96,7 @@ export const es: typeof en = {
     whatWeKeep: 'Qué guardamos de ti',
     kept: [
       'Tu usuario, y una huella de tu contraseña y de tu código de recuperación. Nunca la contraseña ni el código.',
-      'Tus rutinas y tus entrenos. Ningún otro usuario puede verlos.',
+      'Tus rutinas, tus entrenos y los ejercicios que descartas. Ningún otro usuario puede verlos.',
       'Las invitaciones que creas, y con cuál te registraste.',
       'Si activas las notificaciones, la dirección para avisar a tu móvil.',
       'Una huella de tu IP, un día como máximo, para frenar los intentos repetidos.',
@@ -318,6 +318,23 @@ export const es: typeof en = {
     go: '¡Dale!',
     close: 'Cerrar',
     skip: 'Saltar',
+  },
+  discarded: {
+    cannotDoIt: '¿No puedes hacerlo?',
+    explanation:
+      'Si tu gimnasio no tiene el material, o no te va bien, descártalo. No te lo volveremos a ofrecer al crear rutinas, ni a mano ni con una IA.',
+    discard: 'Descartar ejercicio',
+    isDiscarded: 'Has descartado este ejercicio',
+    effect: 'No te lo ofrecemos al crear rutinas, ni a mano ni con una IA.',
+    stillIn: 'Sigue en estas rutinas. Ábrelas para cambiarlo por otro:',
+    restore: 'Volver a usarlo',
+    mark: 'Descartado',
+    seeDiscarded: count => `Descartados (${count})`,
+    seeAll: 'Ver todos',
+    inRoutine:
+      'Esta rutina tiene ejercicios que has descartado. Edítala para cambiarlos por otros.',
+    swap: 'Cambiar por…',
+    swapLabel: name => `Cambiar ${name} por otro ejercicio`,
   },
   exercises: {
     title: 'Ejercicios',

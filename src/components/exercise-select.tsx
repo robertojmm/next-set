@@ -3,10 +3,14 @@ import { useTexts } from '@/i18n/language-provider';
 
 export function ExerciseSelect({
   label,
+  placeholder,
+  background = 'bg-neutral-900',
   exercises,
   onSelect,
 }: {
   label: string;
+  placeholder?: string;
+  background?: string;
   exercises: ExerciseSummary[];
   onSelect: (slug: string) => void;
 }) {
@@ -18,9 +22,9 @@ export function ExerciseSelect({
       value=""
       onChange={event => onSelect(event.target.value)}
       aria-label={label}
-      className="h-11 w-full rounded-lg bg-neutral-900 px-3 text-lime-400"
+      className={`h-11 w-full rounded-lg px-3 text-lime-400 ${background}`}
     >
-      <option value="">{texts.exercises.add}</option>
+      <option value="">{placeholder ?? texts.exercises.add}</option>
       {[...byMuscle].map(([muscle, group]) => (
         <optgroup key={muscle} label={texts.muscles[muscle] ?? muscle}>
           {group.map(({ slug, name }) => (

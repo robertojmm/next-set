@@ -1,5 +1,6 @@
 import { ExerciseSelect } from '@/components/exercise-select';
 import type { Measure } from '@/database/database.type';
+import { findAlternatives } from '@/exercises/alternatives';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
 import { useTexts } from '@/i18n/language-provider';
 import type { Texts } from '@/i18n/texts';
@@ -11,6 +12,7 @@ import {
   newExercise,
   removeItem,
   replaceItem,
+  swapExercise,
 } from './editor-state';
 import { ItemControls } from './item-controls';
 
@@ -30,6 +32,7 @@ function numberFields(measure: Measure, texts: Texts['editor']) {
 export function DayEditor({
   day,
   exercises,
+  discarded,
   onChange,
   onRemove,
   onMoveUp,
@@ -37,12 +40,13 @@ export function DayEditor({
 }: {
   day: EditorDay;
   exercises: ExerciseSummary[];
+  discarded: string[];
   onChange: (day: EditorDay) => void;
   onRemove: () => void;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
 }) {
-  const texts = useTexts().editor;
+  const { discarded: discardedTexts, editor: texts } = useTexts();
   const bySlug = new Map(exercises.map(exercise => [exercise.slug, exercise]));
   const setExercises = (changed: EditorExercise[]) => onChange({ ...day, exercises: changed });
 
@@ -51,6 +55,15 @@ export function DayEditor({
 
     if (measure) {
       setExercises([...day.exercises, newExercise(slug, measure)]);
+    }
+  }
+
+  function swap(exercise: EditorExercise, slug: string) {
+    const to = bySlug.get(slug)?.measure;
+
+    if (to) {
+      const from = bySlug.get(exercise.slug)?.measure ?? to;
+      setExercises(replaceItem(day.exercises, swapExercise(exercise, slug, from, to)));
     }
   }
 
@@ -95,6 +108,18 @@ export function DayEditor({
                 }
               />
             </div>
+            {discarded.includes(exercise.slug) && (
+              <div className="flex flex-col gap-2">
+                <p className="text-amber-400 text-sm">{discardedTexts.mark}</p>
+                <ExerciseSelect
+                  label={discardedTexts.swapLabel(name)}
+                  placeholder={discardedTexts.swap}
+                  background="bg-neutral-800"
+                  exercises={findAlternatives(exercise.slug, exercises, discarded)}
+                  onSelect={slug => swap(exercise, slug)}
+                />
+              </div>
+            )}
             <div className="grid grid-cols-4 gap-2">
               {numberFields(measure, texts).map(({ field, label, min, max }) => (
                 <label key={field} className="flex flex-col gap-1 text-neutral-400 text-xs">
@@ -122,7 +147,7 @@ export function DayEditor({
 
       <ExerciseSelect
         label={texts.addExerciseTo(day.name)}
-        exercises={exercises}
+        exercises={exercises.filter(({ slug }) => !discarded.includes(slug))}
         onSelect={addExercise}
       />
     </fieldset>

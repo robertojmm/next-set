@@ -84,7 +84,7 @@ export const en = {
     whatWeKeep: 'What we keep about you',
     kept: [
       'Your username, and a hash of your password and of your recovery code. Never the password or the code themselves.',
-      'Your routines and your workouts. No other user can see them.',
+      'Your routines, your workouts and the exercises you discard. No other user can see them.',
       'The invitations you create, and which one you signed up with.',
       'If you turn on the notifications, the address to reach your phone.',
       'A hash of your IP address, for a day at most, to limit repeated attempts.',
@@ -304,6 +304,22 @@ export const en = {
     go: 'Go!',
     close: 'Close',
     skip: 'Skip',
+  },
+  discarded: {
+    cannotDoIt: 'Can you not do it?',
+    explanation:
+      'If your gym does not have the equipment, or it does not suit you, discard it. You will not be offered it again when you create routines, by hand or with an AI.',
+    discard: 'Discard exercise',
+    isDiscarded: 'You discarded this exercise',
+    effect: 'You are not offered it when you create routines, by hand or with an AI.',
+    stillIn: 'It is still in these routines. Open them to swap it for another:',
+    restore: 'Use it again',
+    mark: 'Discarded',
+    seeDiscarded: (count: number) => `Discarded (${count})`,
+    seeAll: 'See all',
+    inRoutine: 'This routine has exercises you discarded. Edit it to swap them for others.',
+    swap: 'Swap it for…',
+    swapLabel: (name: string) => `Swap ${name} for another exercise`,
   },
   exercises: {
     title: 'Exercises',
