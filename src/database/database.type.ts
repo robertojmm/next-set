@@ -4,6 +4,7 @@ export interface Database {
   exercise: ExerciseTable;
   invitation: InvitationTable;
   pushSubscription: PushSubscriptionTable;
+  rateLimit: RateLimitTable;
   rest: RestTable;
   routine: RoutineTable;
   routineDay: RoutineDayTable;
@@ -60,6 +61,15 @@ export interface UserTable {
   name: string;
   email: string;
   emailVerified: boolean;
+  isDemo: Generated<boolean>;
+  createdAt: ColumnType<Date, Date | undefined, Date>;
+}
+
+export interface RateLimitTable {
+  id: string;
+  key: string;
+  count: number;
+  lastRequest: string;
 }
 
 export interface RoutineTable {

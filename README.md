@@ -21,6 +21,8 @@
   <img src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
 </p>
 
+<p align="center"><a href="https://next-set-steel.vercel.app/sign-in"><b>Try the demo</b></a>: no sign-up, three weeks of made-up workouts to play with</p>
+
 <table align="center">
   <tr>
     <td><img src="screenshots/sets.webp" alt="The sets of an exercise, with what was lifted the last time and the rest timer" width="200" /></td>
@@ -40,6 +42,7 @@
 - [Running it](#running-it)
   - [Checks](#checks)
 - [Accounts](#accounts)
+  - [Demo accounts](#demo-accounts)
 - [Database](#database)
 - [Deployment (Vercel)](#deployment-vercel)
 - [Credits](#credits)
@@ -53,6 +56,7 @@
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
 - **History** of every workout.
+- **A demo** to try it without an invitation.
 - **Installable** on Android as an app. Opening it needs a connection.
 
 ## Highlights
@@ -73,7 +77,7 @@
 
 ## Privacy and security
 
-- Signing up needs an invitation, and every page other than signing in and up needs a session.
+- Signing up needs an invitation, except for the demos, and every page other than signing in and up needs a session.
 - Every query on routines and workouts is limited to their owner.
 - Only a SHA-256 hash of each invitation is kept, so its link cannot be read from the database.
 - Neither the IP address nor the browser of each session is stored with it.
@@ -124,6 +128,15 @@ pnpm build
 ## Accounts
 
 An invitation is a link that creates one account and lasts 7 days. `pnpm invite` prints one, for the first account. From then on, any member can invite friends from the home page, with up to 3 invitations waiting at a time.
+
+### Demo accounts
+
+Anyone can try the app from the sign-in page:
+
+- Each visitor gets an account of their own, with a routine and nine workouts made up on the spot.
+- A demo cannot invite anybody nor receive notifications.
+- At most 5 demos an hour from the same IP address, of which only a keyed hash is kept, and 300 open at once.
+- Opening a demo deletes those more than 24 hours old, with everything in them, so no scheduled job is needed.
 
 ## Database
 

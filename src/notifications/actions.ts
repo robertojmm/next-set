@@ -3,7 +3,7 @@
 import { setTimeout } from 'node:timers/promises';
 import { after } from 'next/server';
 
-import { requireUser } from '@/auth/session';
+import { requireMember, requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 
 import { getPushPublicKey, sendPush } from './push';
@@ -14,7 +14,7 @@ const MAX_SECONDS = 285;
 const TEST_DELAY_MS = 5000;
 
 export async function subscribe(endpoint: string): Promise<boolean> {
-  const user = await requireUser();
+  const user = await requireMember();
 
   if (!isPushEndpoint(endpoint)) {
     return false;
@@ -29,7 +29,7 @@ export async function scheduleRestEnd(seconds: number): Promise<void> {
   const user = await requireUser();
   const isValid = Number.isInteger(seconds) && seconds > 0 && seconds <= MAX_SECONDS;
 
-  if (!isValid || !getPushPublicKey()) {
+  if (!isValid || user.isDemo || !getPushPublicKey()) {
     await cancelRest(getDatabase(), user.id);
     return;
   }
@@ -49,7 +49,7 @@ export async function cancelRestEnd(): Promise<void> {
 }
 
 export async function testNotification(): Promise<boolean> {
-  const user = await requireUser();
+  const user = await requireMember();
   const sending = setTimeout(TEST_DELAY_MS).then(() =>
     notifyDevices(getDatabase(), user.id, sendPush),
   );

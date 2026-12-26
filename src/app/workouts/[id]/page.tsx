@@ -32,7 +32,7 @@ export default async function WorkoutPage({ params }: PageProps<'/workouts/[id]'
         <WorkoutTracker
           workout={workout}
           exercises={await listExercises(getDatabase())}
-          pushPublicKey={getPushPublicKey()}
+          pushPublicKey={user.isDemo ? undefined : getPushPublicKey()}
         />
       ) : (
         <>

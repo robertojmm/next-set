@@ -23,8 +23,14 @@ export default async function HomePage() {
 
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 py-20">
-      <TestNotification publicKey={getPushPublicKey()} />
+      {!user.isDemo && <TestNotification publicKey={getPushPublicKey()} />}
       <h1 className="font-bold text-3xl">Hi, {user.displayUsername ?? user.name}</h1>
+
+      {user.isDemo && (
+        <p className="rounded-xl bg-neutral-900 p-4 text-neutral-300 text-sm">
+          This is a demo with made-up workouts. Try everything: it is deleted after 24 hours.
+        </p>
+      )}
 
       {open && (
         <Link
@@ -70,8 +76,8 @@ export default async function HomePage() {
           </Link>
         ))}
       </nav>
-      <InviteFriend />
-      <SignOutButton />
+      {!user.isDemo && <InviteFriend />}
+      <SignOutButton label={user.isDemo ? 'Leave the demo' : undefined} />
       <AppVersion />
     </main>
   );

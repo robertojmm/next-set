@@ -19,3 +19,13 @@ export async function requireUser() {
 
   return session.user;
 }
+
+export async function requireMember() {
+  const user = await requireUser();
+
+  if (user.isDemo) {
+    redirect('/');
+  }
+
+  return user;
+}

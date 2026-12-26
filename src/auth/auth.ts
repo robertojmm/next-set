@@ -25,6 +25,7 @@ export function createAuth({
     baseURL: url,
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
     disabledPaths: ['/sign-up/email', '/sign-in/email', '/is-username-available'],
+    user: { additionalFields: { isDemo: { type: 'boolean', input: false, defaultValue: false } } },
     rateLimit: { storage: 'database', modelName: 'rate_limit' },
     session: { expiresIn: 90 * ONE_DAY, updateAge: ONE_DAY },
     advanced: {
