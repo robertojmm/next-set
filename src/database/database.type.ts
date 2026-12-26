@@ -3,6 +3,8 @@ import type { ColumnType, Generated } from 'kysely';
 export interface Database {
   exercise: ExerciseTable;
   invitation: InvitationTable;
+  pushSubscription: PushSubscriptionTable;
+  rest: RestTable;
   routine: RoutineTable;
   routineDay: RoutineDayTable;
   routineExercise: RoutineExerciseTable;
@@ -10,6 +12,17 @@ export interface Database {
   workout: WorkoutTable;
   workoutExercise: WorkoutExerciseTable;
   workoutSet: WorkoutSetTable;
+}
+
+export interface PushSubscriptionTable {
+  endpoint: string;
+  userId: string;
+  createdAt: ColumnType<Date, Date | undefined, never>;
+}
+
+export interface RestTable {
+  userId: string;
+  id: string;
 }
 
 export interface WorkoutTable {

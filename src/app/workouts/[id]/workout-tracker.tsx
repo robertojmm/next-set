@@ -12,6 +12,7 @@ import { dropExercise, finish, includeExercise } from '../actions';
 import { DeleteWorkoutButton } from './delete-workout-button';
 import { ExerciseList } from './exercise-list';
 import { ExerciseView } from './exercise-view';
+import { RestNotifications } from './rest-notifications';
 import { RestTimer } from './rest-timer';
 import type { SetRow } from './set-rows';
 import { useOpenExercise } from './use-open-exercise';
@@ -22,9 +23,11 @@ import { WorkoutHeader } from './workout-header';
 export function WorkoutTracker({
   workout,
   exercises,
+  pushPublicKey,
 }: {
   workout: Workout;
   exercises: ExerciseSummary[];
+  pushPublicKey?: string;
 }) {
   const sets = useSetRows(workout);
   const rest = useRest();
@@ -49,8 +52,9 @@ export function WorkoutTracker({
       return;
     }
 
+    const saving = sets.save(exercise, set);
     rest.changeEnd(exercise.restSeconds > 0 ? Date.now() + exercise.restSeconds * 1000 : null);
-    await sets.save(exercise, set);
+    await saving;
   }
 
   function run(action: () => Promise<boolean>, failure: string) {
@@ -71,6 +75,7 @@ export function WorkoutTracker({
   }
 
   function finishWorkout() {
+    rest.changeEnd(null);
     run(() => finish(workout.id), 'The workout could not be finished. Try again.');
   }
 
@@ -143,6 +148,7 @@ export function WorkoutTracker({
           >
             Finish workout
           </button>
+          {pushPublicKey && <RestNotifications publicKey={pushPublicKey} />}
           <DeleteWorkoutButton workoutId={workout.id} isOpen />
         </>
       )}

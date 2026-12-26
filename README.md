@@ -24,6 +24,8 @@ Signing up needs an invitation. `pnpm invite` prints a link that works once, for
 
 Open the deployed app in Chrome for Android and choose Install app in its menu. It needs HTTPS and a connection: there is no offline mode.
 
+To be notified when a rest ends, set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` with the output of `pnpm exec web-push generate-vapid-keys`. Without them the app works the same, but does not offer notifications.
+
 ## Checks
 
 ```sh

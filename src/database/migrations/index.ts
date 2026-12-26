@@ -6,6 +6,7 @@ import * as auth from './003_auth';
 import * as routines from './004_routines';
 import * as exerciseMeasure from './005_exercise_measure';
 import * as workouts from './006_workouts';
+import * as restNotifications from './007_rest_notifications';
 
 export const MIGRATIONS: Record<string, Migration> = {
   '001_exercises': exercises,
@@ -14,4 +15,5 @@ export const MIGRATIONS: Record<string, Migration> = {
   '004_routines': routines,
   '005_exercise_measure': exerciseMeasure,
   '006_workouts': workouts,
+  '007_rest_notifications': restNotifications,
 };
