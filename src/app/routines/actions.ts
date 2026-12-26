@@ -5,9 +5,10 @@ import { redirect } from 'next/navigation';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
-import { isRoutineId, parseRoutine } from '@/routines/routine.schema';
+import { parseRoutine } from '@/routines/routine.schema';
 import { UnknownExerciseError } from '@/routines/routine.types';
 import { createRoutine, deleteRoutine, updateRoutine } from '@/routines/routines.service';
+import { isUuid } from '@/uuid';
 
 export type SaveResult = { id: string } | { problem: string };
 
@@ -40,7 +41,7 @@ export async function saveRoutine(routineId: string | null, value: unknown): Pro
 export async function removeRoutine(routineId: string): Promise<void> {
   const user = await requireUser();
 
-  if (isRoutineId(routineId)) {
+  if (isUuid(routineId)) {
     await deleteRoutine(getDatabase(), user.id, routineId);
   }
 
@@ -58,7 +59,7 @@ async function store(
   }
 
   const isUpdated =
-    isRoutineId(routineId) && (await updateRoutine(getDatabase(), userId, routineId, input));
+    isUuid(routineId) && (await updateRoutine(getDatabase(), userId, routineId, input));
 
   return isUpdated ? routineId : null;
 }

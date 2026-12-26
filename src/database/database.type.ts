@@ -7,6 +7,39 @@ export interface Database {
   routineDay: RoutineDayTable;
   routineExercise: RoutineExerciseTable;
   user: UserTable;
+  workout: WorkoutTable;
+  workoutExercise: WorkoutExerciseTable;
+  workoutSet: WorkoutSetTable;
+}
+
+export interface WorkoutTable {
+  id: Generated<string>;
+  userId: string;
+  routineId: string | null;
+  routineName: string | null;
+  dayPosition: number | null;
+  name: string;
+  startedAt: ColumnType<Date, Date | undefined, never>;
+  finishedAt: ColumnType<Date | null, Date | null | undefined, Date | null>;
+}
+
+export interface WorkoutExerciseTable {
+  id: Generated<string>;
+  workoutId: string;
+  exerciseId: string;
+  position: number;
+  sets: number;
+  minTarget: number;
+  maxTarget: number;
+  restSeconds: number;
+}
+
+export interface WorkoutSetTable {
+  workoutExerciseId: string;
+  position: number;
+  weightKg: ColumnType<string | null, number | null, number | null>;
+  amount: number;
+  completedAt: ColumnType<Date, Date | undefined, Date>;
 }
 
 export interface UserTable {

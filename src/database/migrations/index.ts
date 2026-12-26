@@ -5,6 +5,7 @@ import * as exerciseImages from './002_exercise_images';
 import * as auth from './003_auth';
 import * as routines from './004_routines';
 import * as exerciseMeasure from './005_exercise_measure';
+import * as workouts from './006_workouts';
 
 export const MIGRATIONS: Record<string, Migration> = {
   '001_exercises': exercises,
@@ -12,4 +13,5 @@ export const MIGRATIONS: Record<string, Migration> = {
   '003_auth': auth,
   '004_routines': routines,
   '005_exercise_measure': exerciseMeasure,
+  '006_workouts': workouts,
 };

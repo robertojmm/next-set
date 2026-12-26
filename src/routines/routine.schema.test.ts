@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { isRoutineId, parseRoutine } from './routine.schema';
+import { isUuid } from '@/uuid';
+
+import { parseRoutine } from './routine.schema';
 
 const SQUAT = { slug: 'barbell-squat', sets: 3, minTarget: 5, maxTarget: 8, restSeconds: 180 };
 
@@ -52,7 +54,7 @@ describe('parseRoutine', () => {
   });
 });
 
-test('isRoutineId only accepts a UUID', () => {
-  assert.equal(isRoutineId('7d20aa67-f4cc-4f14-928e-ab805ba7fe18'), true);
-  assert.equal(isRoutineId('new'), false);
+test('isUuid only accepts a UUID', () => {
+  assert.equal(isUuid('7d20aa67-f4cc-4f14-928e-ab805ba7fe18'), true);
+  assert.equal(isUuid('new'), false);
 });

@@ -1,3 +1,4 @@
+import { ExerciseSelect } from '@/components/exercise-select';
 import type { Measure } from '@/database/database.type';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
 
@@ -43,7 +44,6 @@ export function DayEditor({
   onMoveDown?: () => void;
 }) {
   const bySlug = new Map(exercises.map(exercise => [exercise.slug, exercise]));
-  const byMuscle = Map.groupBy(exercises, exercise => exercise.primaryMuscles[0]);
   const setExercises = (changed: EditorExercise[]) => onChange({ ...day, exercises: changed });
 
   function addExercise(slug: string) {
@@ -120,23 +120,11 @@ export function DayEditor({
         );
       })}
 
-      <select
-        value=""
-        onChange={event => addExercise(event.target.value)}
-        aria-label={`Add an exercise to ${day.name}`}
-        className="h-11 rounded-lg bg-neutral-900 px-3 text-lime-400"
-      >
-        <option value="">+ Add exercise</option>
-        {[...byMuscle].map(([muscle, group]) => (
-          <optgroup key={muscle} label={muscle}>
-            {group.map(({ slug, name }) => (
-              <option key={slug} value={slug}>
-                {name}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
+      <ExerciseSelect
+        label={`Add an exercise to ${day.name}`}
+        exercises={exercises}
+        onSelect={addExercise}
+      />
     </fieldset>
   );
 }

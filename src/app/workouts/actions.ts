@@ -1,0 +1,99 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+
+import { requireUser } from '@/auth/session';
+import { getDatabase } from '@/database/connection';
+import { isUuid } from '@/uuid';
+import { parseSet } from '@/workouts/set.schema';
+import {
+  addExercise,
+  deleteWorkout,
+  finishWorkout,
+  removeExercise,
+  removeSet,
+  saveSet,
+  startFreeWorkout,
+  startRoutineDay,
+} from '@/workouts/workouts.service';
+
+export async function startDay(routineId: string, position: number): Promise<void> {
+  const user = await requireUser();
+  const id =
+    isUuid(routineId) && Number.isInteger(position)
+      ? await startRoutineDay(getDatabase(), user.id, routineId, position)
+      : undefined;
+
+  redirect(id ? `/workouts/${id}` : '/routines');
+}
+
+export async function startFree(): Promise<void> {
+  const user = await requireUser();
+  const id = await startFreeWorkout(getDatabase(), user.id);
+
+  redirect(id ? `/workouts/${id}` : '/');
+}
+
+export async function storeSet(workoutExerciseId: string, value: unknown): Promise<boolean> {
+  const user = await requireUser();
+  const set = parseSet(value);
+
+  return (
+    isUuid(workoutExerciseId) &&
+    set !== undefined &&
+    saveSet(getDatabase(), user.id, workoutExerciseId, set)
+  );
+}
+
+export async function clearSet(workoutExerciseId: string, position: number): Promise<boolean> {
+  const user = await requireUser();
+
+  return (
+    isUuid(workoutExerciseId) &&
+    Number.isInteger(position) &&
+    removeSet(getDatabase(), user.id, workoutExerciseId, position)
+  );
+}
+
+export async function includeExercise(workoutId: string, slug: string): Promise<boolean> {
+  const user = await requireUser();
+  const isAdded =
+    isUuid(workoutId) &&
+    typeof slug === 'string' &&
+    (await addExercise(getDatabase(), user.id, workoutId, slug));
+
+  revalidatePath(`/workouts/${workoutId}`);
+
+  return isAdded;
+}
+
+export async function dropExercise(workoutId: string, workoutExerciseId: string): Promise<boolean> {
+  const user = await requireUser();
+  const isRemoved =
+    isUuid(workoutExerciseId) && (await removeExercise(getDatabase(), user.id, workoutExerciseId));
+
+  revalidatePath(`/workouts/${workoutId}`);
+
+  return isRemoved;
+}
+
+export async function finish(workoutId: string): Promise<boolean> {
+  const user = await requireUser();
+  const isFinished = isUuid(workoutId) && (await finishWorkout(getDatabase(), user.id, workoutId));
+
+  revalidatePath('/', 'layout');
+
+  return isFinished;
+}
+
+export async function removeWorkout(workoutId: string): Promise<void> {
+  const user = await requireUser();
+
+  if (isUuid(workoutId)) {
+    await deleteWorkout(getDatabase(), user.id, workoutId);
+  }
+
+  revalidatePath('/', 'layout');
+  redirect('/');
+}

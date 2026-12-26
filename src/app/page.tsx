@@ -1,27 +1,70 @@
 import Link from 'next/link';
 
 import { requireUser } from '@/auth/session';
+import { getDatabase } from '@/database/connection';
+import { getToday } from '@/workouts/workouts.service';
 
 import { SignOutButton } from './sign-out-button';
+import { startDay, startFree } from './workouts/actions';
+
+const LINKS = [
+  { href: '/routines', label: 'My routines' },
+  { href: '/workouts', label: 'History' },
+  { href: '/exercises', label: 'Exercises' },
+];
 
 export default async function HomePage() {
   const user = await requireUser();
+  const { open, next } = await getToday(getDatabase(), user.id);
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
       <h1 className="font-bold text-3xl">Hi, {user.displayUsername ?? user.name}</h1>
-      <Link
-        href="/routines"
-        className="rounded-xl bg-lime-400 p-4 text-center font-semibold text-neutral-950"
-      >
-        My routines
-      </Link>
-      <Link
-        href="/exercises"
-        className="rounded-xl border border-neutral-700 p-4 text-center font-semibold hover:bg-neutral-900"
-      >
-        Browse exercises
-      </Link>
+
+      {open && (
+        <Link
+          href={`/workouts/${open.id}`}
+          className="flex flex-col gap-1 rounded-xl bg-lime-400 p-5 text-neutral-950"
+        >
+          <span>Workout in progress</span>
+          <span className="break-words font-bold text-2xl">Continue {open.name}</span>
+        </Link>
+      )}
+
+      {!open && next && (
+        <form action={startDay.bind(null, next.routineId, next.position)}>
+          <button
+            type="submit"
+            className="flex w-full cursor-pointer flex-col gap-1 rounded-xl bg-lime-400 p-5 text-left text-neutral-950"
+          >
+            <span className="break-words">Next in {next.routineName}</span>
+            <span className="break-words font-bold text-2xl">Start {next.name}</span>
+          </button>
+        </form>
+      )}
+
+      {!open && (
+        <form action={startFree}>
+          <button
+            type="submit"
+            className="h-12 w-full cursor-pointer rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900"
+          >
+            Start a free workout
+          </button>
+        </form>
+      )}
+
+      <nav className="grid grid-cols-3 gap-2">
+        {LINKS.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            className="rounded-xl bg-neutral-900 px-2 py-4 text-center text-sm hover:bg-neutral-800"
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
       <SignOutButton />
     </main>
   );

@@ -50,10 +50,6 @@ export function parseRoutine(value: unknown): ParsedRoutine {
   return { problem: [...describePath(path), message].join(': ') };
 }
 
-export function isRoutineId(value: string): boolean {
-  return z.uuid().safeParse(value).success;
-}
-
 function describePath([list, day, inner, exercise]: PropertyKey[]): string[] {
   if (list !== 'days' || typeof day !== 'number') {
     return [];

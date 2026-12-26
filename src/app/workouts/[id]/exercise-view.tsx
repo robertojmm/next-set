@@ -1,0 +1,155 @@
+import Link from 'next/link';
+
+import { formatSet, formatTarget } from '@/exercises/format';
+import type { WorkoutExercise } from '@/workouts/workout.types';
+
+import type { SetRow } from './set-rows';
+
+export function ExerciseView({
+  exercise,
+  rows,
+  workoutName,
+  onChange,
+  onToggle,
+  onAddRow,
+  onRemove,
+  onClose,
+}: {
+  exercise: WorkoutExercise;
+  rows: SetRow[];
+  workoutName: string;
+  onChange: (position: number, changes: Partial<SetRow>) => void;
+  onToggle: (row: SetRow) => void;
+  onAddRow: () => void;
+  onRemove: () => void;
+  onClose: () => void;
+}) {
+  const { name, slug, measure, sets, restSeconds, previous } = exercise;
+  const next = rows.find(({ status }) => status === 'todo');
+  const isComplete = rows.every(({ status }) => status === 'done');
+
+  return (
+    <>
+      <header className="flex flex-col gap-1">
+        <button
+          type="button"
+          onClick={onClose}
+          className="cursor-pointer self-start py-2 text-neutral-400 text-sm"
+        >
+          ← {workoutName}
+        </button>
+        <h1 className="break-words font-bold text-3xl">{name}</h1>
+        <p className="text-neutral-400">
+          {sets} × {formatTarget(exercise)} · {restSeconds} s rest
+        </p>
+        <Link href={`/exercises/${slug}`} className="self-start py-2 text-lime-400 text-sm">
+          How to do it
+        </Link>
+      </header>
+
+      {previous.length > 0 && (
+        <p className="rounded-xl bg-neutral-900 p-4 text-neutral-300 text-sm">
+          Last time: {previous.map(set => formatSet(set, measure)).join(', ')}
+        </p>
+      )}
+
+      <div className="grid grid-cols-[1.5rem_1fr_1fr_4rem] items-center gap-3">
+        <span />
+        <span className="text-neutral-400 text-sm">kg</span>
+        <span className="text-neutral-400 text-sm">{measure === 'time' ? 'seconds' : 'reps'}</span>
+        <span />
+        {rows.map(row => (
+          <SetFields
+            key={row.position}
+            number={row.position + 1}
+            name={name}
+            measure={measure}
+            row={row}
+            isNext={row === next}
+            onChange={changes => onChange(row.position, changes)}
+            onToggle={() => onToggle(row)}
+          />
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={onAddRow}
+        className="cursor-pointer self-start py-2 text-lime-400"
+      >
+        + Add set
+      </button>
+
+      {isComplete && (
+        <button
+          type="button"
+          onClick={onClose}
+          className="h-14 cursor-pointer rounded-xl bg-lime-400 font-semibold text-neutral-950"
+        >
+          Choose another exercise
+        </button>
+      )}
+
+      <button type="button" onClick={onRemove} className="cursor-pointer p-3 text-red-400">
+        Remove exercise
+      </button>
+    </>
+  );
+}
+
+function SetFields({
+  number,
+  name,
+  measure,
+  row,
+  isNext,
+  onChange,
+  onToggle,
+}: {
+  number: number;
+  name: string;
+  measure: WorkoutExercise['measure'];
+  row: SetRow;
+  isNext: boolean;
+  onChange: (changes: Partial<SetRow>) => void;
+  onToggle: () => void;
+}) {
+  const isDone = row.status === 'done';
+  const isLocked = isDone || row.status === 'saving';
+  const field = 'h-14 w-full rounded-xl bg-neutral-900 px-4 text-xl disabled:opacity-60';
+
+  return (
+    <>
+      <span className={isNext ? 'font-bold text-lime-400' : 'text-neutral-400'}>{number}</span>
+      <input
+        value={row.weight}
+        onChange={event => onChange({ weight: event.target.value })}
+        disabled={isLocked}
+        inputMode="decimal"
+        placeholder="–"
+        aria-label={`Weight of set ${number} of ${name}`}
+        className={field}
+      />
+      <input
+        value={row.amount}
+        onChange={event => onChange({ amount: event.target.value })}
+        disabled={isLocked}
+        inputMode="numeric"
+        aria-label={`${measure === 'time' ? 'Seconds' : 'Reps'} of set ${number} of ${name}`}
+        className={field}
+      />
+      <button
+        type="button"
+        onClick={onToggle}
+        disabled={row.status === 'saving'}
+        aria-pressed={isDone}
+        aria-label={`Set ${number} of ${name} done`}
+        className={`h-14 cursor-pointer rounded-xl font-bold text-xl disabled:opacity-60 ${
+          isDone ? 'bg-lime-400 text-neutral-950' : 'bg-neutral-900 text-neutral-400'
+        } ${row.status === 'failed' ? 'ring-2 ring-red-400' : isNext ? 'ring-2 ring-lime-400' : ''}`}
+      >
+        {row.status === 'failed' ? '!' : '✓'}
+      </button>
+    </>
+  );
+}

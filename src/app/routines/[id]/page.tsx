@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import type { RoutineExercise } from '@/routines/routine.types';
+import { formatTarget } from '@/exercises/format';
 
+import { startDay } from '../../workouts/actions';
 import { findRoutine } from '../find-routine';
 import { DeleteRoutineButton } from './delete-routine-button';
 
@@ -26,7 +27,7 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
 
       {routine.days.length === 0 && <p className="text-neutral-400">This routine has no days.</p>}
 
-      {routine.days.map(day => (
+      {routine.days.map((day, position) => (
         <section key={day.id} className="flex flex-col gap-3 rounded-xl bg-neutral-900 p-4">
           <h2 className="break-words font-semibold text-xl">{day.name}</h2>
           {day.exercises.length === 0 && <p className="text-neutral-400">No exercises.</p>}
@@ -42,6 +43,14 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
               </li>
             ))}
           </ol>
+          <form action={startDay.bind(null, routine.id, position)}>
+            <button
+              type="submit"
+              className="h-11 w-full cursor-pointer rounded-lg border border-neutral-700 font-semibold text-lime-400 hover:bg-neutral-800"
+            >
+              Start this day
+            </button>
+          </form>
         </section>
       ))}
 
@@ -54,10 +63,4 @@ export default async function RoutinePage({ params }: PageProps<'/routines/[id]'
       <DeleteRoutineButton routineId={routine.id} />
     </main>
   );
-}
-
-function formatTarget({ minTarget, maxTarget, measure }: RoutineExercise): string {
-  const target = minTarget === maxTarget ? `${minTarget}` : `${minTarget}-${maxTarget}`;
-
-  return measure === 'time' ? `${target} s` : target;
 }

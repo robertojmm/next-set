@@ -1,0 +1,155 @@
+'use client';
+
+import { useState, useTransition } from 'react';
+
+import { ExerciseSelect } from '@/components/exercise-select';
+import { FormError } from '@/components/form';
+import type { ExerciseSummary } from '@/exercises/exercises.service';
+import { readSet } from '@/workouts/set.schema';
+import type { Workout, WorkoutExercise } from '@/workouts/workout.types';
+
+import { dropExercise, finish, includeExercise } from '../actions';
+import { DeleteWorkoutButton } from './delete-workout-button';
+import { ExerciseList } from './exercise-list';
+import { ExerciseView } from './exercise-view';
+import { RestTimer } from './rest-timer';
+import type { SetRow } from './set-rows';
+import { useOpenExercise } from './use-open-exercise';
+import { useRest } from './use-rest';
+import { useSetRows } from './use-set-rows';
+import { WorkoutHeader } from './workout-header';
+
+export function WorkoutTracker({
+  workout,
+  exercises,
+}: {
+  workout: Workout;
+  exercises: ExerciseSummary[];
+}) {
+  const sets = useSetRows(workout);
+  const rest = useRest();
+  const { openExercise, open, close } = useOpenExercise(workout.exercises);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  async function toggle(exercise: WorkoutExercise, row: SetRow) {
+    const { position } = row;
+
+    setProblem(null);
+
+    if (row.status === 'done') {
+      await sets.undo(exercise, position);
+      return;
+    }
+
+    const set = readSet(position, row.weight, row.amount);
+
+    if (!set) {
+      setProblem(`Check set ${position + 1} of ${exercise.name}: its numbers are not valid.`);
+      return;
+    }
+
+    rest.changeEnd(exercise.restSeconds > 0 ? Date.now() + exercise.restSeconds * 1000 : null);
+    await sets.save(exercise, set);
+  }
+
+  function run(action: () => Promise<boolean>, failure: string) {
+    setProblem(null);
+    startTransition(async () => {
+      if (!(await action().catch(() => false))) {
+        setProblem(failure);
+      }
+    });
+  }
+
+  function remove(exercise: WorkoutExercise) {
+    const hasSets = sets.rowsOf(exercise).some(({ status }) => status !== 'todo');
+
+    if (!hasSets || window.confirm(`Remove ${exercise.name} and its sets?`)) {
+      run(() => dropExercise(workout.id, exercise.id), 'The exercise could not be removed.');
+    }
+  }
+
+  function finishWorkout() {
+    run(() => finish(workout.id), 'The workout could not be finished. Try again.');
+  }
+
+  function show(exercise: WorkoutExercise) {
+    setProblem(null);
+    open(exercise);
+  }
+
+  function goBack() {
+    setProblem(null);
+    close();
+  }
+
+  return (
+    <>
+      {openExercise ? (
+        <ExerciseView
+          key={openExercise.id}
+          exercise={openExercise}
+          rows={sets.rowsOf(openExercise)}
+          workoutName={workout.name}
+          onChange={(position, changes) => sets.changeRow(openExercise, position, changes)}
+          onToggle={row => toggle(openExercise, row)}
+          onAddRow={() => sets.addRow(openExercise)}
+          onRemove={() => remove(openExercise)}
+          onClose={goBack}
+        />
+      ) : (
+        <>
+          <WorkoutHeader workout={workout} />
+          {workout.exercises.length === 0 && (
+            <p className="text-neutral-400">Add the first exercise to begin.</p>
+          )}
+          <ExerciseList exercises={workout.exercises} rowsOf={sets.rowsOf} onOpen={show} />
+          <ExerciseSelect
+            label="Add an exercise to the workout"
+            exercises={exercises}
+            onSelect={slug =>
+              run(() => includeExercise(workout.id, slug), 'The exercise could not be added.')
+            }
+          />
+        </>
+      )}
+
+      {sets.failedCount > 0 && (
+        <div role="alert" className="flex items-center gap-3 rounded-xl bg-red-950 p-4 text-sm">
+          <p className="flex-1">
+            {sets.failedCount === 1 ? '1 set is' : `${sets.failedCount} sets are`} not saved yet,
+            only kept on this device.
+          </p>
+          <button
+            type="button"
+            onClick={sets.retry}
+            className="h-11 cursor-pointer rounded-lg bg-neutral-100 px-4 font-semibold text-neutral-950"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      <FormError>{problem}</FormError>
+
+      {!openExercise && (
+        <>
+          <button
+            type="button"
+            onClick={finishWorkout}
+            disabled={isPending || sets.isSaving || sets.failedCount > 0 || sets.doneCount === 0}
+            className="h-12 cursor-pointer rounded-xl bg-lime-400 font-semibold text-neutral-950 disabled:cursor-default disabled:opacity-40"
+          >
+            Finish workout
+          </button>
+          <DeleteWorkoutButton workoutId={workout.id} isOpen />
+        </>
+      )}
+
+      {rest.endsAt !== null && (
+        <RestTimer key={rest.endsAt} endsAt={rest.endsAt} onChange={rest.changeEnd} />
+      )}
+    </>
+  );
+}
