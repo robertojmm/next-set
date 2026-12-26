@@ -242,6 +242,52 @@ export async function addExercise(
   return true;
 }
 
+export async function swapExercise(
+  db: Kysely<Database>,
+  userId: string,
+  workoutExerciseId: string,
+  slug: string,
+): Promise<boolean> {
+  if (!(await isInOpenWorkout(db, userId, workoutExerciseId))) {
+    return false;
+  }
+
+  const [current, chosen] = await Promise.all([
+    db
+      .selectFrom('workoutExercise')
+      .innerJoin('exercise', 'exercise.id', 'workoutExercise.exerciseId')
+      .select('exercise.measure')
+      .where('workoutExercise.id', '=', workoutExerciseId)
+      .executeTakeFirst(),
+    db.selectFrom('exercise').select(['id', 'measure']).where('slug', '=', slug).executeTakeFirst(),
+  ]);
+
+  if (!current || !chosen) {
+    return false;
+  }
+
+  const swapped = await db
+    .updateTable('workoutExercise')
+    .set({
+      exerciseId: chosen.id,
+      ...(chosen.measure !== current.measure && FREE_TARGETS[chosen.measure]),
+    })
+    .where('id', '=', workoutExerciseId)
+    .where(({ not, exists, selectFrom }) =>
+      not(
+        exists(
+          selectFrom('workoutSet')
+            .select('workoutSet.position')
+            .where('workoutSet.workoutExerciseId', '=', workoutExerciseId),
+        ),
+      ),
+    )
+    .returning('id')
+    .executeTakeFirst();
+
+  return swapped !== undefined;
+}
+
 export async function removeExercise(
   db: Kysely<Database>,
   userId: string,

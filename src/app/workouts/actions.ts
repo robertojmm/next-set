@@ -16,6 +16,7 @@ import {
   saveSet,
   startFreeWorkout,
   startRoutineDay,
+  swapExercise,
 } from '@/workouts/workouts.service';
 
 export async function startDay(routineId: string, position: number): Promise<void> {
@@ -66,6 +67,22 @@ export async function includeExercise(workoutId: string, slug: string): Promise<
   revalidatePath(`/workouts/${workoutId}`);
 
   return isAdded;
+}
+
+export async function changeExercise(
+  workoutId: string,
+  workoutExerciseId: string,
+  slug: string,
+): Promise<boolean> {
+  const user = await requireUser();
+  const isSwapped =
+    isUuid(workoutExerciseId) &&
+    typeof slug === 'string' &&
+    (await swapExercise(getDatabase(), user.id, workoutExerciseId, slug));
+
+  revalidatePath(`/workouts/${workoutId}`);
+
+  return isSwapped;
 }
 
 export async function dropExercise(workoutId: string, workoutExerciseId: string): Promise<boolean> {

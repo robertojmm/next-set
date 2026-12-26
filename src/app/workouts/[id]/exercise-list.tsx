@@ -6,13 +6,17 @@ import type { SetRow } from './set-rows';
 
 export function ExerciseList({
   exercises,
+  discarded,
   rowsOf,
   onOpen,
 }: {
   exercises: WorkoutExercise[];
+  discarded: string[];
   rowsOf: (exercise: WorkoutExercise) => SetRow[];
   onOpen: (exercise: WorkoutExercise) => void;
 }) {
+  const texts = useTexts().discarded;
+
   return (
     <ul className="flex flex-col gap-3">
       {exercises.map(exercise => {
@@ -31,6 +35,9 @@ export function ExerciseList({
                 <span className="block text-neutral-400 text-sm">
                   {exercise.sets} × {formatTarget(exercise)}
                 </span>
+                {discarded.includes(exercise.slug) && (
+                  <span className="block text-amber-400 text-sm">{texts.mark}</span>
+                )}
               </span>
               <Progress
                 doneCount={doneCount}

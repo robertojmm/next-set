@@ -4,13 +4,14 @@ import { useState, useTransition } from 'react';
 
 import { ExerciseSelect } from '@/components/exercise-select';
 import { FormError } from '@/components/form';
+import { findAlternatives } from '@/exercises/alternatives';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
 import { useTexts } from '@/i18n/language-provider';
 import { readSet } from '@/workouts/set.schema';
 import type { Workout, WorkoutExercise } from '@/workouts/workout.types';
 import { getWorkoutName } from '@/workouts/workout-name';
 
-import { dropExercise, finish, includeExercise } from '../actions';
+import { changeExercise, dropExercise, finish, includeExercise } from '../actions';
 import { DeleteWorkoutButton } from './delete-workout-button';
 import { ExerciseList } from './exercise-list';
 import { ExerciseView } from './exercise-view';
@@ -25,10 +26,12 @@ import { WorkoutHeader } from './workout-header';
 export function WorkoutTracker({
   workout,
   exercises,
+  discarded,
   pushPublicKey,
 }: {
   workout: Workout;
   exercises: ExerciseSummary[];
+  discarded: string[];
   pushPublicKey?: string;
 }) {
   const texts = useTexts();
@@ -77,6 +80,25 @@ export function WorkoutTracker({
     }
   }
 
+  function findOthers({ slug }: WorkoutExercise) {
+    return findAlternatives(slug, exercises, [
+      ...discarded,
+      ...workout.exercises.map(exercise => exercise.slug),
+    ]);
+  }
+
+  function swap(exercise: WorkoutExercise, slug: string) {
+    run(async () => {
+      const isSwapped = await changeExercise(workout.id, exercise.id, slug);
+
+      if (isSwapped) {
+        sets.forgetRows(exercise);
+      }
+
+      return isSwapped;
+    }, texts.workouts.swapFailed);
+  }
+
   function finishWorkout() {
     rest.changeEnd(null);
     run(() => finish(workout.id), texts.workouts.finishFailed);
@@ -99,10 +121,13 @@ export function WorkoutTracker({
           key={openExercise.id}
           exercise={openExercise}
           rows={sets.rowsOf(openExercise)}
+          isDiscarded={discarded.includes(openExercise.slug)}
+          alternatives={findOthers(openExercise)}
           workoutName={getWorkoutName(workout, texts)}
           onChange={(position, changes) => sets.changeRow(openExercise, position, changes)}
           onToggle={row => toggle(openExercise, row)}
           onAddRow={() => sets.addRow(openExercise)}
+          onSwap={slug => swap(openExercise, slug)}
           onRemove={() => remove(openExercise)}
           onClose={goBack}
         />
@@ -112,10 +137,15 @@ export function WorkoutTracker({
           {workout.exercises.length === 0 && (
             <p className="text-neutral-400">{texts.workouts.addFirst}</p>
           )}
-          <ExerciseList exercises={workout.exercises} rowsOf={sets.rowsOf} onOpen={show} />
+          <ExerciseList
+            exercises={workout.exercises}
+            discarded={discarded}
+            rowsOf={sets.rowsOf}
+            onOpen={show}
+          />
           <ExerciseSelect
             label={texts.workouts.addExercise}
-            exercises={exercises}
+            exercises={exercises.filter(({ slug }) => !discarded.includes(slug))}
             onSelect={slug =>
               run(() => includeExercise(workout.id, slug), texts.workouts.addFailed)
             }

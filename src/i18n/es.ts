@@ -294,6 +294,8 @@ export const es: typeof en = {
     reps: 'reps',
     addSet: '+ Añadir serie',
     chooseAnother: 'Elegir otro ejercicio',
+    swap: 'Cambiar, solo hoy, por…',
+    swapFailed: 'No se ha podido cambiar el ejercicio.',
     removeExercise: 'Quitar ejercicio',
     confirmRemove: name => `¿Quitar ${name} y sus series?`,
     weightOfSet: (set, exercise) => `Peso de la serie ${set} de ${exercise}`,

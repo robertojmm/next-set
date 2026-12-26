@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { ExerciseSelect } from '@/components/exercise-select';
+import type { ExerciseSummary } from '@/exercises/exercises.service';
 import { formatSet, formatTarget } from '@/exercises/format';
 import { useTexts } from '@/i18n/language-provider';
 import type { WorkoutExercise } from '@/workouts/workout.types';
@@ -9,25 +11,32 @@ import type { SetRow } from './set-rows';
 export function ExerciseView({
   exercise,
   rows,
+  isDiscarded,
+  alternatives,
   workoutName,
   onChange,
   onToggle,
   onAddRow,
+  onSwap,
   onRemove,
   onClose,
 }: {
   exercise: WorkoutExercise;
   rows: SetRow[];
+  isDiscarded: boolean;
+  alternatives: ExerciseSummary[];
   workoutName: string;
   onChange: (position: number, changes: Partial<SetRow>) => void;
   onToggle: (row: SetRow) => void;
   onAddRow: () => void;
+  onSwap: (slug: string) => void;
   onRemove: () => void;
   onClose: () => void;
 }) {
   const texts = useTexts();
   const { name, slug, measure, sets, restSeconds, previous } = exercise;
   const next = rows.find(({ status }) => status === 'todo');
+  const isUntouched = rows.every(({ status }) => status === 'todo');
   const isComplete = rows.every(({ status }) => status === 'done');
 
   return (
@@ -44,6 +53,7 @@ export function ExerciseView({
         <p className="text-neutral-400">
           {sets} × {formatTarget(exercise)} · {texts.rest(restSeconds)}
         </p>
+        {isDiscarded && <p className="text-amber-400 text-sm">{texts.discarded.mark}</p>}
         <Link href={`/exercises/${slug}`} className="self-start py-2 text-lime-400 text-sm">
           {texts.exercises.howTo}
         </Link>
@@ -92,6 +102,15 @@ export function ExerciseView({
         >
           {texts.workouts.chooseAnother}
         </button>
+      )}
+
+      {isUntouched && (
+        <ExerciseSelect
+          label={texts.discarded.swapLabel(name)}
+          placeholder={texts.workouts.swap}
+          exercises={alternatives}
+          onSelect={onSwap}
+        />
       )}
 
       <button type="button" onClick={onRemove} className="cursor-pointer p-3 text-red-400">

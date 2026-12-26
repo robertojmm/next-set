@@ -21,6 +21,7 @@ import {
   saveSet,
   startFreeWorkout,
   startRoutineDay,
+  swapExercise,
 } from './workouts.service';
 
 const ANA = 'ana';
@@ -167,6 +168,7 @@ describe('workouts', () => {
     assert.ok(finished.finishedAt);
     assert.equal(await saveSet(db, ANA, squat.id, { position: 1, weightKg: 1, amount: 1 }), false);
     assert.equal(await removeSet(db, ANA, squat.id, 0), false);
+    assert.equal(await swapExercise(db, ANA, exercises[1].id, 'pullups'), false);
     assert.equal(await removeExercise(db, ANA, squat.id), false);
     assert.equal(await addExercise(db, ANA, id, 'pullups'), false);
     assert.equal(await finishWorkout(db, ANA, id), false);
@@ -201,6 +203,37 @@ describe('workouts', () => {
       (await read(id)).exercises.map(({ slug }) => slug),
       ['plank'],
     );
+  });
+
+  test('swapping an exercise keeps its place and plan, but not targets in another unit', async () => {
+    const { id, exercises } = await start();
+    const [squat, plank] = exercises;
+
+    assert.equal(await swapExercise(db, ANA, squat.id, 'goblet-squat'), true);
+    assert.equal(await swapExercise(db, ANA, plank.id, 'pullups'), true);
+    assert.equal(await swapExercise(db, ANA, plank.id, 'moon-walk'), false);
+
+    assert.deepEqual(
+      (await read(id)).exercises.map(({ slug, sets, minTarget, maxTarget, restSeconds }) => ({
+        slug,
+        sets,
+        minTarget,
+        maxTarget,
+        restSeconds,
+      })),
+      [
+        { ...SQUAT, slug: 'goblet-squat' },
+        { ...PLANK, slug: 'pullups', minTarget: 8, maxTarget: 12 },
+      ],
+    );
+  });
+
+  test('an exercise with sets cannot be swapped', async () => {
+    const { id, exercises } = await start();
+    await saveSet(db, ANA, exercises[0].id, { position: 0, weightKg: 60, amount: 8 });
+
+    assert.equal(await swapExercise(db, ANA, exercises[0].id, 'goblet-squat'), false);
+    assert.equal((await read(id)).exercises[0].slug, 'barbell-squat');
   });
 
   test('today offers the day after the last one done, and starts over', async () => {
@@ -249,6 +282,7 @@ describe('workouts', () => {
     assert.equal(await saveSet(db, LUIS, squat.id, { position: 0, weightKg: 1, amount: 1 }), false);
     assert.equal(await removeSet(db, LUIS, squat.id, 0), false);
     assert.equal(await addExercise(db, LUIS, workout.id, 'plank'), false);
+    assert.equal(await swapExercise(db, LUIS, squat.id, 'pullups'), false);
     assert.equal(await removeExercise(db, LUIS, squat.id), false);
     assert.equal(await finishWorkout(db, LUIS, workout.id), false);
     assert.equal(await deleteWorkout(db, LUIS, workout.id), false);

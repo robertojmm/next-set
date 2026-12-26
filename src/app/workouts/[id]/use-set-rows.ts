@@ -63,6 +63,10 @@ export function useSetRows(workout: Workout) {
     });
   }
 
+  function forgetRows(exercise: WorkoutExercise) {
+    setChanged(({ [exercise.id]: _, ...others }) => others);
+  }
+
   function retry() {
     for (const exercise of workout.exercises) {
       for (const [position, row] of rowsOf(exercise).entries()) {
@@ -112,6 +116,7 @@ export function useSetRows(workout: Workout) {
     save,
     undo,
     addRow,
+    forgetRows,
     retry,
     doneCount: all.filter(({ status }) => status === 'done').length,
     failedCount: all.filter(({ status }) => status === 'failed').length,

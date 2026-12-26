@@ -282,6 +282,8 @@ export const en = {
     reps: 'reps',
     addSet: '+ Add set',
     chooseAnother: 'Choose another exercise',
+    swap: 'Swap it, only today, for…',
+    swapFailed: 'The exercise could not be swapped.',
     removeExercise: 'Remove exercise',
     confirmRemove: (name: string) => `Remove ${name} and its sets?`,
     weightOfSet: (set: number, exercise: string) => `Weight of set ${set} of ${exercise}`,

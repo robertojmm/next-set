@@ -41,7 +41,8 @@ export default async function WorkoutPage({ params }: PageProps<'/workouts/[id]'
       {workout.finishedAt === null ? (
         <WorkoutTracker
           workout={workout}
-          exercises={exercises.filter(({ slug }) => !discarded.includes(slug))}
+          exercises={exercises}
+          discarded={discarded}
           pushPublicKey={user.isDemo ? undefined : getPushPublicKey()}
         />
       ) : (
