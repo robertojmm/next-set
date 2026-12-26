@@ -1,3 +1,4 @@
+import { parseJson } from './parse-json';
 import { type ParsedRoutine, parseRoutine } from './routine.schema';
 import { UnknownExerciseError } from './routine.types';
 
@@ -12,7 +13,7 @@ export function readRoutine(text: string, knownSlugs: Set<string>): ParsedRoutin
   let value: unknown;
 
   try {
-    value = JSON.parse(text.slice(start, end + 1));
+    value = parseJson(text.slice(start, end + 1));
   } catch {
     return {
       problem:
