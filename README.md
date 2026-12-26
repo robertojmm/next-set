@@ -1,42 +1,166 @@
-# Next Set
+<p align="center">
+  <img src="src/app/icon.svg" alt="" width="110" />
+</p>
 
-A web app to log gym workouts. Work in progress.
+<h1 align="center">Next Set</h1>
+
+<p align="center">Log your gym workouts set by set: what comes next, what you lifted last time and when the rest is over.</p>
+
+<p align="center">
+  <a href="https://github.com/robertojmm/next-set/actions/workflows/ci.yml"><img src="https://github.com/robertojmm/next-set/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-149ECA?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0891B2?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white" alt="PWA" />
+  <img src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
+</p>
+
+<table align="center">
+  <tr>
+    <td><img src="screenshots/sets.webp" alt="The sets of an exercise, with what was lifted the last time and the rest timer" width="200" /></td>
+    <td><img src="screenshots/workout.webp" alt="A workout, with its exercises and how many sets of each are done" width="200" /></td>
+    <td><img src="screenshots/exercise.webp" alt="How to do an exercise, with drawings, muscles and instructions" width="200" /></td>
+    <td><img src="screenshots/trainer.webp" alt="The questions that make the prompt for an AI to design a routine" width="200" /></td>
+  </tr>
+</table>
+
+## Contents
+
+- [Features](#features)
+- [Highlights](#highlights)
+- [Design decisions](#design-decisions)
+- [Privacy and security](#privacy-and-security)
+- [Stack](#stack)
+- [Running it](#running-it)
+  - [Checks](#checks)
+- [Accounts](#accounts)
+- [Database](#database)
+- [Deployment (Vercel)](#deployment-vercel)
+- [Credits](#credits)
+- [License](#license)
+
+## Features
+
+- **Routines** with as many days as wanted. The home page proposes the day that comes next, and a free workout is always one tap away.
+- **Workouts** in any order: pick an exercise, tick each set, and add or remove sets and exercises on the go without changing the routine. The weights and repetitions of the last time are already filled in.
+- **Rest timer** that starts with each set, and can notify the phone when the rest ends, even locked or with the app closed.
+- **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
+- **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
+- **History** of every workout.
+- **Installable** on Android as an app. Opening it needs a connection.
+
+## Highlights
+
+- **A bad signal does not lose a set.** Each set is saved as it is ticked. One that does not reach the server is [kept on the device](src/app/workouts/%5Bid%5D/use-set-rows.ts), survives closing the app, and is sent again when the connection comes back.
+- **Notifications from the server.** Android freezes the pages in the background, so a timer on the phone would never fire. The [server waits](src/notifications/actions.ts) for the rest to end after answering, and then sends a Web Push that wakes the [service worker](src/notifications/service-worker.js). Skipping or extending the rest [takes back](src/notifications/rest.service.ts) the previous one.
+- **The answer of an AI is not trusted.** The JSON is [cleaned](src/routines/parse-json.ts) of the Markdown some chats add, [validated](src/routines/routine.schema.ts) with Zod and [checked](src/routines/read-routine.ts) against the catalog. The user sees the routine before anything is saved.
+- **Invitations safe from races.** An invitation is [claimed in a single update](src/auth/invitations.service.ts), so two people cannot use the same one, and is [given back](src/auth/sign-up.service.ts) if the account could not be created.
+- **Tested against a real Postgres.** The tests of the services run on [PGlite](https://pglite.dev), an actual Postgres in memory, with the real migrations and no Docker.
+
+## Design decisions
+
+- **A workout copies the plan when it starts.** Changing or deleting a routine later never alters the workouts already done.
+- **One open workout per user**, guaranteed by a [partial unique index](src/database/migrations/006_workouts.ts) and not only by the code.
+- **Functions instead of layers.** The services are plain functions that receive the database. For an app of this size, a hexagonal architecture would be more code than logic.
+- **No API of its own.** Pages read the database in server components and write through server actions, which check the session and validate what they receive.
+- **No email.** Accounts only need a username and a password. There is no way to recover a forgotten password yet.
+
+## Privacy and security
+
+- Signing up needs an invitation, and every page other than signing in and up needs a session.
+- Every query on routines and workouts is limited to their owner.
+- Only a SHA-256 hash of each invitation is kept, so its link cannot be read from the database.
+- Neither the IP address nor the browser of each session is stored with it.
+- Notifications carry no data: they only say that the rest is over. The server only sends them to the [push services of the browsers](src/notifications/push-endpoint.ts).
+
+## Stack
+
+- **[Next.js](https://nextjs.org) 16** with the App Router, and **[React](https://react.dev) 19**.
+- **[PostgreSQL](https://www.postgresql.org)** through **[Kysely](https://kysely.dev)**, a type-safe query builder.
+- **[Better Auth](https://www.better-auth.com)** for accounts and sessions.
+- **[Zod](https://zod.dev)** to validate, and **[web-push](https://github.com/web-push-libs/web-push)** for the notifications.
+- **[Tailwind CSS](https://tailwindcss.com) 4** for styles.
+- Tests with Node's own test runner (`node:test`), run through **tsx**. **[Biome](https://biomejs.dev)** to lint and format, and **GitHub Actions** to check every push.
 
 ## Running it
 
-It needs Node 22.20 or later and pnpm 10.
+Requires Node.js 22.20 or later and pnpm 10.
 
 ```sh
 pnpm install
-cp .env.example .env.local   # and set AUTH_SECRET
-pnpm start:db   # local Postgres with PGlite, no Docker needed (leave it running)
-pnpm migrate    # in another terminal
-pnpm seed       # load the exercise catalog
+cp .env.example .env.local
+```
+
+Set `AUTH_SECRET` in `.env.local` to a long random text. Then leave the database running:
+
+```sh
+pnpm start:db
+```
+
+And in another terminal:
+
+```sh
+pnpm migrate
+pnpm seed       # the exercise catalog
 pnpm invite     # a link to create your account
 pnpm dev        # http://localhost:3000
 ```
 
-## Accounts
-
-Signing up needs an invitation: a link that works once, for 7 days. `pnpm invite` prints one for the first account, in the database of `DATABASE_URL`. From then on, any member can invite friends from the home page, with up to 3 invitations waiting at a time.
-
-## On a phone
-
-Open the deployed app in Chrome for Android and choose Install app in its menu. It needs HTTPS and a connection: there is no offline mode.
-
-To be notified when a rest ends, set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` with the output of `pnpm exec web-push generate-vapid-keys`. Without them the app works the same, but does not offer notifications.
-
-## Checks
+### Checks
 
 ```sh
 pnpm check      # format and lint; `pnpm format` fixes them
 pnpm typecheck
-pnpm test       # against an in-memory Postgres
+pnpm test
 pnpm build
 ```
+
+## Accounts
+
+An invitation is a link that creates one account and lasts 7 days. `pnpm invite` prints one, for the first account. From then on, any member can invite friends from the home page, with up to 3 invitations waiting at a time.
+
+## Database
+
+`pnpm start:db` runs PGlite, which needs no installation, listens on port 5434 and keeps its data in `.pglite`. Any other Postgres works too: set its url in `DATABASE_URL`.
+
+Migrations are in `src/database/migrations`, listed in its `index.ts`, and are run by hand with `pnpm migrate`.
+
+## Deployment (Vercel)
+
+Every push to `main` is deployed. These environment variables are needed:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Url of a Postgres database, such as one of Neon |
+| `APP_URL` | Url of the app, with `https://` and no slash at the end |
+| `AUTH_SECRET` | A long random text |
+| `VAPID_PUBLIC_KEY` | Optional, for notifications: made with `pnpm exec web-push generate-vapid-keys` |
+| `VAPID_PRIVATE_KEY` | Optional: the private key made with the public one. Keep it secret |
+
+Changing a variable needs a new deployment.
+
+Migrations do not run on their own. With `DATABASE_URL` and `APP_URL` of production in `.env.prod`, which git ignores, run them before pushing the code that needs them:
+
+```sh
+pnpm exec tsx --env-file=.env.prod src/database/migrate.ts
+```
+
+The first time, load the catalog and make the first invitation in the same way, with `src/exercises/seed.ts` and `src/auth/invite.ts`.
+
+A function waits for each rest to end and then sends its notification. It can run for up to 5 minutes, so rests longer than 4 minutes and 45 seconds do not notify.
 
 ## Credits
 
 The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here.
 
-The drawings in `public/exercises` are by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They have been resized and converted to WebP, and keep that license.
+The drawings in `public/exercises`, also seen in a screenshot, are by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They have been resized and converted to WebP, and keep that license.
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 robertojmm. The drawings in `public/exercises` keep their own license, as said above.
