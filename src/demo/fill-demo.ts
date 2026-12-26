@@ -82,7 +82,9 @@ async function fillWorkout(
           workoutExerciseId: row.id,
           position,
           weightKg: weights ? weights.startKg + weights.stepKg * round : null,
-          amount: Math.max(minTarget, maxTarget - position * (weights ? 1 : 10)),
+          amount: weights?.reachesMax
+            ? maxTarget
+            : Math.max(minTarget, maxTarget - position * (weights ? 1 : 10)),
           completedAt,
         }));
       }),

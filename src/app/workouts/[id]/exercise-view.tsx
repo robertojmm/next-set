@@ -4,9 +4,10 @@ import { ExerciseSelect } from '@/components/exercise-select';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
 import { formatSet, formatTarget } from '@/exercises/format';
 import { useTexts } from '@/i18n/language-provider';
+import { suggestRaise } from '@/workouts/raise';
 import type { WorkoutExercise } from '@/workouts/workout.types';
 
-import type { SetRow } from './set-rows';
+import { raiseRows, type SetRow } from './set-rows';
 
 export function ExerciseView({
   exercise,
@@ -17,6 +18,7 @@ export function ExerciseView({
   onChange,
   onToggle,
   onAddRow,
+  onRaise,
   onSwap,
   onRemove,
   onClose,
@@ -29,6 +31,7 @@ export function ExerciseView({
   onChange: (position: number, changes: Partial<SetRow>) => void;
   onToggle: (row: SetRow) => void;
   onAddRow: () => void;
+  onRaise: (stepKg: number) => void;
   onSwap: (slug: string) => void;
   onRemove: () => void;
   onClose: () => void;
@@ -37,6 +40,9 @@ export function ExerciseView({
   const { name, slug, measure, sets, restSeconds, previous } = exercise;
   const next = rows.find(({ status }) => status === 'todo');
   const isUntouched = rows.every(({ status }) => status === 'todo');
+  const stepKg = isUntouched ? suggestRaise(exercise) : null;
+  const isRaised =
+    stepKg !== null && raiseRows(rows, exercise, stepKg)[0]?.weight === rows[0]?.weight;
   const isComplete = rows.every(({ status }) => status === 'done');
 
   return (
@@ -63,6 +69,19 @@ export function ExerciseView({
         <p className="rounded-xl bg-neutral-900 p-4 text-neutral-300 text-sm">
           {texts.workouts.lastTime} {previous.map(set => formatSet(set, measure)).join(', ')}
         </p>
+      )}
+
+      {stepKg !== null && !isRaised && (
+        <div className="flex items-center gap-3 rounded-xl border border-lime-400 p-4 text-sm">
+          <p className="flex-1">{texts.workouts.raiseReason[measure](exercise.maxTarget)}</p>
+          <button
+            type="button"
+            onClick={() => onRaise(stepKg)}
+            className="h-11 shrink-0 cursor-pointer rounded-lg bg-lime-400 px-4 font-semibold text-neutral-950"
+          >
+            {texts.workouts.raise(stepKg)}
+          </button>
+        </div>
       )}
 
       <div className="grid grid-cols-[1.5rem_1fr_1fr_4rem] items-center gap-3">

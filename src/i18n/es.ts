@@ -292,6 +292,11 @@ export const es: typeof en = {
     lastTime: 'La última vez:',
     seconds: 'segundos',
     reps: 'reps',
+    raiseReason: {
+      reps: count => `Hiciste ${count} repeticiones o más en todas las series. Toca subir peso.`,
+      time: count => `Aguantaste ${count} segundos o más en todas las series. Toca subir peso.`,
+    },
+    raise: kg => `+${kg} kg`,
     addSet: '+ Añadir serie',
     chooseAnother: 'Elegir otro ejercicio',
     swap: 'Cambiar, solo hoy, por…',

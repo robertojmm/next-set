@@ -52,7 +52,7 @@
 ## Features
 
 - **Routines** with as many days as wanted. The home page proposes the day that comes next, and a free workout is always one tap away.
-- **Workouts** in any order: pick an exercise, tick each set, add or remove sets, and add, remove or swap exercises on the go without changing the routine. The weights and repetitions of the last time are already filled in.
+- **Workouts** in any order: pick an exercise, tick each set, add or remove sets, and add, remove or swap exercises on the go without changing the routine. The weights and repetitions of the last time are already filled in, and when every set reached its highest target, it offers to add weight.
 - **Rest timer** that starts with each set, stays in sight on every page, beeps when the rest is over, and can notify the phone when the rest ends, even locked or with the app closed.
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 75 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.

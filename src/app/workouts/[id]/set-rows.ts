@@ -28,6 +28,16 @@ export function suggestRow(previous: SetInput[], position: number): SetRow {
   return { position, ...(set ? toText(set) : { weight: '', amount: '' }), status: 'todo' };
 }
 
+export function raiseRows(rows: SetRow[], exercise: WorkoutExercise, stepKg: number): SetRow[] {
+  return rows.map(row => {
+    const { weight } = suggestRow(exercise.previous, row.position);
+
+    return row.status === 'todo' && weight !== ''
+      ? { ...row, weight: String(Number(weight) + stepKg), amount: String(exercise.minTarget) }
+      : row;
+  });
+}
+
 export function unsavedRows(rows: RowsByExercise): RowsByExercise {
   return Object.fromEntries(
     Object.entries(rows).filter(([, each]) => each.some(({ status }) => status !== 'done')),

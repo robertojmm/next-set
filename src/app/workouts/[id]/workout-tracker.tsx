@@ -132,6 +132,7 @@ export function WorkoutTracker({
           onChange={(position, changes) => sets.changeRow(openExercise, position, changes)}
           onToggle={row => toggle(openExercise, row)}
           onAddRow={() => sets.addRow(openExercise)}
+          onRaise={stepKg => sets.raise(openExercise, stepKg)}
           onSwap={slug => swap(openExercise, slug)}
           onRemove={() => remove(openExercise)}
           onClose={goBack}

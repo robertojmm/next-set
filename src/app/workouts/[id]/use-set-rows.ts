@@ -8,6 +8,7 @@ import type { SetInput, Workout, WorkoutExercise } from '@/workouts/workout.type
 import { clearSet, storeSet } from '../actions';
 import {
   type RowsByExercise,
+  raiseRows,
   restoreRows,
   type SetRow,
   suggestRow,
@@ -63,6 +64,10 @@ export function useSetRows(workout: Workout) {
     });
   }
 
+  function raise(exercise: WorkoutExercise, stepKg: number) {
+    changeRows(exercise, rows => raiseRows(rows, exercise, stepKg));
+  }
+
   function forgetRows(exercise: WorkoutExercise) {
     setChanged(({ [exercise.id]: _, ...others }) => others);
   }
@@ -116,6 +121,7 @@ export function useSetRows(workout: Workout) {
     save,
     undo,
     addRow,
+    raise,
     forgetRows,
     retry,
     doneCount: all.filter(({ status }) => status === 'done').length,

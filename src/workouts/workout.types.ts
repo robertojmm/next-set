@@ -11,6 +11,7 @@ export interface WorkoutExercise {
   slug: string;
   name: string;
   measure: Measure;
+  equipment: string | null;
   sets: number;
   minTarget: number;
   maxTarget: number;

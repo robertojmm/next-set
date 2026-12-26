@@ -3,13 +3,14 @@ import { test } from 'node:test';
 
 import type { WorkoutExercise } from '@/workouts/workout.types';
 
-import { restoreRows, type SetRow, toRows, unsavedRows } from './set-rows';
+import { raiseRows, restoreRows, type SetRow, toRows, unsavedRows } from './set-rows';
 
 const EXERCISE: WorkoutExercise = {
   id: 'x',
   slug: 'barbell-squat',
   name: 'Barbell Squat',
   measure: 'reps',
+  equipment: 'barbell',
   sets: 3,
   minTarget: 5,
   maxTarget: 8,
@@ -39,6 +40,18 @@ test('the sets to do suggest what was done the last time', () => {
     row(1, '60', '7', 'todo'),
     row(2, '60', '7', 'todo'),
   ]);
+});
+
+test('a raise adds to the last weights and goes back to the lowest target', () => {
+  const rows = [...toRows(EXERCISE), row(3, '1', '1', 'todo')];
+
+  assert.deepEqual(raiseRows(rows, EXERCISE, 2.5), [
+    row(0, '62.5', '8', 'done'),
+    row(1, '62.5', '5', 'todo'),
+    row(2, '62.5', '5', 'todo'),
+    row(3, '62.5', '5', 'todo'),
+  ]);
+  assert.deepEqual(raiseRows(raiseRows(rows, EXERCISE, 2.5), EXERCISE, 2.5)[1].weight, '62.5');
 });
 
 test('sets done beyond the plan are kept', () => {

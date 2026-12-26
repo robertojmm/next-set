@@ -280,6 +280,12 @@ export const en = {
     lastTime: 'Last time:',
     seconds: 'seconds',
     reps: 'reps',
+    raiseReason: {
+      reps: (count: number) => `You did ${count} reps or more in every set. Time to go heavier.`,
+      time: (count: number) =>
+        `You held ${count} seconds or more in every set. Time to go heavier.`,
+    },
+    raise: (kg: number) => `+${kg} kg`,
     addSet: '+ Add set',
     chooseAnother: 'Choose another exercise',
     swap: 'Swap it, only today, for…',

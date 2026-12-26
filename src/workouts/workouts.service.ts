@@ -133,6 +133,7 @@ export async function getWorkout(
       'exercise.slug',
       exerciseName(language).as('name'),
       'exercise.measure',
+      'exercise.equipment',
       'workoutExercise.sets',
       'workoutExercise.minTarget',
       'workoutExercise.maxTarget',
