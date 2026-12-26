@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Next Set</title>
+  <rect width="512" height="512" rx="112" fill="#0a0a0a"/>
+  <g fill="#9ae600" transform="rotate(-45 256 256)">
+    <rect x="166" y="236" width="180" height="40"/>
+    <rect x="148" y="156" width="46" height="200" rx="16"/>
+    <rect x="318" y="156" width="46" height="200" rx="16"/>
+    <rect x="100" y="192" width="38" height="128" rx="14"/>
+    <rect x="374" y="192" width="38" height="128" rx="14"/>
+  </g>
+</svg>

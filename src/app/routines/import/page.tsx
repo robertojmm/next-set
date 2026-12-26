@@ -7,7 +7,7 @@ import { listExercises } from '@/exercises/exercises.service';
 
 import { RoutineImport } from './routine-import';
 
-export const metadata: Metadata = { title: 'Create with an AI · Gym Tracker' };
+export const metadata: Metadata = { title: 'Create with an AI' };
 
 export default async function ImportRoutinePage() {
   await requireUser();

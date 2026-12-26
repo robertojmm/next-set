@@ -6,7 +6,7 @@ import { LocalDate } from '@/components/local-date';
 import { getDatabase } from '@/database/connection';
 import { listWorkouts } from '@/workouts/workouts.service';
 
-export const metadata: Metadata = { title: 'History · Gym Tracker' };
+export const metadata: Metadata = { title: 'History' };
 
 export default async function WorkoutsPage() {
   const user = await requireUser();

@@ -15,12 +15,12 @@ export function createDatabase(url: string): Kysely<Database> {
   });
 }
 
-const shared = globalThis as typeof globalThis & { gymTrackerDatabase?: Kysely<Database> };
+const shared = globalThis as typeof globalThis & { nextSetDatabase?: Kysely<Database> };
 
 export function getDatabase(): Kysely<Database> {
-  shared.gymTrackerDatabase ??= createDatabase(getDatabaseUrl());
+  shared.nextSetDatabase ??= createDatabase(getDatabaseUrl());
 
-  return shared.gymTrackerDatabase;
+  return shared.nextSetDatabase;
 }
 
 export function getDatabaseUrl(): string {

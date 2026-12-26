@@ -7,7 +7,7 @@ import { listExercises } from '@/exercises/exercises.service';
 import { findRoutine } from '../../find-routine';
 import { RoutineEditor } from '../../routine-editor';
 
-export const metadata: Metadata = { title: 'Edit routine · Gym Tracker' };
+export const metadata: Metadata = { title: 'Edit routine' };
 
 export default async function EditRoutinePage({ params }: PageProps<'/routines/[id]/edit'>) {
   const routine = await findRoutine((await params).id);

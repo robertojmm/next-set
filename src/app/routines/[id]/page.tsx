@@ -10,7 +10,7 @@ import { DeleteRoutineButton } from './delete-routine-button';
 export async function generateMetadata({ params }: PageProps<'/routines/[id]'>): Promise<Metadata> {
   const { name } = await findRoutine((await params).id);
 
-  return { title: `${name} · Gym Tracker` };
+  return { title: name };
 }
 
 export default async function RoutinePage({ params }: PageProps<'/routines/[id]'>) {

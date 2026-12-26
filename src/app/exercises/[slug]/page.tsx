@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   const exercise = await findExercise((await params).slug);
 
-  return { title: `${exercise?.name ?? 'Not found'} · Gym Tracker` };
+  return { title: exercise?.name ?? 'Not found' };
 }
 
 export default async function ExercisePage({ params }: PageProps<'/exercises/[slug]'>) {

@@ -5,7 +5,7 @@ import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { listRoutines } from '@/routines/routines.service';
 
-export const metadata: Metadata = { title: 'Routines · Gym Tracker' };
+export const metadata: Metadata = { title: 'Routines' };
 
 export default async function RoutinesPage() {
   const user = await requireUser();

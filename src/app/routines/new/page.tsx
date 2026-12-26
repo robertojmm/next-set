@@ -7,7 +7,7 @@ import { listExercises } from '@/exercises/exercises.service';
 
 import { RoutineEditor } from '../routine-editor';
 
-export const metadata: Metadata = { title: 'New routine · Gym Tracker' };
+export const metadata: Metadata = { title: 'New routine' };
 
 const EMPTY_ROUTINE = { name: '', days: [{ name: 'Day A', exercises: [] }] };
 

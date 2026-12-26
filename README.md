@@ -1,4 +1,4 @@
-# Gym Tracker
+# Next Set
 
 A web app to log gym workouts. Work in progress.
 
@@ -19,6 +19,10 @@ pnpm dev        # http://localhost:3000
 ## Accounts
 
 Signing up needs an invitation. `pnpm invite` prints a link that works once, for 7 days. It uses the database in `DATABASE_URL`.
+
+## On a phone
+
+Open the deployed app in Chrome for Android and choose Install app in its menu. It needs HTTPS and a connection: there is no offline mode.
 
 ## Checks
 

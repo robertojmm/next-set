@@ -1,11 +1,17 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Gym Tracker',
+  title: { default: 'Next Set', template: '%s · Next Set' },
   description: 'Workout tracker',
+  appleWebApp: { capable: true, title: 'Next Set', statusBarStyle: 'black' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#0a0a0a',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

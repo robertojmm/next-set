@@ -7,7 +7,7 @@ import { getDatabase } from '@/database/connection';
 import { SignUpForm } from './sign-up-form';
 
 export const metadata: Metadata = {
-  title: 'Create your account · Gym Tracker',
+  title: 'Create your account',
   referrer: 'no-referrer',
   robots: { index: false },
 };

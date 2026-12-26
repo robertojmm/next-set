@@ -6,7 +6,7 @@ import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { listExercises, listMuscles } from '@/exercises/exercises.service';
 
-export const metadata: Metadata = { title: 'Exercises · Gym Tracker' };
+export const metadata: Metadata = { title: 'Exercises' };
 
 const USES_MACHINE: Record<string, boolean | undefined> = { yes: true, no: false };
 

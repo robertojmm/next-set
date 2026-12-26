@@ -12,7 +12,7 @@ import { WorkoutHeader } from './workout-header';
 import { WorkoutSummary } from './workout-summary';
 import { WorkoutTracker } from './workout-tracker';
 
-export const metadata: Metadata = { title: 'Workout · Gym Tracker' };
+export const metadata: Metadata = { title: 'Workout' };
 
 export default async function WorkoutPage({ params }: PageProps<'/workouts/[id]'>) {
   const user = await requireUser();
