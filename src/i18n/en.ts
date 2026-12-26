@@ -307,6 +307,17 @@ export const en = {
     close: 'Close',
     skip: 'Skip',
   },
+  progress: {
+    title: 'Your progress',
+    empty: 'Finish a workout with this exercise and your progress will be here.',
+    onlyOne: 'The chart starts with your second workout.',
+    record: 'Best set',
+    heaviest: 'Your heaviest set of each workout. Slide over the chart to see them.',
+    longest: 'Your best set of each workout. Slide over the chart to see them.',
+    weight: 'Weight (kg)',
+    amount: { reps: 'Reps', time: 'Seconds' },
+    seeAll: 'See them all',
+  },
   discarded: {
     cannotDoIt: 'Can you not do it?',
     explanation:

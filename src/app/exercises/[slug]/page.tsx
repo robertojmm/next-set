@@ -11,9 +11,11 @@ import { listDiscarded } from '@/exercises/discarded.service';
 import { getDrawingSource } from '@/exercises/drawing-source';
 import { getExerciseBySlug } from '@/exercises/exercises.service';
 import { getLanguage, getTexts } from '@/i18n/server';
+import { listBestSets } from '@/progress/progress.service';
 import { listRoutinesWith } from '@/routines/routines.service';
 
 import { DiscardSection } from './discard-section';
+import { ProgressSection } from './progress-section';
 
 const findExercise = cache(async (slug: string) =>
   getExerciseBySlug(getDatabase(), await getLanguage(), slug),
@@ -37,9 +39,10 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
     notFound();
   }
 
-  const [discarded, routines] = await Promise.all([
+  const [discarded, routines, bestSets] = await Promise.all([
     listDiscarded(getDatabase(), user.id),
     listRoutinesWith(getDatabase(), user.id, exercise.slug),
+    listBestSets(getDatabase(), user.id, exercise.id),
   ]);
   const { exercises: texts, noEquipment, ...names } = await getTexts();
   const listMuscles = (muscles: string[]) =>
@@ -92,6 +95,8 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
             : noEquipment}
         </dd>
       </dl>
+
+      <ProgressSection sets={bestSets} measure={exercise.measure} />
 
       <section className="flex flex-col gap-3">
         <h2 className="font-semibold text-xl">{texts.howTo}</h2>

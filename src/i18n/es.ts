@@ -321,6 +321,17 @@ export const es: typeof en = {
     close: 'Cerrar',
     skip: 'Saltar',
   },
+  progress: {
+    title: 'Tu progreso',
+    empty: 'Termina un entreno con este ejercicio y aquí verás tu progreso.',
+    onlyOne: 'La gráfica empieza con tu segundo entreno.',
+    record: 'Mejor serie',
+    heaviest: 'Tu serie más pesada de cada entreno. Desliza sobre la gráfica para verlas.',
+    longest: 'Tu mejor serie de cada entreno. Desliza sobre la gráfica para verlas.',
+    weight: 'Peso (kg)',
+    amount: { reps: 'Repeticiones', time: 'Segundos' },
+    seeAll: 'Ver todas',
+  },
   discarded: {
     cannotDoIt: '¿No puedes hacerlo?',
     explanation:
