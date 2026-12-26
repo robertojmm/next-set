@@ -1,14 +1,17 @@
 import type { ColumnType, Generated } from 'kysely';
 
 export interface Database {
+  account: AccountTable;
   exercise: ExerciseTable;
   invitation: InvitationTable;
   pushSubscription: PushSubscriptionTable;
   rateLimit: RateLimitTable;
+  recoveryCode: RecoveryCodeTable;
   rest: RestTable;
   routine: RoutineTable;
   routineDay: RoutineDayTable;
   routineExercise: RoutineExerciseTable;
+  session: SessionTable;
   user: UserTable;
   workout: WorkoutTable;
   workoutExercise: WorkoutExerciseTable;
@@ -56,8 +59,28 @@ export interface WorkoutSetTable {
   completedAt: ColumnType<Date, Date | undefined, Date>;
 }
 
+export interface AccountTable {
+  id: string;
+  userId: string;
+  providerId: string;
+  password: string | null;
+  updatedAt: Date;
+}
+
+export interface SessionTable {
+  id: string;
+  userId: string;
+}
+
+export interface RecoveryCodeTable {
+  userId: string;
+  codeHash: string;
+  createdAt: ColumnType<Date, Date | undefined, Date>;
+}
+
 export interface UserTable {
   id: string;
+  username: Generated<string | null>;
   name: string;
   email: string;
   emailVerified: boolean;

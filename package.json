@@ -2,7 +2,7 @@
   "name": "next-set",
   "private": true,
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packageManager": "pnpm@10.34.6",
   "engines": {
     "node": ">=22.20.0",
@@ -19,7 +19,9 @@
     "test": "tsx --test \"src/**/*.test.ts\"",
     "check": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "version:minor": "node scripts/version.mjs minor",
+    "version:patch": "node scripts/version.mjs patch"
   },
   "dependencies": {
     "better-auth": "1.7.10",

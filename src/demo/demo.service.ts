@@ -1,7 +1,8 @@
-import { createHmac, randomBytes, randomUUID } from 'node:crypto';
-import { type Kysely, sql } from 'kysely';
+import { randomBytes, randomUUID } from 'node:crypto';
+import type { Kysely } from 'kysely';
 
 import type { Auth } from '@/auth/auth';
+import { isWithinLimit, type Visitor } from '@/auth/visitor-limit';
 import type { Database } from '@/database/database.type';
 
 import { fillDemo } from './fill-demo';
@@ -11,6 +12,7 @@ export const MAX_OPEN_DEMOS = 300;
 export const MAX_DEMOS_PER_VISITOR = 5;
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
+const VISITOR_LIMIT = { name: 'demo', max: MAX_DEMOS_PER_VISITOR, windowMs: ONE_HOUR_MS };
 
 export type DemoProblem = 'busy' | 'full';
 export type OpenedDemo = { username: string; password: string } | { problem: DemoProblem };
@@ -18,12 +20,12 @@ export type OpenedDemo = { username: string; password: string } | { problem: Dem
 export async function openDemo(
   db: Kysely<Database>,
   auth: Auth,
-  visitor: { ip: string | null; secret: string },
+  visitor: Visitor,
   now = new Date(),
 ): Promise<OpenedDemo> {
   await forgetOldDemos(db, now);
 
-  if (visitor.ip && !(await countVisit(db, hashIp(visitor.ip, visitor.secret), now))) {
+  if (!(await isWithinLimit(db, visitor, VISITOR_LIMIT, now))) {
     return { problem: 'busy' };
   }
 
@@ -87,31 +89,4 @@ async function forgetOldDemos(db: Kysely<Database>, now: Date): Promise<void> {
     .where('isDemo', '=', true)
     .where('createdAt', '<', new Date(now.getTime() - DEMO_HOURS * ONE_HOUR_MS))
     .execute();
-  await db
-    .deleteFrom('rateLimit')
-    .where('key', 'like', 'demo:%')
-    .where('lastRequest', '<=', String(now.getTime() - ONE_HOUR_MS))
-    .execute();
-}
-
-async function countVisit(db: Kysely<Database>, visitor: string, now: Date): Promise<boolean> {
-  const { count } = await db
-    .insertInto('rateLimit')
-    .values({
-      id: randomUUID(),
-      key: `demo:${visitor}`,
-      count: 1,
-      lastRequest: String(now.getTime()),
-    })
-    .onConflict(conflict =>
-      conflict.column('key').doUpdateSet({ count: sql<number>`${sql.ref('rateLimit.count')} + 1` }),
-    )
-    .returning('count')
-    .executeTakeFirstOrThrow();
-
-  return count <= MAX_DEMOS_PER_VISITOR;
-}
-
-function hashIp(ip: string, secret: string): string {
-  return createHmac('sha256', secret).update(ip).digest('hex');
 }

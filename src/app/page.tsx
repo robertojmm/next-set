@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { findRecoveryCodeDate } from '@/auth/recovery.service';
 import { requireUser } from '@/auth/session';
 import { AppVersion } from '@/components/app-version';
 import { getDatabase } from '@/database/connection';
@@ -19,7 +20,10 @@ const LINKS = [
 
 export default async function HomePage() {
   const user = await requireUser();
-  const { open, next } = await getToday(getDatabase(), user.id);
+  const [{ open, next }, recoveryCodeDate] = await Promise.all([
+    getToday(getDatabase(), user.id),
+    findRecoveryCodeDate(getDatabase(), user.id),
+  ]);
 
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 py-20">
@@ -76,7 +80,20 @@ export default async function HomePage() {
           </Link>
         ))}
       </nav>
+      {!user.isDemo && !recoveryCodeDate && (
+        <Link href="/recovery-code" className="rounded-xl bg-neutral-900 p-4 text-sm">
+          <span className="block font-semibold">Get your recovery code</span>
+          <span className="block text-neutral-400">
+            Without it, you cannot get back in if you forget your password.
+          </span>
+        </Link>
+      )}
       {!user.isDemo && <InviteFriend />}
+      {recoveryCodeDate && (
+        <Link href="/recovery-code" className="p-2 text-center text-neutral-400 text-sm">
+          Recovery code
+        </Link>
+      )}
       <SignOutButton label={user.isDemo ? 'Leave the demo' : undefined} />
       <AppVersion />
     </main>

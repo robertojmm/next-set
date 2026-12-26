@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { getSession } from '@/auth/session';
@@ -18,6 +19,9 @@ export default async function SignInPage() {
     <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
       <h1 className="font-bold text-3xl">Next Set</h1>
       <SignInForm />
+      <Link href="/recover" className="text-center text-neutral-400 text-sm underline">
+        Forgot your password?
+      </Link>
       <DemoButton />
       <AppVersion />
     </main>

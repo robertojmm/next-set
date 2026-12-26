@@ -44,6 +44,7 @@
 - [Accounts](#accounts)
   - [Demo accounts](#demo-accounts)
 - [Database](#database)
+- [Versioning](#versioning)
 - [Deployment (Vercel)](#deployment-vercel)
 - [Credits](#credits)
 - [License](#license)
@@ -56,6 +57,7 @@
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
 - **History** of every workout.
+- **Accounts** by invitation, with a recovery code in case the password is forgotten.
 - **A demo** to try it without an invitation.
 - **Installable** on Android as an app. Opening it needs a connection.
 
@@ -73,13 +75,14 @@
 - **One open workout per user**, guaranteed by a [partial unique index](src/database/migrations/006_workouts.ts) and not only by the code.
 - **Functions instead of layers.** The services are plain functions that receive the database. For an app of this size, a hexagonal architecture would be more code than logic.
 - **No API of its own.** Pages read the database in server components and write through server actions, which check the session and validate what they receive.
-- **No email.** Accounts only need a username and a password. There is no way to recover a forgotten password yet.
+- **No email.** Accounts only need a username and a password. Whoever forgets the password sets a new one with a recovery code, which works once and gives another.
 
 ## Privacy and security
 
-- Signing up needs an invitation, except for the demos, and every page other than signing in and up needs a session.
+- Signing up needs an invitation, except for the demos, and every page needs a session, other than those to sign in, sign up and recover the account.
 - Every query on routines and workouts is limited to their owner.
-- Only a SHA-256 hash of each invitation is kept, so its link cannot be read from the database.
+- Only a SHA-256 hash of each invitation and recovery code is kept, so neither can be read from the database.
+- Recovering an account closes all its sessions, in the [same transaction](src/auth/recovery.service.ts) that uses up the code. Attempts are limited to 10 every 15 minutes from the same IP address.
 - Neither the IP address nor the browser of each session is stored with it.
 - Notifications carry no data: they only say that the rest is over. The server only sends them to the [push services of the browsers](src/notifications/push-endpoint.ts).
 
@@ -143,6 +146,10 @@ Anyone can try the app from the sign-in page:
 `pnpm start:db` runs PGlite, which needs no installation, listens on port 5434 and keeps its data in `.pglite`. Any other Postgres works too: set its url in `DATABASE_URL`.
 
 Migrations are in `src/database/migrations`, listed in its `index.ts`, and are run by hand with `pnpm migrate`.
+
+## Versioning
+
+Before every push, raise the minor version with `pnpm version:minor`, or the patch version with `pnpm version:patch`. The app shows it on the home and sign-in pages.
 
 ## Deployment (Vercel)
 

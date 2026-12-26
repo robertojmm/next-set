@@ -28,5 +28,5 @@ export async function signUp(
     return { username, problem };
   }
 
-  redirect('/');
+  redirect('/recovery-code');
 }
