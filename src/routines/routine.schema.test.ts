@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
+import { en } from '@/i18n/en';
 import { isUuid } from '@/uuid';
 
 import { parseRoutine } from './routine.schema';
@@ -22,7 +23,7 @@ describe('parseRoutine', () => {
       days: [{ name: ' Day A ', exercises: [{ ...SQUAT, id: 'x' }] }],
     };
 
-    assert.deepEqual(parseRoutine(value), {
+    assert.deepEqual(parseRoutine(value, en.routineProblems), {
       input: { name: 'Full body', days: [{ name: 'Day A', exercises: [SQUAT] }] },
     });
   });
@@ -43,13 +44,13 @@ describe('parseRoutine', () => {
     ];
 
     for (const [value, problem] of cases) {
-      assert.deepEqual(parseRoutine(value), { problem });
+      assert.deepEqual(parseRoutine(value, en.routineProblems), { problem });
     }
   });
 
   test('turns down anything that is not a routine', () => {
     for (const value of [null, undefined, 'text', 3, [], {}, { name: 'x' }]) {
-      assert.ok('problem' in parseRoutine(value));
+      assert.ok('problem' in parseRoutine(value, en.routineProblems));
     }
   });
 });

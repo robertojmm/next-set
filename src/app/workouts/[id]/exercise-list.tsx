@@ -1,4 +1,5 @@
 import { formatTarget } from '@/exercises/format';
+import { useTexts } from '@/i18n/language-provider';
 import type { WorkoutExercise } from '@/workouts/workout.types';
 
 import type { SetRow } from './set-rows';
@@ -53,8 +54,10 @@ function Progress({
   count: number;
   hasFailed: boolean;
 }) {
+  const texts = useTexts().workouts;
+
   if (hasFailed) {
-    return <span className="font-semibold text-red-400 text-sm">Not saved</span>;
+    return <span className="font-semibold text-red-400 text-sm">{texts.notSaved}</span>;
   }
 
   const color =

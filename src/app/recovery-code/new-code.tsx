@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 
 import { FormError } from '@/components/form';
 import { RecoveryCodePanel } from '@/components/recovery-code-panel';
+import { useTexts } from '@/i18n/language-provider';
 
 import { newRecoveryCode } from './actions';
 
@@ -12,6 +13,7 @@ const MAIN_BUTTON =
   'flex h-12 cursor-pointer items-center justify-center rounded-xl bg-lime-400 font-semibold text-neutral-950 disabled:opacity-60';
 
 export function NewCode({ username, hasCode }: { username: string; hasCode: boolean }) {
+  const { back, recovery: texts } = useTexts();
   const [code, setCode] = useState<string | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -32,7 +34,7 @@ export function NewCode({ username, hasCode }: { username: string; hasCode: bool
       <>
         <RecoveryCodePanel code={code} username={username} />
         <Link href="/" className={MAIN_BUTTON}>
-          I have saved it
+          {texts.saved}
         </Link>
       </>
     );
@@ -41,11 +43,11 @@ export function NewCode({ username, hasCode }: { username: string; hasCode: bool
   return (
     <>
       <button type="button" onClick={create} disabled={isPending} className={MAIN_BUTTON}>
-        {hasCode ? 'Replace my code' : 'Get my code'}
+        {hasCode ? texts.replace : texts.create}
       </button>
-      <FormError>{hasFailed && 'The code could not be created. Try again.'}</FormError>
+      <FormError>{hasFailed && texts.createFailed}</FormError>
       <Link href="/" className="p-2 text-center text-neutral-400 text-sm">
-        {hasCode ? 'Back' : 'Not now'}
+        {hasCode ? back : texts.notNow}
       </Link>
     </>
   );

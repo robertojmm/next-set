@@ -1,13 +1,16 @@
 import { parseJson } from './parse-json';
-import { type ParsedRoutine, parseRoutine } from './routine.schema';
-import { UnknownExerciseError } from './routine.types';
+import { type ParsedRoutine, parseRoutine, type RoutineTexts } from './routine.schema';
 
-export function readRoutine(text: string, knownSlugs: Set<string>): ParsedRoutine {
+export function readRoutine(
+  text: string,
+  knownSlugs: Set<string>,
+  texts: RoutineTexts,
+): ParsedRoutine {
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
 
   if (start === -1 || end < start) {
-    return { problem: 'There is no JSON in that text. Paste the whole answer of the AI.' };
+    return { problem: texts.noJson };
   }
 
   let value: unknown;
@@ -15,13 +18,10 @@ export function readRoutine(text: string, knownSlugs: Set<string>): ParsedRoutin
   try {
     value = parseJson(text.slice(start, end + 1));
   } catch {
-    return {
-      problem:
-        'The JSON is broken or incomplete. Copy the answer again, or ask the AI to repeat it.',
-    };
+    return { problem: texts.brokenJson };
   }
 
-  const parsed = parseRoutine(value);
+  const parsed = parseRoutine(value, texts);
 
   if ('problem' in parsed) {
     return parsed;
@@ -30,5 +30,5 @@ export function readRoutine(text: string, knownSlugs: Set<string>): ParsedRoutin
   const slugs = parsed.input.days.flatMap(day => day.exercises.map(({ slug }) => slug));
   const unknown = [...new Set(slugs)].filter(slug => !knownSlugs.has(slug));
 
-  return unknown.length > 0 ? { problem: new UnknownExerciseError(unknown).message } : parsed;
+  return unknown.length > 0 ? { problem: texts.unknownExercises(unknown) } : parsed;
 }

@@ -7,8 +7,11 @@ import { cache } from 'react';
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { getExerciseBySlug } from '@/exercises/exercises.service';
+import { getLanguage, getTexts } from '@/i18n/server';
 
-const findExercise = cache((slug: string) => getExerciseBySlug(getDatabase(), slug));
+const findExercise = cache(async (slug: string) =>
+  getExerciseBySlug(getDatabase(), await getLanguage(), slug),
+);
 
 export async function generateMetadata({
   params,
@@ -17,7 +20,7 @@ export async function generateMetadata({
 
   const exercise = await findExercise((await params).slug);
 
-  return { title: exercise?.name ?? 'Not found' };
+  return { title: exercise?.name ?? (await getTexts()).notFound.title };
 }
 
 export default async function ExercisePage({ params }: PageProps<'/exercises/[slug]'>) {
@@ -29,13 +32,16 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
     notFound();
   }
 
-  const videos = new URLSearchParams({ search_query: `${exercise.name} technique` });
+  const { exercises: texts, noEquipment, ...names } = await getTexts();
+  const listMuscles = (muscles: string[]) =>
+    muscles.map(muscle => names.muscles[muscle] ?? muscle).join(', ');
+  const videos = new URLSearchParams({ search_query: texts.videoSearch(exercise.name) });
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-5">
       <header className="flex flex-col gap-1">
         <Link href="/exercises" className="py-2 text-neutral-400 text-sm">
-          ← Exercises
+          ← {texts.title}
         </Link>
         <h1 className="font-bold text-3xl">{exercise.name}</h1>
       </header>
@@ -47,7 +53,7 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
               <Image
                 key={image}
                 src={`/exercises/${image}`}
-                alt={`${exercise.name}, position ${index + 1} of ${exercise.images.length}`}
+                alt={texts.drawing(exercise.name, index + 1, exercise.images.length)}
                 width={600}
                 height={600}
                 unoptimized
@@ -56,15 +62,15 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
             ))}
           </div>
           <figcaption className="text-neutral-500 text-xs">
-            Drawings by{' '}
+            {texts.drawingsBy}{' '}
             <a href="https://github.com/everkinetic/data" className="underline">
               Everkinetic
             </a>
-            , via{' '}
+            , {texts.via}{' '}
             <a href="https://wger.de" className="underline">
               wger
             </a>
-            , resized ·{' '}
+            , {texts.resized} ·{' '}
             <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">
               CC BY-SA 3.0
             </a>
@@ -73,20 +79,24 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
       )}
 
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl bg-neutral-900 p-4">
-        <dt className="text-neutral-400">Main muscles</dt>
-        <dd className="first-letter:uppercase">{exercise.primaryMuscles.join(', ')}</dd>
+        <dt className="text-neutral-400">{texts.mainMuscles}</dt>
+        <dd className="first-letter:uppercase">{listMuscles(exercise.primaryMuscles)}</dd>
         {exercise.secondaryMuscles.length > 0 && (
           <>
-            <dt className="text-neutral-400">Also works</dt>
-            <dd className="first-letter:uppercase">{exercise.secondaryMuscles.join(', ')}</dd>
+            <dt className="text-neutral-400">{texts.alsoWorks}</dt>
+            <dd className="first-letter:uppercase">{listMuscles(exercise.secondaryMuscles)}</dd>
           </>
         )}
-        <dt className="text-neutral-400">Equipment</dt>
-        <dd className="first-letter:uppercase">{exercise.equipment ?? 'none'}</dd>
+        <dt className="text-neutral-400">{texts.equipment}</dt>
+        <dd className="first-letter:uppercase">
+          {exercise.equipment
+            ? (names.equipment[exercise.equipment] ?? exercise.equipment)
+            : noEquipment}
+        </dd>
       </dl>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-semibold text-xl">How to do it</h2>
+        <h2 className="font-semibold text-xl">{texts.howTo}</h2>
         <ol className="flex list-decimal flex-col gap-3 pl-5 text-neutral-300 marker:text-lime-400">
           {exercise.instructions.map(step => (
             <li key={step}>{step}</li>
@@ -100,7 +110,7 @@ export default async function ExercisePage({ params }: PageProps<'/exercises/[sl
         rel="noreferrer"
         className="rounded-xl border border-neutral-700 p-4 text-center font-semibold hover:bg-neutral-900"
       >
-        Find videos on YouTube
+        {texts.videos}
       </a>
     </main>
   );

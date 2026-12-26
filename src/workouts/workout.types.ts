@@ -44,6 +44,6 @@ export interface NextDay {
 }
 
 export interface Today {
-  open?: { id: string; name: string };
+  open?: { id: string; name: string; routineName: string | null };
   next?: NextDay;
 }

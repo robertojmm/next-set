@@ -3,29 +3,28 @@ import Link from 'next/link';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { getTexts } from '@/i18n/server';
 import { listRoutines } from '@/routines/routines.service';
 
-export const metadata: Metadata = { title: 'Routines' };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTexts()).routines.title };
+}
 
 export default async function RoutinesPage() {
   const user = await requireUser();
+  const { homeLink, routines: texts, trainer } = await getTexts();
   const routines = await listRoutines(getDatabase(), user.id);
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-5">
       <header className="flex flex-col gap-1">
         <Link href="/" className="py-2 text-neutral-400 text-sm">
-          ← Home
+          ← {homeLink}
         </Link>
-        <h1 className="font-bold text-3xl">Routines</h1>
+        <h1 className="font-bold text-3xl">{texts.title}</h1>
       </header>
 
-      {routines.length === 0 && (
-        <p className="text-neutral-400">
-          You have no routines yet. A routine is the plan you repeat: its days, and the exercises of
-          each one.
-        </p>
-      )}
+      {routines.length === 0 && <p className="text-neutral-400">{texts.empty}</p>}
 
       <ul className="flex flex-col gap-2">
         {routines.map(routine => (
@@ -35,9 +34,7 @@ export default async function RoutinesPage() {
               className="flex flex-col gap-1 rounded-xl bg-neutral-900 p-4 hover:bg-neutral-800"
             >
               <span className="font-semibold">{routine.name}</span>
-              <span className="text-neutral-400 text-sm">
-                {routine.dayCount === 1 ? '1 day' : `${routine.dayCount} days`}
-              </span>
+              <span className="text-neutral-400 text-sm">{texts.dayCount(routine.dayCount)}</span>
             </Link>
           </li>
         ))}
@@ -47,13 +44,13 @@ export default async function RoutinesPage() {
         href="/routines/new"
         className="rounded-xl bg-lime-400 p-4 text-center font-semibold text-neutral-950"
       >
-        New routine
+        {texts.new}
       </Link>
       <Link
         href="/routines/import"
         className="rounded-xl border border-neutral-700 p-4 text-center font-semibold hover:bg-neutral-900"
       >
-        Create with an AI
+        {trainer.title}
       </Link>
     </main>
   );

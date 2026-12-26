@@ -5,6 +5,7 @@ import { type FormEvent, useState, useTransition } from 'react';
 
 import { FormError, SubmitButton, TextField } from '@/components/form';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
+import { useTexts } from '@/i18n/language-provider';
 import type { RoutineInput } from '@/routines/routine.types';
 
 import { saveRoutine } from './actions';
@@ -27,6 +28,7 @@ export function RoutineEditor({
   initial: RoutineInput;
   exercises: ExerciseSummary[];
 }) {
+  const { dayName, editor: texts } = useTexts();
   const router = useRouter();
   const [name, setName] = useState(initial.name);
   const [days, setDays] = useState(() => toEditorDays(initial.days));
@@ -39,7 +41,7 @@ export function RoutineEditor({
 
     startTransition(async () => {
       const result = await saveRoutine(routineId, toRoutineInput(name, days)).catch(() => ({
-        problem: 'The routine could not be saved. Try again.',
+        problem: texts.saveFailed,
       }));
 
       if ('problem' in result) {
@@ -53,10 +55,10 @@ export function RoutineEditor({
   return (
     <form onSubmit={save} className="flex flex-col gap-6">
       <TextField
-        label="Name"
+        label={texts.name}
         value={name}
         onChange={event => setName(event.target.value)}
-        placeholder="Full body"
+        placeholder={texts.namePlaceholder}
         maxLength={60}
         required
       />
@@ -77,14 +79,14 @@ export function RoutineEditor({
 
       <button
         type="button"
-        onClick={() => setDays([...days, newDay(days.length)])}
+        onClick={() => setDays([...days, newDay(days.length, dayName)])}
         className="h-12 cursor-pointer rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900"
       >
-        Add day
+        {texts.addDay}
       </button>
 
       <FormError>{problem}</FormError>
-      <SubmitButton isPending={isPending}>Save routine</SubmitButton>
+      <SubmitButton isPending={isPending}>{texts.save}</SubmitButton>
     </form>
   );
 }

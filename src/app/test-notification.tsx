@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from 'react';
 
+import { useTexts } from '@/i18n/language-provider';
 import { testNotification } from '@/notifications/actions';
 import { canNotify, subscribeToPush } from '@/notifications/push-subscription';
 
 export function TestNotification({ publicKey }: { publicKey?: string }) {
+  const texts = useTexts().notifications;
   const [message, setMessage] = useState('');
   const [isPending, setIsPending] = useState(false);
 
@@ -26,32 +28,30 @@ export function TestNotification({ publicKey }: { publicKey?: string }) {
 
   async function send(): Promise<string> {
     if (!canNotify()) {
-      return 'This browser does not support notifications.';
+      return texts.unsupported;
     }
 
     if (!publicKey) {
-      return 'The server has no notification keys (VAPID).';
+      return texts.noKeys;
     }
 
     if ((await Notification.requestPermission()) !== 'granted') {
-      return 'Notifications are blocked. Allow them in the settings of this site.';
+      return texts.blocked;
     }
 
     if (!(await subscribeToPush(publicKey))) {
-      return 'This device could not be registered.';
+      return texts.notRegistered;
     }
 
-    setMessage('It arrives in 5 seconds. Lock the phone to try it for real.');
+    setMessage(texts.coming);
 
-    return (await testNotification())
-      ? 'Sent. If you did not see it, check the notification settings of your phone.'
-      : 'The server could not send it.';
+    return (await testNotification()) ? texts.sent : texts.notSent;
   }
 
   async function run() {
     setIsPending(true);
     setMessage('');
-    setMessage(await send().catch(() => 'Something failed. Try again.'));
+    setMessage(await send().catch(() => texts.failed));
     setIsPending(false);
   }
 
@@ -61,7 +61,7 @@ export function TestNotification({ publicKey }: { publicKey?: string }) {
         type="button"
         onClick={run}
         disabled={isPending}
-        aria-label="Test notifications"
+        aria-label={texts.test}
         className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-neutral-900 hover:bg-neutral-800 disabled:opacity-40"
       >
         <svg

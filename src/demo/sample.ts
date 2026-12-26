@@ -1,10 +1,11 @@
+import type { Texts } from '@/i18n/texts';
 import type { RoutineInput } from '@/routines/routine.types';
 
-export const SAMPLE_ROUTINE: RoutineInput = {
-  name: 'Push, pull, legs',
+export const buildSampleRoutine = (names: Texts['demoRoutine']): RoutineInput => ({
+  name: names.name,
   days: [
     {
-      name: 'Push',
+      name: names.push,
       exercises: [
         exercise('dumbbell-bench-press', 3, 8, 12, 90),
         exercise('dumbbell-shoulder-press', 3, 8, 12, 90),
@@ -13,7 +14,7 @@ export const SAMPLE_ROUTINE: RoutineInput = {
       ],
     },
     {
-      name: 'Pull',
+      name: names.pull,
       exercises: [
         exercise('wide-grip-lat-pulldown', 3, 8, 12, 90),
         exercise('seated-cable-rows', 3, 8, 12, 90),
@@ -22,7 +23,7 @@ export const SAMPLE_ROUTINE: RoutineInput = {
       ],
     },
     {
-      name: 'Legs',
+      name: names.legs,
       exercises: [
         exercise('barbell-squat', 4, 5, 8, 150),
         exercise('lying-leg-curls', 3, 8, 12, 90),
@@ -30,7 +31,7 @@ export const SAMPLE_ROUTINE: RoutineInput = {
       ],
     },
   ],
-};
+});
 
 export const SAMPLE_WEIGHTS: Record<string, { startKg: number; stepKg: number } | undefined> = {
   'dumbbell-bench-press': { startKg: 20, stepKg: 2 },

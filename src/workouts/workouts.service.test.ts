@@ -71,7 +71,7 @@ describe('workouts', () => {
   }
 
   async function read(id: string): Promise<Workout> {
-    const workout = await getWorkout(db, ANA, id);
+    const workout = await getWorkout(db, ANA, id, 'en');
     assert.ok(workout);
 
     return workout;
@@ -217,7 +217,11 @@ describe('workouts', () => {
   test('today shows the open workout, and nothing to someone new', async () => {
     const { id } = await start();
 
-    assert.deepEqual((await getToday(db, ANA)).open, { id, name: 'Day A' });
+    assert.deepEqual((await getToday(db, ANA)).open, {
+      id,
+      name: 'Day A',
+      routineName: 'Full body',
+    });
     assert.deepEqual(await getToday(db, LUIS), { open: undefined, next: undefined });
   });
 
@@ -241,7 +245,7 @@ describe('workouts', () => {
     await saveSet(db, ANA, squat.id, { position: 0, weightKg: 60, amount: 8 });
     const saved = await read(workout.id);
 
-    assert.equal(await getWorkout(db, LUIS, workout.id), undefined);
+    assert.equal(await getWorkout(db, LUIS, workout.id, 'en'), undefined);
     assert.equal(await saveSet(db, LUIS, squat.id, { position: 0, weightKg: 1, amount: 1 }), false);
     assert.equal(await removeSet(db, LUIS, squat.id, 0), false);
     assert.equal(await addExercise(db, LUIS, workout.id, 'plank'), false);

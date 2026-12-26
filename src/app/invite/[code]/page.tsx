@@ -3,31 +3,35 @@ import Link from 'next/link';
 
 import { isInvitationOpen } from '@/auth/invitations.service';
 import { getDatabase } from '@/database/connection';
+import { LanguagePicker } from '@/i18n/language-picker';
+import { getTexts } from '@/i18n/server';
 
 import { SignUpForm } from './sign-up-form';
 
-export const metadata: Metadata = {
-  title: 'Create your account',
-  referrer: 'no-referrer',
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: (await getTexts()).signUp.title,
+    referrer: 'no-referrer',
+    robots: { index: false },
+  };
+}
 
 export default async function InvitePage({ params }: PageProps<'/invite/[code]'>) {
   const { code } = await params;
+  const texts = (await getTexts()).signUp;
   const isOpen = await isInvitationOpen(getDatabase(), code);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
-      <h1 className="font-bold text-3xl">{isOpen ? 'Create your account' : 'Invitation closed'}</h1>
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
+      <LanguagePicker />
+      <h1 className="font-bold text-3xl">{isOpen ? texts.title : texts.closed}</h1>
       {isOpen ? (
         <SignUpForm code={code} />
       ) : (
         <>
-          <p className="text-neutral-400">
-            This invitation has expired or has already been used. Ask for a new one.
-          </p>
+          <p className="text-neutral-400">{texts.closedExplanation}</p>
           <Link href="/sign-in" className="underline underline-offset-4">
-            I already have an account
+            {texts.haveAccount}
           </Link>
         </>
       )}

@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react';
 
+import { useTexts } from '@/i18n/language-provider';
 import { canNotify, subscribeToPush } from '@/notifications/push-subscription';
 
 type Status = 'hidden' | 'offered' | 'pending' | 'failed';
 
 export function RestNotifications({ publicKey }: { publicKey: string }) {
+  const texts = useTexts().notifications;
   const [status, setStatus] = useState<Status>('hidden');
 
   useEffect(() => {
@@ -45,11 +47,11 @@ export function RestNotifications({ publicKey }: { publicKey: string }) {
         disabled={status === 'pending'}
         className="h-12 cursor-pointer rounded-xl border border-neutral-700 font-semibold disabled:opacity-40"
       >
-        Notify me when the rest ends
+        {texts.turnOn}
       </button>
       {status === 'failed' && (
         <p role="alert" className="text-red-400 text-sm">
-          Notifications could not be turned on. Try again.
+          {texts.turnOnFailed}
         </p>
       )}
     </div>

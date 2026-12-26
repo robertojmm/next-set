@@ -1,6 +1,8 @@
 import { ExerciseSelect } from '@/components/exercise-select';
 import type { Measure } from '@/database/database.type';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
+import { useTexts } from '@/i18n/language-provider';
+import type { Texts } from '@/i18n/texts';
 
 import {
   type EditorDay,
@@ -12,19 +14,16 @@ import {
 } from './editor-state';
 import { ItemControls } from './item-controls';
 
-const TARGETS: Record<Measure, { unit: string; max: number }> = {
-  reps: { unit: 'reps', max: 100 },
-  time: { unit: 'secs', max: 600 },
-};
+const MAX_TARGETS: Record<Measure, number> = { reps: 100, time: 600 };
 
-function numberFields(measure: Measure) {
-  const { unit, max } = TARGETS[measure];
+function numberFields(measure: Measure, texts: Texts['editor']) {
+  const max = MAX_TARGETS[measure];
 
   return [
-    { field: 'sets', label: 'Sets', min: 1, max: 20 },
-    { field: 'minTarget', label: `Min ${unit}`, min: 1, max },
-    { field: 'maxTarget', label: `Max ${unit}`, min: 1, max },
-    { field: 'restSeconds', label: 'Rest (s)', min: 0, max: 900 },
+    { field: 'sets', label: texts.sets, min: 1, max: 20 },
+    { field: 'minTarget', label: texts.min[measure], min: 1, max },
+    { field: 'maxTarget', label: texts.max[measure], min: 1, max },
+    { field: 'restSeconds', label: texts.rest, min: 0, max: 900 },
   ] as const;
 }
 
@@ -43,6 +42,7 @@ export function DayEditor({
   onMoveUp?: () => void;
   onMoveDown?: () => void;
 }) {
+  const texts = useTexts().editor;
   const bySlug = new Map(exercises.map(exercise => [exercise.slug, exercise]));
   const setExercises = (changed: EditorExercise[]) => onChange({ ...day, exercises: changed });
 
@@ -55,12 +55,12 @@ export function DayEditor({
   }
 
   return (
-    <fieldset className="flex flex-col gap-4 rounded-xl border border-neutral-800 p-4">
+    <fieldset className="flex min-w-0 flex-col gap-4 rounded-xl border border-neutral-800 p-4">
       <div className="flex items-center gap-2">
         <input
           value={day.name}
           onChange={event => onChange({ ...day, name: event.target.value })}
-          aria-label="Name of the day"
+          aria-label={texts.dayNameLabel}
           maxLength={60}
           required
           className="h-11 min-w-0 flex-1 rounded-lg bg-neutral-900 px-3 font-semibold"
@@ -96,7 +96,7 @@ export function DayEditor({
               />
             </div>
             <div className="grid grid-cols-4 gap-2">
-              {numberFields(measure).map(({ field, label, min, max }) => (
+              {numberFields(measure, texts).map(({ field, label, min, max }) => (
                 <label key={field} className="flex flex-col gap-1 text-neutral-400 text-xs">
                   {label}
                   <input
@@ -121,7 +121,7 @@ export function DayEditor({
       })}
 
       <ExerciseSelect
-        label={`Add an exercise to ${day.name}`}
+        label={texts.addExerciseTo(day.name)}
         exercises={exercises}
         onSelect={addExercise}
       />

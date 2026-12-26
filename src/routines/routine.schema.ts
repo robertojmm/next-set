@@ -1,45 +1,14 @@
 import { z } from 'zod';
 
+import type { Texts } from '@/i18n/texts';
+
 import type { RoutineInput } from './routine.types';
 
-const name = z
-  .string('A name is missing')
-  .trim()
-  .min(1, 'A name is missing')
-  .max(60, 'Names can have up to 60 characters');
-
-function wholeNumber(label: string, min: number, max: number) {
-  const message = `${label} must be a whole number from ${min} to ${max}`;
-
-  return z.int(message).min(min, message).max(max, message);
-}
-
-const exercise = z
-  .object({
-    slug: z.string('An exercise is missing').min(1, 'An exercise is missing'),
-    sets: wholeNumber('Sets', 1, 20),
-    minTarget: wholeNumber('Min', 1, 600),
-    maxTarget: wholeNumber('Max', 1, 600),
-    restSeconds: wholeNumber('Rest', 0, 900),
-  })
-  .refine(({ minTarget, maxTarget }) => maxTarget >= minTarget, 'Max cannot be lower than min');
-
-const routine: z.ZodType<RoutineInput> = z.object({
-  name,
-  days: z
-    .array(
-      z.object({
-        name,
-        exercises: z.array(exercise).max(20, 'A day can have up to 20 exercises'),
-      }),
-    )
-    .max(14, 'A routine can have up to 14 days'),
-});
-
+export type RoutineTexts = Texts['routineProblems'];
 export type ParsedRoutine = { input: RoutineInput } | { problem: string };
 
-export function parseRoutine(value: unknown): ParsedRoutine {
-  const { success, data, error } = routine.safeParse(value);
+export function parseRoutine(value: unknown, texts: RoutineTexts): ParsedRoutine {
+  const { success, data, error } = createSchema(texts).safeParse(value);
 
   if (success) {
     return { input: data };
@@ -47,16 +16,53 @@ export function parseRoutine(value: unknown): ParsedRoutine {
 
   const [{ path, message }] = error.issues;
 
-  return { problem: [...describePath(path), message].join(': ') };
+  return { problem: [...describePath(path, texts), message].join(': ') };
 }
 
-function describePath([list, day, inner, exercise]: PropertyKey[]): string[] {
+function createSchema(texts: RoutineTexts): z.ZodType<RoutineInput> {
+  const name = z
+    .string(texts.nameMissing)
+    .trim()
+    .min(1, texts.nameMissing)
+    .max(60, texts.nameTooLong);
+
+  const wholeNumber = (label: string, min: number, max: number) => {
+    const message = texts.wholeNumber(label, min, max);
+
+    return z.int(message).min(min, message).max(max, message);
+  };
+
+  const exercise = z
+    .object(
+      {
+        slug: z.string(texts.exerciseMissing).min(1, texts.exerciseMissing),
+        sets: wholeNumber(texts.sets, 1, 20),
+        minTarget: wholeNumber(texts.min, 1, 600),
+        maxTarget: wholeNumber(texts.max, 1, 600),
+        restSeconds: wholeNumber(texts.rest, 0, 900),
+      },
+      texts.invalid,
+    )
+    .refine(({ minTarget, maxTarget }) => maxTarget >= minTarget, texts.maxBelowMin);
+
+  const day = z.object(
+    { name, exercises: z.array(exercise, texts.invalid).max(20, texts.tooManyExercises) },
+    texts.invalid,
+  );
+
+  return z.object(
+    { name, days: z.array(day, texts.invalid).max(14, texts.tooManyDays) },
+    texts.invalid,
+  );
+}
+
+function describePath([list, day, inner, exercise]: PropertyKey[], texts: RoutineTexts): string[] {
   if (list !== 'days' || typeof day !== 'number') {
     return [];
   }
   if (inner !== 'exercises' || typeof exercise !== 'number') {
-    return [`Day ${day + 1}`];
+    return [texts.day(day + 1)];
   }
 
-  return [`Day ${day + 1}, exercise ${exercise + 1}`];
+  return [texts.dayExercise(day + 1, exercise + 1)];
 }

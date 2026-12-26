@@ -57,6 +57,7 @@
 - **A trainer with no AI bill.** A few questions make a prompt for ChatGPT, Claude or any other AI, and its answer is pasted back to create the routine.
 - **80 exercises** with their muscles, equipment and instructions, 26 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
 - **History** of every workout.
+- **In English and Spanish**, exercises and their instructions included.
 - **Accounts** by invitation, with a recovery code in case the password is forgotten.
 - **A demo** to try it without an invitation.
 - **Installable** on Android as an app. Opening it needs a connection.
@@ -76,6 +77,9 @@
 - **Functions instead of layers.** The services are plain functions that receive the database. For an app of this size, a hexagonal architecture would be more code than logic.
 - **No API of its own.** Pages read the database in server components and write through server actions, which check the session and validate what they receive.
 - **No email.** Accounts only need a username and a password. Whoever forgets the password sets a new one with a recovery code, which works once and gives another.
+
+- **The language is in a cookie, not in the URL.** Every page but the sign-in is private, so there is nothing for a search engine to index, and links work for everybody. Until one is chosen, it is that of the browser.
+- **Texts without a library.** Each language is a [typed object](src/i18n/en.ts), with functions for plurals and values. A missing translation does not compile.
 
 ## Privacy and security
 
@@ -171,13 +175,13 @@ Migrations do not run on their own. With `DATABASE_URL` and `APP_URL` of product
 pnpm exec tsx --env-file=.env.prod src/database/migrate.ts
 ```
 
-The first time, load the catalog and make the first invitation in the same way, with `src/exercises/seed.ts` and `src/auth/invite.ts`.
+The first time, load the catalog and make the first invitation in the same way, with `src/exercises/seed.ts` and `src/auth/invite.ts`. Load it again whenever `catalog.json` changes: it updates the exercises and keeps the workouts.
 
 A function waits for each rest to end and then sends its notification. It can run for up to 5 minutes, so rests longer than 4 minutes and 45 seconds do not notify.
 
 ## Credits
 
-The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here.
+The exercise catalog is a selection from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), whose data is in the public domain. Its images are not, so they are not used here. The Spanish texts are a translation made for this app.
 
 The drawings in `public/exercises`, also seen in a screenshot, are by [Everkinetic](https://github.com/everkinetic/data), taken from [wger](https://wger.de), under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They have been resized and converted to WebP, and keep that license.
 

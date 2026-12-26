@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { formatSet, formatTarget } from '@/exercises/format';
+import { useTexts } from '@/i18n/language-provider';
 import type { WorkoutExercise } from '@/workouts/workout.types';
 
 import type { SetRow } from './set-rows';
@@ -24,6 +25,7 @@ export function ExerciseView({
   onRemove: () => void;
   onClose: () => void;
 }) {
+  const texts = useTexts();
   const { name, slug, measure, sets, restSeconds, previous } = exercise;
   const next = rows.find(({ status }) => status === 'todo');
   const isComplete = rows.every(({ status }) => status === 'done');
@@ -40,23 +42,25 @@ export function ExerciseView({
         </button>
         <h1 className="break-words font-bold text-3xl">{name}</h1>
         <p className="text-neutral-400">
-          {sets} × {formatTarget(exercise)} · {restSeconds} s rest
+          {sets} × {formatTarget(exercise)} · {texts.rest(restSeconds)}
         </p>
         <Link href={`/exercises/${slug}`} className="self-start py-2 text-lime-400 text-sm">
-          How to do it
+          {texts.exercises.howTo}
         </Link>
       </header>
 
       {previous.length > 0 && (
         <p className="rounded-xl bg-neutral-900 p-4 text-neutral-300 text-sm">
-          Last time: {previous.map(set => formatSet(set, measure)).join(', ')}
+          {texts.workouts.lastTime} {previous.map(set => formatSet(set, measure)).join(', ')}
         </p>
       )}
 
       <div className="grid grid-cols-[1.5rem_1fr_1fr_4rem] items-center gap-3">
         <span />
         <span className="text-neutral-400 text-sm">kg</span>
-        <span className="text-neutral-400 text-sm">{measure === 'time' ? 'seconds' : 'reps'}</span>
+        <span className="text-neutral-400 text-sm">
+          {measure === 'time' ? texts.workouts.seconds : texts.workouts.reps}
+        </span>
         <span />
         {rows.map(row => (
           <SetFields
@@ -77,7 +81,7 @@ export function ExerciseView({
         onClick={onAddRow}
         className="cursor-pointer self-start py-2 text-lime-400"
       >
-        + Add set
+        {texts.workouts.addSet}
       </button>
 
       {isComplete && (
@@ -86,12 +90,12 @@ export function ExerciseView({
           onClick={onClose}
           className="h-14 cursor-pointer rounded-xl bg-lime-400 font-semibold text-neutral-950"
         >
-          Choose another exercise
+          {texts.workouts.chooseAnother}
         </button>
       )}
 
       <button type="button" onClick={onRemove} className="cursor-pointer p-3 text-red-400">
-        Remove exercise
+        {texts.workouts.removeExercise}
       </button>
     </>
   );
@@ -114,6 +118,8 @@ function SetFields({
   onChange: (changes: Partial<SetRow>) => void;
   onToggle: () => void;
 }) {
+  const texts = useTexts().workouts;
+  const amountLabel = measure === 'time' ? texts.secondsOfSet : texts.repsOfSet;
   const isDone = row.status === 'done';
   const isLocked = isDone || row.status === 'saving';
   const field = 'h-14 w-full rounded-xl bg-neutral-900 px-4 text-xl disabled:opacity-60';
@@ -127,7 +133,7 @@ function SetFields({
         disabled={isLocked}
         inputMode="decimal"
         placeholder="–"
-        aria-label={`Weight of set ${number} of ${name}`}
+        aria-label={texts.weightOfSet(number, name)}
         className={field}
       />
       <input
@@ -135,7 +141,7 @@ function SetFields({
         onChange={event => onChange({ amount: event.target.value })}
         disabled={isLocked}
         inputMode="numeric"
-        aria-label={`${measure === 'time' ? 'Seconds' : 'Reps'} of set ${number} of ${name}`}
+        aria-label={amountLabel(number, name)}
         className={field}
       />
       <button
@@ -143,7 +149,7 @@ function SetFields({
         onClick={onToggle}
         disabled={row.status === 'saving'}
         aria-pressed={isDone}
-        aria-label={`Set ${number} of ${name} done`}
+        aria-label={texts.setDone(number, name)}
         className={`h-14 cursor-pointer rounded-xl font-bold text-xl disabled:opacity-60 ${
           isDone ? 'bg-lime-400 text-neutral-950' : 'bg-neutral-900 text-neutral-400'
         } ${row.status === 'failed' ? 'ring-2 ring-red-400' : isNext ? 'ring-2 ring-lime-400' : ''}`}

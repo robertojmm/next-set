@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 
 import { authClient } from '@/auth/auth-client';
 
-export function SignOutButton({ label = 'Sign out' }: { label?: string }) {
+export function SignOutButton({ label }: { label: string }) {
   const router = useRouter();
 
   async function signOut() {

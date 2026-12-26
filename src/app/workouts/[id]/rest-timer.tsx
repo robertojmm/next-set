@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { useTexts } from '@/i18n/language-provider';
+
 export function RestTimer({
   endsAt,
   onChange,
@@ -9,6 +11,7 @@ export function RestTimer({
   endsAt: number;
   onChange: (endsAt: number | null) => void;
 }) {
+  const texts = useTexts().workouts;
   const [now, setNow] = useState(() => Date.now());
   const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000));
   const isOver = seconds === 0;
@@ -29,7 +32,7 @@ export function RestTimer({
     <div className="fixed inset-x-0 bottom-0 border-neutral-700 border-t bg-neutral-900 p-4">
       <div className="mx-auto flex max-w-md items-center gap-3">
         <p role="timer" className="flex-1 font-bold text-2xl tabular-nums">
-          {isOver ? 'Go!' : formatTime(seconds)}
+          {isOver ? texts.go : formatTime(seconds)}
         </p>
         {!isOver && (
           <button
@@ -45,7 +48,7 @@ export function RestTimer({
           onClick={() => onChange(null)}
           className="h-11 cursor-pointer rounded-lg bg-neutral-800 px-4"
         >
-          {isOver ? 'Close' : 'Skip'}
+          {isOver ? texts.close : texts.skip}
         </button>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { getTexts } from '@/i18n/server';
 import { parseRoutine } from '@/routines/routine.schema';
 import { UnknownExerciseError } from '@/routines/routine.types';
 import { createRoutine, deleteRoutine, updateRoutine } from '@/routines/routines.service';
@@ -14,7 +15,8 @@ export type SaveResult = { id: string } | { problem: string };
 
 export async function saveRoutine(routineId: string | null, value: unknown): Promise<SaveResult> {
   const user = await requireUser();
-  const parsed = parseRoutine(value);
+  const { routineProblems } = await getTexts();
+  const parsed = parseRoutine(value, routineProblems);
 
   if ('problem' in parsed) {
     return parsed;
@@ -24,7 +26,7 @@ export async function saveRoutine(routineId: string | null, value: unknown): Pro
     const id = await store(user.id, routineId, parsed.input);
 
     if (!id) {
-      return { problem: 'This routine no longer exists' };
+      return { problem: routineProblems.gone };
     }
 
     revalidatePath('/routines', 'layout');
@@ -32,7 +34,7 @@ export async function saveRoutine(routineId: string | null, value: unknown): Pro
     return { id };
   } catch (error) {
     if (error instanceof UnknownExerciseError) {
-      return { problem: error.message };
+      return { problem: routineProblems.unknownExercises(error.slugs) };
     }
     throw error;
   }

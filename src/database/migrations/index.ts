@@ -10,6 +10,7 @@ import * as restNotifications from './007_rest_notifications';
 import * as invitedBy from './008_invited_by';
 import * as demoAccounts from './009_demo_accounts';
 import * as recoveryCodes from './010_recovery_codes';
+import * as exercisesInSpanish from './011_exercises_in_spanish';
 
 export const MIGRATIONS: Record<string, Migration> = {
   '001_exercises': exercises,
@@ -22,4 +23,5 @@ export const MIGRATIONS: Record<string, Migration> = {
   '008_invited_by': invitedBy,
   '009_demo_accounts': demoAccounts,
   '010_recovery_codes': recoveryCodes,
+  '011_exercises_in_spanish': exercisesInSpanish,
 };

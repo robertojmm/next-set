@@ -2,19 +2,14 @@
 
 import { useActionState } from 'react';
 
-import type { SignUpProblem } from '@/auth/sign-up.service';
 import { FormError, SubmitButton, TextField } from '@/components/form';
+import { useTexts } from '@/i18n/language-provider';
 
 import { signUp } from './actions';
 
-const MESSAGES: Record<SignUpProblem, string> = {
-  invalidInvitation: 'This invitation has expired or has already been used.',
-  usernameTaken: 'That username is already taken.',
-  invalidUsername: 'Use 3 to 20 letters, digits or underscores for the username.',
-  invalidPassword: 'The password needs between 8 and 128 characters.',
-};
-
 export function SignUpForm({ code }: { code: string }) {
+  const { form, signUp: texts } = useTexts();
+  const problems = { ...texts.problems, invalidPassword: form.invalidPassword };
   const [state, action, isPending] = useActionState(signUp.bind(null, code), {
     username: '',
     problem: null,
@@ -23,8 +18,8 @@ export function SignUpForm({ code }: { code: string }) {
   return (
     <form action={action} className="flex flex-col gap-5">
       <TextField
-        label="Username"
-        hint="3 to 20 letters, digits or underscores"
+        label={form.username}
+        hint={form.usernameHint}
         name="username"
         defaultValue={state.username}
         autoComplete="username"
@@ -35,8 +30,8 @@ export function SignUpForm({ code }: { code: string }) {
         required
       />
       <TextField
-        label="Password"
-        hint="At least 8 characters"
+        label={form.password}
+        hint={form.passwordHint}
         name="password"
         type="password"
         autoComplete="new-password"
@@ -44,8 +39,8 @@ export function SignUpForm({ code }: { code: string }) {
         maxLength={128}
         required
       />
-      <FormError>{state.problem && MESSAGES[state.problem]}</FormError>
-      <SubmitButton isPending={isPending}>Create account</SubmitButton>
+      <FormError>{state.problem && problems[state.problem]}</FormError>
+      <SubmitButton isPending={isPending}>{texts.submit}</SubmitButton>
     </form>
   );
 }

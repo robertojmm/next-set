@@ -5,8 +5,11 @@ import { type FormEvent, useState } from 'react';
 
 import { authClient } from '@/auth/auth-client';
 import { FormError, SubmitButton, TextField } from '@/components/form';
+import { useTexts } from '@/i18n/language-provider';
+import type { Texts } from '@/i18n/texts';
 
 export function SignInForm() {
+  const texts = useTexts();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
@@ -25,7 +28,7 @@ export function SignInForm() {
       .catch(() => ({ error: { status: 0 } }));
 
     if (response.error) {
-      setError(describeError(response.error.status));
+      setError(describeError(response.error.status, texts.signIn));
       setIsPending(false);
       return;
     }
@@ -37,32 +40,32 @@ export function SignInForm() {
   return (
     <form onSubmit={signIn} className="flex flex-col gap-5">
       <TextField
-        label="Username"
+        label={texts.form.username}
         name="username"
         autoComplete="username"
         autoCapitalize="none"
         required
       />
       <TextField
-        label="Password"
+        label={texts.form.password}
         name="password"
         type="password"
         autoComplete="current-password"
         required
       />
       <FormError>{error}</FormError>
-      <SubmitButton isPending={isPending}>Sign in</SubmitButton>
+      <SubmitButton isPending={isPending}>{texts.signIn.title}</SubmitButton>
     </form>
   );
 }
 
-function describeError(status: number): string {
+function describeError(status: number, texts: Texts['signIn']): string {
   if (status === 429) {
-    return 'Too many attempts. Wait a few seconds and try again.';
+    return texts.tooManyAttempts;
   }
   if (status >= 400 && status < 500) {
-    return 'Wrong username or password.';
+    return texts.refused;
   }
 
-  return 'Something went wrong. Try again.';
+  return texts.failed;
 }

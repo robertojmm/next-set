@@ -1,29 +1,16 @@
 import type { ExerciseSummary } from '@/exercises/exercises.service';
+import { en } from '@/i18n/en';
+import type { Language } from '@/i18n/language';
 
 import type { RoutineInput } from './routine.types';
 
-export const GOALS = {
-  muscle: 'Build muscle',
-  strength: 'Get stronger',
-  fat: 'Lose fat while keeping muscle',
-  health: 'Stay fit and healthy',
-} as const;
-
-export const LEVELS = {
-  beginner: 'Beginner (less than 6 months)',
-  intermediate: 'Intermediate (6 months to 3 years)',
-  advanced: 'Advanced (more than 3 years)',
-} as const;
-
-export const EQUIPMENT = {
-  gym: 'Full gym',
-  dumbbells: 'Dumbbells and body weight',
-} as const;
+const { goals, levels, equipments } = en.trainer;
+const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Spanish' };
 
 export interface TrainerAnswers {
-  goal: keyof typeof GOALS;
-  level: keyof typeof LEVELS;
-  equipment: keyof typeof EQUIPMENT;
+  goal: keyof typeof goals;
+  level: keyof typeof levels;
+  equipment: keyof typeof equipments;
   daysPerWeek: number;
   minutes: number;
   notes: string;
@@ -42,7 +29,11 @@ export const EXAMPLE_ROUTINE: RoutineInput = {
   ],
 };
 
-export function buildTrainerPrompt(answers: TrainerAnswers, exercises: ExerciseSummary[]): string {
+export function buildTrainerPrompt(
+  answers: TrainerAnswers,
+  exercises: ExerciseSummary[],
+  language: Language,
+): string {
   const available = exercises.filter(({ equipment }) =>
     answers.equipment === 'gym' ? true : equipment === null || equipment === 'dumbbell',
   );
@@ -50,9 +41,9 @@ export function buildTrainerPrompt(answers: TrainerAnswers, exercises: ExerciseS
   return `Act as an experienced strength coach and design a gym routine for me.
 
 About me:
-- Goal: ${GOALS[answers.goal]}
-- Experience: ${LEVELS[answers.level]}
-- Equipment: ${EQUIPMENT[answers.equipment]}
+- Goal: ${goals[answers.goal]}
+- Experience: ${levels[answers.level]}
+- Equipment: ${equipments[answers.equipment]}
 - Days per week: ${answers.daysPerWeek}
 - Time per session: about ${answers.minutes} minutes, rests included
 - Injuries, preferences and anything else: ${answers.notes.trim() || 'none'}
@@ -71,6 +62,7 @@ ${JSON.stringify(EXAMPLE_ROUTINE, null, 2)}
 
 - "minTarget" and "maxTarget" are the repetitions of each set, or its seconds for the exercises marked [seconds].
 - Every number is a whole number: "sets" from 1 to 20, "restSeconds" from 0 to 900.
+- Write the names of the routine and of its days in ${LANGUAGE_NAMES[language]}.
 - Names have up to 60 characters, with up to 14 days and up to 20 exercises a day.
 
 Exercises available, as slug: main muscles, equipment

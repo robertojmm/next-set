@@ -3,6 +3,7 @@ import { describe, test } from 'node:test';
 
 import catalog from '@/exercises/catalog.json';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
+import { en } from '@/i18n/en';
 
 import { readRoutine } from './read-routine';
 import { buildTrainerPrompt, EXAMPLE_ROUTINE, type TrainerAnswers } from './trainer-prompt';
@@ -22,7 +23,7 @@ const ANSWERS: TrainerAnswers = {
 
 describe('buildTrainerPrompt', () => {
   test('offers every exercise in a full gym, and says which go by seconds', () => {
-    const prompt = buildTrainerPrompt(ANSWERS, EXERCISES);
+    const prompt = buildTrainerPrompt(ANSWERS, EXERCISES, 'en');
 
     for (const slug of SLUGS) {
       assert.ok(prompt.includes(`\n- ${slug}: `), slug);
@@ -32,7 +33,7 @@ describe('buildTrainerPrompt', () => {
   });
 
   test('offers only what the equipment allows', () => {
-    const prompt = buildTrainerPrompt({ ...ANSWERS, equipment: 'dumbbells' }, EXERCISES);
+    const prompt = buildTrainerPrompt({ ...ANSWERS, equipment: 'dumbbells' }, EXERCISES, 'en');
 
     assert.ok(prompt.includes('- dumbbell-lunges: '));
     assert.ok(prompt.includes('- pushups: '));
@@ -40,8 +41,12 @@ describe('buildTrainerPrompt', () => {
     assert.ok(!prompt.includes('- barbell-squat: '));
   });
 
+  test('asks for the names in the language of the user', () => {
+    assert.match(buildTrainerPrompt(ANSWERS, EXERCISES, 'es'), /of its days in Spanish/);
+  });
+
   test('includes the notes', () => {
-    const prompt = buildTrainerPrompt({ ...ANSWERS, notes: ' Bad knee ' }, EXERCISES);
+    const prompt = buildTrainerPrompt({ ...ANSWERS, notes: ' Bad knee ' }, EXERCISES, 'en');
 
     assert.ok(prompt.includes('anything else: Bad knee\n'));
   });
@@ -49,13 +54,15 @@ describe('buildTrainerPrompt', () => {
 
 describe('readRoutine', () => {
   test('reads the example of the prompt', () => {
-    assert.deepEqual(readRoutine(JSON_ROUTINE, SLUGS), { input: EXAMPLE_ROUTINE });
+    assert.deepEqual(readRoutine(JSON_ROUTINE, SLUGS, en.routineProblems), {
+      input: EXAMPLE_ROUTINE,
+    });
   });
 
   test('ignores whatever the AI writes around the JSON', () => {
     const answer = `Here is your routine:\n\`\`\`json\n${JSON_ROUTINE}\n\`\`\`\nEnjoy!`;
 
-    assert.deepEqual(readRoutine(answer, SLUGS), { input: EXAMPLE_ROUTINE });
+    assert.deepEqual(readRoutine(answer, SLUGS, en.routineProblems), { input: EXAMPLE_ROUTINE });
   });
 
   test('explains what is wrong', () => {
@@ -68,7 +75,7 @@ describe('readRoutine', () => {
     ];
 
     for (const [text, problem] of cases) {
-      const result = readRoutine(text, SLUGS);
+      const result = readRoutine(text, SLUGS, en.routineProblems);
 
       assert.ok('problem' in result);
       assert.match(result.problem, problem);

@@ -4,8 +4,11 @@ import type { Kysely } from 'kysely';
 import type { Auth } from '@/auth/auth';
 import { isWithinLimit, type Visitor } from '@/auth/visitor-limit';
 import type { Database } from '@/database/database.type';
+import type { Language } from '@/i18n/language';
+import { TEXTS } from '@/i18n/texts';
 
 import { fillDemo } from './fill-demo';
+import { buildSampleRoutine } from './sample';
 
 export const DEMO_HOURS = 24;
 export const MAX_OPEN_DEMOS = 300;
@@ -21,6 +24,7 @@ export async function openDemo(
   db: Kysely<Database>,
   auth: Auth,
   visitor: Visitor,
+  language: Language,
   now = new Date(),
 ): Promise<OpenedDemo> {
   await forgetOldDemos(db, now);
@@ -44,7 +48,7 @@ export async function openDemo(
   const userId = await createDemoUser(auth, username, password, now);
 
   try {
-    await fillDemo(db, userId, now);
+    await fillDemo(db, userId, buildSampleRoutine(TEXTS[language].demoRoutine), now);
   } catch (error) {
     await db.deleteFrom('user').where('id', '=', userId).execute();
     throw error;

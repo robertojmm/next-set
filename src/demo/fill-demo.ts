@@ -1,28 +1,33 @@
 import type { Kysely } from 'kysely';
 
 import type { Database } from '@/database/database.type';
-import type { RoutineExerciseInput } from '@/routines/routine.types';
+import type { RoutineExerciseInput, RoutineInput } from '@/routines/routine.types';
 import { createRoutine } from '@/routines/routines.service';
 
-import { SAMPLE_DAYS_AGO, SAMPLE_ROUTINE, SAMPLE_WEIGHTS } from './sample';
+import { SAMPLE_DAYS_AGO, SAMPLE_WEIGHTS } from './sample';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
-export async function fillDemo(db: Kysely<Database>, userId: string, now: Date): Promise<void> {
-  const routineId = await createRoutine(db, userId, SAMPLE_ROUTINE);
+export async function fillDemo(
+  db: Kysely<Database>,
+  userId: string,
+  routine: RoutineInput,
+  now: Date,
+): Promise<void> {
+  const routineId = await createRoutine(db, userId, routine);
 
   for (const [index, daysAgo] of SAMPLE_DAYS_AGO.entries()) {
-    const dayPosition = index % SAMPLE_ROUTINE.days.length;
-    const round = Math.floor(index / SAMPLE_ROUTINE.days.length);
+    const dayPosition = index % routine.days.length;
+    const round = Math.floor(index / routine.days.length);
     const finishedAt = new Date(now.getTime() - daysAgo * 24 * ONE_HOUR_MS);
-    const day = SAMPLE_ROUTINE.days[dayPosition];
+    const day = routine.days[dayPosition];
 
     const workout = await db
       .insertInto('workout')
       .values({
         userId,
         routineId,
-        routineName: SAMPLE_ROUTINE.name,
+        routineName: routine.name,
         dayPosition,
         name: day.name,
         startedAt: new Date(finishedAt.getTime() - ONE_HOUR_MS),

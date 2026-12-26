@@ -2,6 +2,8 @@ import { type Kysely, sql } from 'kysely';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 
 import type { Database, Measure } from '@/database/database.type';
+import { exerciseName } from '@/exercises/localized';
+import type { Language } from '@/i18n/language';
 
 import type {
   NextDay,
@@ -109,6 +111,7 @@ export async function getWorkout(
   db: Kysely<Database>,
   userId: string,
   workoutId: string,
+  language: Language,
 ): Promise<Workout | undefined> {
   const workout = await db
     .selectFrom('workout')
@@ -128,7 +131,7 @@ export async function getWorkout(
       'workoutExercise.id',
       'workoutExercise.exerciseId',
       'exercise.slug',
-      'exercise.name',
+      exerciseName(language).as('name'),
       'exercise.measure',
       'workoutExercise.sets',
       'workoutExercise.minTarget',
@@ -320,7 +323,7 @@ export async function listWorkouts(
 function findOpenWorkout(db: Kysely<Database>, userId: string) {
   return db
     .selectFrom('workout')
-    .select(['id', 'name'])
+    .select(['id', 'name', 'routineName'])
     .where('userId', '=', userId)
     .where('finishedAt', 'is', null)
     .executeTakeFirst();

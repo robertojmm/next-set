@@ -2,6 +2,8 @@ import type { Kysely, Transaction } from 'kysely';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 
 import type { Database } from '@/database/database.type';
+import { exerciseName } from '@/exercises/localized';
+import type { Language } from '@/i18n/language';
 
 import {
   type Routine,
@@ -54,6 +56,7 @@ export function getRoutine(
   db: Kysely<Database>,
   userId: string,
   routineId: string,
+  language: Language,
 ): Promise<Routine | undefined> {
   return db
     .selectFrom('routine')
@@ -73,7 +76,7 @@ export function getRoutine(
                 .select([
                   'routineExercise.id',
                   'exercise.slug',
-                  'exercise.name',
+                  exerciseName(language).as('name'),
                   'exercise.measure',
                   'routineExercise.sets',
                   'routineExercise.minTarget',

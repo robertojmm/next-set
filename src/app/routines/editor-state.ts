@@ -27,10 +27,10 @@ export function newExercise(slug: string, measure: Measure): EditorExercise {
   return { key: ++lastKey, slug, sets: '3', ...DEFAULT_TARGETS[measure], restSeconds: '90' };
 }
 
-export function newDay(position: number): EditorDay {
-  const name = position < 26 ? `Day ${String.fromCharCode(65 + position)}` : `Day ${position + 1}`;
+export function newDay(position: number, nameDay: (letter: string) => string): EditorDay {
+  const letter = position < 26 ? String.fromCharCode(65 + position) : `${position + 1}`;
 
-  return { key: ++lastKey, name, exercises: [] };
+  return { key: ++lastKey, name: nameDay(letter), exercises: [] };
 }
 
 export function toEditorDays(days: RoutineInput['days']): EditorDay[] {

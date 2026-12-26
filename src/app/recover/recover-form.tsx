@@ -5,16 +5,17 @@ import { useActionState } from 'react';
 
 import { FormError, SubmitButton, TextField } from '@/components/form';
 import { RecoveryCodePanel } from '@/components/recovery-code-panel';
+import { useTexts } from '@/i18n/language-provider';
 
 import { type RecoverState, recover } from './actions';
 
-const MESSAGES: Record<NonNullable<RecoverState['problem']>, string> = {
-  refused: 'That username and that code do not go together.',
-  invalidPassword: 'The password needs between 8 and 128 characters.',
-  busy: 'Too many attempts. Wait 15 minutes and try again.',
-};
-
 export function RecoverForm() {
+  const { back, form, recovery: texts } = useTexts();
+  const problems = {
+    refused: texts.refused,
+    busy: texts.busy,
+    invalidPassword: form.invalidPassword,
+  };
   const [{ username, problem, code }, action, isPending] = useActionState<RecoverState, FormData>(
     recover,
     { username: '', problem: null, code: null },
@@ -23,16 +24,14 @@ export function RecoverForm() {
   if (code) {
     return (
       <>
-        <h1 className="font-bold text-3xl">You have a new password</h1>
-        <p className="text-neutral-300">
-          The code you used no longer works. Keep this new one, in case it happens again.
-        </p>
+        <h1 className="font-bold text-3xl">{texts.doneTitle}</h1>
+        <p className="text-neutral-300">{texts.doneExplanation}</p>
         <RecoveryCodePanel code={code} username={username} />
         <Link
           href="/"
           className="flex h-12 items-center justify-center rounded-xl bg-lime-400 font-semibold text-neutral-950"
         >
-          I have saved it
+          {texts.saved}
         </Link>
       </>
     );
@@ -40,10 +39,10 @@ export function RecoverForm() {
 
   return (
     <>
-      <h1 className="font-bold text-3xl">Recover your account</h1>
+      <h1 className="font-bold text-3xl">{texts.title}</h1>
       <form action={action} className="flex flex-col gap-5">
         <TextField
-          label="Username"
+          label={form.username}
           name="username"
           defaultValue={username}
           autoComplete="username"
@@ -51,7 +50,7 @@ export function RecoverForm() {
           required
         />
         <TextField
-          label="Recovery code"
+          label={texts.code}
           name="code"
           placeholder="XXXX-XXXX-XXXX-XXXX"
           autoComplete="off"
@@ -61,8 +60,8 @@ export function RecoverForm() {
           required
         />
         <TextField
-          label="New password"
-          hint="At least 8 characters. It signs you out everywhere else."
+          label={texts.newPassword}
+          hint={texts.newPasswordHint}
           name="password"
           type="password"
           autoComplete="new-password"
@@ -70,14 +69,12 @@ export function RecoverForm() {
           maxLength={128}
           required
         />
-        <FormError>{problem && MESSAGES[problem]}</FormError>
-        <SubmitButton isPending={isPending}>Set the new password</SubmitButton>
+        <FormError>{problem && problems[problem]}</FormError>
+        <SubmitButton isPending={isPending}>{texts.submit}</SubmitButton>
       </form>
-      <p className="text-neutral-400 text-sm">
-        Without the code there is no way to recover the account: it has no email.
-      </p>
+      <p className="text-neutral-400 text-sm">{texts.noCodeNoWay}</p>
       <Link href="/sign-in" className="p-2 text-center text-neutral-400 text-sm">
-        Back
+        {back}
       </Link>
     </>
   );

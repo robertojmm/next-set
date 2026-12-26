@@ -5,8 +5,10 @@ import { useState, useTransition } from 'react';
 import { ExerciseSelect } from '@/components/exercise-select';
 import { FormError } from '@/components/form';
 import type { ExerciseSummary } from '@/exercises/exercises.service';
+import { useTexts } from '@/i18n/language-provider';
 import { readSet } from '@/workouts/set.schema';
 import type { Workout, WorkoutExercise } from '@/workouts/workout.types';
+import { getWorkoutName } from '@/workouts/workout-name';
 
 import { dropExercise, finish, includeExercise } from '../actions';
 import { DeleteWorkoutButton } from './delete-workout-button';
@@ -29,6 +31,7 @@ export function WorkoutTracker({
   exercises: ExerciseSummary[];
   pushPublicKey?: string;
 }) {
+  const texts = useTexts();
   const sets = useSetRows(workout);
   const rest = useRest();
   const { openExercise, open, close } = useOpenExercise(workout.exercises);
@@ -48,7 +51,7 @@ export function WorkoutTracker({
     const set = readSet(position, row.weight, row.amount);
 
     if (!set) {
-      setProblem(`Check set ${position + 1} of ${exercise.name}: its numbers are not valid.`);
+      setProblem(texts.workouts.invalidSet(position + 1, exercise.name));
       return;
     }
 
@@ -69,14 +72,14 @@ export function WorkoutTracker({
   function remove(exercise: WorkoutExercise) {
     const hasSets = sets.rowsOf(exercise).some(({ status }) => status !== 'todo');
 
-    if (!hasSets || window.confirm(`Remove ${exercise.name} and its sets?`)) {
-      run(() => dropExercise(workout.id, exercise.id), 'The exercise could not be removed.');
+    if (!hasSets || window.confirm(texts.workouts.confirmRemove(exercise.name))) {
+      run(() => dropExercise(workout.id, exercise.id), texts.workouts.removeFailed);
     }
   }
 
   function finishWorkout() {
     rest.changeEnd(null);
-    run(() => finish(workout.id), 'The workout could not be finished. Try again.');
+    run(() => finish(workout.id), texts.workouts.finishFailed);
   }
 
   function show(exercise: WorkoutExercise) {
@@ -96,7 +99,7 @@ export function WorkoutTracker({
           key={openExercise.id}
           exercise={openExercise}
           rows={sets.rowsOf(openExercise)}
-          workoutName={workout.name}
+          workoutName={getWorkoutName(workout, texts)}
           onChange={(position, changes) => sets.changeRow(openExercise, position, changes)}
           onToggle={row => toggle(openExercise, row)}
           onAddRow={() => sets.addRow(openExercise)}
@@ -107,14 +110,14 @@ export function WorkoutTracker({
         <>
           <WorkoutHeader workout={workout} />
           {workout.exercises.length === 0 && (
-            <p className="text-neutral-400">Add the first exercise to begin.</p>
+            <p className="text-neutral-400">{texts.workouts.addFirst}</p>
           )}
           <ExerciseList exercises={workout.exercises} rowsOf={sets.rowsOf} onOpen={show} />
           <ExerciseSelect
-            label="Add an exercise to the workout"
+            label={texts.workouts.addExercise}
             exercises={exercises}
             onSelect={slug =>
-              run(() => includeExercise(workout.id, slug), 'The exercise could not be added.')
+              run(() => includeExercise(workout.id, slug), texts.workouts.addFailed)
             }
           />
         </>
@@ -122,16 +125,13 @@ export function WorkoutTracker({
 
       {sets.failedCount > 0 && (
         <div role="alert" className="flex items-center gap-3 rounded-xl bg-red-950 p-4 text-sm">
-          <p className="flex-1">
-            {sets.failedCount === 1 ? '1 set is' : `${sets.failedCount} sets are`} not saved yet,
-            only kept on this device.
-          </p>
+          <p className="flex-1">{texts.workouts.unsavedSets(sets.failedCount)}</p>
           <button
             type="button"
             onClick={sets.retry}
             className="h-11 cursor-pointer rounded-lg bg-neutral-100 px-4 font-semibold text-neutral-950"
           >
-            Retry
+            {texts.workouts.retry}
           </button>
         </div>
       )}
@@ -146,7 +146,7 @@ export function WorkoutTracker({
             disabled={isPending || sets.isSaving || sets.failedCount > 0 || sets.doneCount === 0}
             className="h-12 cursor-pointer rounded-xl bg-lime-400 font-semibold text-neutral-950 disabled:cursor-default disabled:opacity-40"
           >
-            Finish workout
+            {texts.workouts.finish}
           </button>
           {pushPublicKey && <RestNotifications publicKey={pushPublicKey} />}
           <DeleteWorkoutButton workoutId={workout.id} isOpen />

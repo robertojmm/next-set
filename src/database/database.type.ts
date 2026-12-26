@@ -136,7 +136,9 @@ export interface ExerciseTable {
   measure: Generated<Measure>;
   slug: string;
   name: string;
+  nameEs: string | null;
   instructions: Generated<string[]>;
+  instructionsEs: string[] | null;
   primaryMuscles: string[];
   secondaryMuscles: Generated<string[]>;
   equipment: string | null;

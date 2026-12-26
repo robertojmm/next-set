@@ -1,12 +1,18 @@
 import type { Metadata } from 'next';
 
+import { LanguagePicker } from '@/i18n/language-picker';
+import { getTexts } from '@/i18n/server';
+
 import { RecoverForm } from './recover-form';
 
-export const metadata: Metadata = { title: 'Recover your account' };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTexts()).recovery.title };
+}
 
 export default function RecoverPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
+    <main className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-5">
+      <LanguagePicker />
       <RecoverForm />
     </main>
   );

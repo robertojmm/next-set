@@ -6,6 +6,7 @@ import { type Auth, createAuth } from '@/auth/auth';
 import type { Database } from '@/database/database.type';
 import { createTestDatabase } from '@/database/test-support/test-database';
 import { seedExercises } from '@/exercises/exercises.service';
+import type { Language } from '@/i18n/language';
 import { getToday, getWorkout, listWorkouts, startRoutineDay } from '@/workouts/workouts.service';
 
 import { MAX_DEMOS_PER_VISITOR, MAX_OPEN_DEMOS, openDemo } from './demo.service';
@@ -31,8 +32,8 @@ describe('demo accounts', () => {
 
   after(() => db.destroy());
 
-  function open(ip: string | null = null, now?: Date) {
-    return openDemo(db, auth, { ip, secret: SECRET }, now);
+  function open(ip: string | null = null, now?: Date, language: Language = 'en') {
+    return openDemo(db, auth, { ip, secret: SECRET }, language, now);
   }
 
   async function post(path: string, body: object, cookie = '') {
@@ -89,6 +90,13 @@ describe('demo accounts', () => {
     assert.equal(next?.name, 'Push');
   });
 
+  test('its routine is in the language of the visitor', async () => {
+    await open(null, undefined, 'es');
+    const [{ id }] = await findUsers();
+
+    assert.equal((await getToday(db, id)).next?.name, 'Empuje');
+  });
+
   test('its next workout remembers the last one, heavier than the first', async () => {
     await open();
     const [{ id }] = await findUsers();
@@ -97,7 +105,7 @@ describe('demo accounts', () => {
 
     const workoutId = await startRoutineDay(db, id, next.routineId, next.position);
     assert.ok(workoutId);
-    const workout = await getWorkout(db, id, workoutId);
+    const workout = await getWorkout(db, id, workoutId, 'en');
 
     assert.deepEqual(workout?.exercises[0].previous, [
       { position: 0, weightKg: 24, amount: 12 },

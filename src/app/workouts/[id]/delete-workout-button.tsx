@@ -2,13 +2,15 @@
 
 import type { FormEvent } from 'react';
 
+import { useTexts } from '@/i18n/language-provider';
+
 import { removeWorkout } from '../actions';
 
 export function DeleteWorkoutButton({ workoutId, isOpen }: { workoutId: string; isOpen: boolean }) {
-  const label = isOpen ? 'Discard workout' : 'Delete workout';
+  const texts = useTexts().workouts;
 
   function confirmDelete(event: FormEvent) {
-    if (!window.confirm(`${label}? Its sets will be lost.`)) {
+    if (!window.confirm(isOpen ? texts.confirmDiscard : texts.confirmDelete)) {
       event.preventDefault();
     }
   }
@@ -16,7 +18,7 @@ export function DeleteWorkoutButton({ workoutId, isOpen }: { workoutId: string; 
   return (
     <form action={removeWorkout.bind(null, workoutId)} onSubmit={confirmDelete}>
       <button type="submit" className="w-full cursor-pointer p-3 text-red-400">
-        {label}
+        {isOpen ? texts.discard : texts.delete}
       </button>
     </form>
   );

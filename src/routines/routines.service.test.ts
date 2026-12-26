@@ -61,7 +61,7 @@ describe('routines', () => {
 
   test('createRoutine stores the days and exercises, and getRoutine returns them', async () => {
     const id = await createRoutine(db, ANA, FULL_BODY);
-    const routine = await getRoutine(db, ANA, id);
+    const routine = await getRoutine(db, ANA, id, 'en');
 
     assert.equal(routine?.id, id);
     assert.deepEqual(toInput(routine), FULL_BODY);
@@ -82,7 +82,7 @@ describe('routines', () => {
 
     const id = await createRoutine(db, ANA, reversed);
 
-    assert.deepEqual(toInput(await getRoutine(db, ANA, id)), reversed);
+    assert.deepEqual(toInput(await getRoutine(db, ANA, id, 'en')), reversed);
   });
 
   test('the same exercise can appear twice in a day', async () => {
@@ -96,7 +96,7 @@ describe('routines', () => {
 
     const id = await createRoutine(db, ANA, input);
 
-    assert.deepEqual(toInput(await getRoutine(db, ANA, id)), input);
+    assert.deepEqual(toInput(await getRoutine(db, ANA, id, 'en')), input);
   });
 
   test('a routine may have no days, and a day no exercises', async () => {
@@ -106,7 +106,7 @@ describe('routines', () => {
     for (const input of [noDays, emptyDay]) {
       const id = await createRoutine(db, ANA, input);
 
-      assert.deepEqual(toInput(await getRoutine(db, ANA, id)), input);
+      assert.deepEqual(toInput(await getRoutine(db, ANA, id, 'en')), input);
     }
   });
 
@@ -138,7 +138,7 @@ describe('routines', () => {
     const changed: RoutineInput = { name: 'Only B', days: [FULL_BODY.days[1]] };
 
     assert.equal(await updateRoutine(db, ANA, id, changed), true);
-    assert.deepEqual(toInput(await getRoutine(db, ANA, id)), changed);
+    assert.deepEqual(toInput(await getRoutine(db, ANA, id, 'en')), changed);
   });
 
   test('updateRoutine leaves everything as it was if an exercise is unknown', async () => {
@@ -149,14 +149,14 @@ describe('routines', () => {
       UnknownExerciseError,
     );
 
-    assert.deepEqual(toInput(await getRoutine(db, ANA, id)), FULL_BODY);
+    assert.deepEqual(toInput(await getRoutine(db, ANA, id, 'en')), FULL_BODY);
   });
 
   test('deleteRoutine removes the routine with its days', async () => {
     const id = await createRoutine(db, ANA, FULL_BODY);
 
     assert.equal(await deleteRoutine(db, ANA, id), true);
-    assert.equal(await getRoutine(db, ANA, id), undefined);
+    assert.equal(await getRoutine(db, ANA, id, 'en'), undefined);
     assert.equal(await deleteRoutine(db, ANA, id), false);
     assert.deepEqual(await db.selectFrom('routineDay').selectAll().execute(), []);
   });
@@ -164,10 +164,10 @@ describe('routines', () => {
   test('nobody can see, change or delete the routine of someone else', async () => {
     const id = await createRoutine(db, ANA, FULL_BODY);
 
-    assert.equal(await getRoutine(db, LUIS, id), undefined);
+    assert.equal(await getRoutine(db, LUIS, id, 'en'), undefined);
     assert.equal(await updateRoutine(db, LUIS, id, { name: 'Stolen', days: [] }), false);
     assert.equal(await deleteRoutine(db, LUIS, id), false);
-    assert.deepEqual(toInput(await getRoutine(db, ANA, id)), FULL_BODY);
+    assert.deepEqual(toInput(await getRoutine(db, ANA, id, 'en')), FULL_BODY);
   });
 });
 

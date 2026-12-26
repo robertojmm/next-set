@@ -1,3 +1,5 @@
+import { useTexts } from '@/i18n/language-provider';
+
 export function ItemControls({
   name,
   onRemove,
@@ -9,10 +11,11 @@ export function ItemControls({
   onMoveUp?: () => void;
   onMoveDown?: () => void;
 }) {
+  const texts = useTexts().editor;
   const controls = [
-    { label: `Move ${name} up`, symbol: '↑', onClick: onMoveUp },
-    { label: `Move ${name} down`, symbol: '↓', onClick: onMoveDown },
-    { label: `Remove ${name}`, symbol: '×', onClick: onRemove },
+    { label: texts.moveUp(name), symbol: '↑', onClick: onMoveUp },
+    { label: texts.moveDown(name), symbol: '↓', onClick: onMoveDown },
+    { label: texts.remove(name), symbol: '×', onClick: onRemove },
   ];
 
   return (
