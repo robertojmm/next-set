@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 
-import { countMonths, findNextTraining, getDayKey, getMonthDays, groupByDay } from './calendar';
+import {
+  countMonths,
+  findNextTraining,
+  getDayKey,
+  getMonthDays,
+  groupByDay,
+  moveToDay,
+} from './calendar';
 import { getWeekday } from './weekday';
 
 before(() => {
@@ -68,4 +75,13 @@ test('the next training is today, unless today is done or not a day for it', () 
   assert.equal(next(['friday']), '2027-1-1');
   assert.equal(next(['monday'], new Date(2026, 11, 28, 8)), '2027-1-4');
   assert.equal(next([]), undefined);
+});
+
+test('moving to another day keeps the time, but never goes past now', () => {
+  const evening = new Date(2026, 11, 26, 19, 45);
+  const now = new Date(2026, 11, 28, 10);
+
+  assert.deepEqual(moveToDay(evening, new Date(2026, 11, 24), now), new Date(2026, 11, 24, 19, 45));
+  assert.deepEqual(moveToDay(evening, new Date(2026, 6, 31), now), new Date(2026, 6, 31, 19, 45));
+  assert.deepEqual(moveToDay(evening, new Date(2026, 11, 28), now), now);
 });

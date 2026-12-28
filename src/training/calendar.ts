@@ -39,3 +39,10 @@ export function findNextTraining(
 
   return coming.slice(hasTrained ? 1 : 0).find(day => weekdays.includes(getWeekday(day)));
 }
+
+export function moveToDay(moment: Date, day: Date, now: Date): Date {
+  const moved = new Date(moment);
+  moved.setFullYear(day.getFullYear(), day.getMonth(), day.getDate());
+
+  return moved > now ? now : moved;
+}

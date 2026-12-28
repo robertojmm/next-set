@@ -328,6 +328,27 @@ export async function finishWorkout(
   return finished !== undefined;
 }
 
+export async function moveWorkout(
+  db: Kysely<Database>,
+  userId: string,
+  workoutId: string,
+  startedAt: Date,
+): Promise<boolean> {
+  const moved = await db
+    .updateTable('workout')
+    .set({
+      startedAt,
+      finishedAt: sql<Date>`${startedAt}::timestamptz + (finished_at - started_at)`,
+    })
+    .where('id', '=', workoutId)
+    .where('userId', '=', userId)
+    .where('finishedAt', 'is not', null)
+    .returning('id')
+    .executeTakeFirst();
+
+  return moved !== undefined;
+}
+
 export async function deleteWorkout(
   db: Kysely<Database>,
   userId: string,

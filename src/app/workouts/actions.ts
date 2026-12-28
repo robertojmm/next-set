@@ -13,6 +13,7 @@ import {
   addExercise,
   deleteWorkout,
   finishWorkout,
+  moveWorkout,
   removeExercise,
   removeSet,
   saveSet,
@@ -20,6 +21,8 @@ import {
   startRoutineDay,
   swapExercise,
 } from '@/workouts/workouts.service';
+
+const CLOCK_MARGIN_MS = 5 * 60 * 1000;
 
 export async function startDay(routineId: string, position: number): Promise<void> {
   const user = await requireUser();
@@ -108,6 +111,19 @@ export async function finish(workoutId: string): Promise<boolean> {
   revalidatePath('/', 'layout');
 
   return isFinished;
+}
+
+export async function changeDate(workoutId: string, startedAt: Date): Promise<boolean> {
+  const user = await requireUser();
+  const isMoved =
+    isUuid(workoutId) &&
+    startedAt instanceof Date &&
+    startedAt.getTime() <= Date.now() + CLOCK_MARGIN_MS &&
+    (await moveWorkout(getDatabase(), user.id, workoutId, startedAt));
+
+  revalidatePath('/', 'layout');
+
+  return isMoved;
 }
 
 export async function removeWorkout(workoutId: string): Promise<void> {

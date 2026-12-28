@@ -50,7 +50,7 @@ export interface WorkoutTable {
   routineName: string | null;
   dayPosition: number | null;
   name: string;
-  startedAt: ColumnType<Date, Date | undefined, never>;
+  startedAt: ColumnType<Date, Date | undefined, Date>;
   finishedAt: ColumnType<Date | null, Date | null | undefined, Date | null>;
 }
 

@@ -17,6 +17,7 @@ import {
   getToday,
   getWorkout,
   listWorkouts,
+  moveWorkout,
   removeExercise,
   removeSet,
   saveSet,
@@ -275,6 +276,33 @@ describe('workouts', () => {
     assert.equal(await findLastWorkoutDate(db, LUIS), undefined);
   });
 
+  test('a finished workout can move to another day, keeping how long it took', async () => {
+    const first = await complete(0);
+    const second = await complete(1);
+    const before = await read(second.id);
+    const startedAt = new Date('2026-01-05T18:30:00Z');
+
+    assert.equal(await moveWorkout(db, ANA, second.id, startedAt), true);
+
+    const moved = await read(second.id);
+    const lengthOf = ({ startedAt, finishedAt }: Workout) =>
+      (finishedAt?.getTime() ?? 0) - startedAt.getTime();
+    assert.deepEqual(moved.startedAt, startedAt);
+    assert.ok(Math.abs(lengthOf(moved) - lengthOf(before)) <= 1);
+    assert.deepEqual(
+      (await listWorkouts(db, ANA)).map(({ id }) => id),
+      [first.id, second.id],
+    );
+    assert.equal((await getToday(db, ANA)).next?.name, 'Day B');
+  });
+
+  test('an open workout cannot move', async () => {
+    const workout = await start();
+
+    assert.equal(await moveWorkout(db, ANA, workout.id, new Date('2026-01-05')), false);
+    assert.deepEqual(await read(workout.id), workout);
+  });
+
   test('nobody can see or change the workout of someone else', async () => {
     const workout = await start();
     const [squat] = workout.exercises;
@@ -288,6 +316,7 @@ describe('workouts', () => {
     assert.equal(await swapExercise(db, LUIS, squat.id, 'pullups'), false);
     assert.equal(await removeExercise(db, LUIS, squat.id), false);
     assert.equal(await finishWorkout(db, LUIS, workout.id), false);
+    assert.equal(await moveWorkout(db, LUIS, workout.id, new Date('2026-01-05')), false);
     assert.equal(await deleteWorkout(db, LUIS, workout.id), false);
     assert.deepEqual(await listWorkouts(db, LUIS), []);
     assert.deepEqual(await read(workout.id), saved);
