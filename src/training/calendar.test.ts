@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 
-import { countMonths, getDayKey, getMonthDays, getWeekday, groupByDay } from './calendar';
+import { countMonths, findNextTraining, getDayKey, getMonthDays, groupByDay } from './calendar';
+import { getWeekday } from './weekday';
 
 before(() => {
   process.env.TZ = 'Europe/Madrid';
 });
 
 test('weeks begin on Monday', () => {
-  assert.equal(getWeekday(new Date(2026, 5, 1)), 0);
-  assert.equal(getWeekday(new Date(2026, 11, 1)), 1);
-  assert.equal(getWeekday(new Date(2026, 10, 1)), 6);
+  assert.equal(getWeekday(new Date(2026, 5, 1)), 'monday');
+  assert.equal(getWeekday(new Date(2026, 11, 1)), 'tuesday');
+  assert.equal(getWeekday(new Date(2026, 10, 1)), 'sunday');
 });
 
 test('a month has all its days, also when the clocks change', () => {
@@ -51,4 +52,20 @@ test('counts the months between two dates, whatever the day', () => {
   assert.equal(countMonths(new Date(2026, 10, 30), new Date(2026, 11, 1)), 1);
   assert.equal(countMonths(new Date(2025, 11, 31), new Date(2027, 0, 1)), 13);
   assert.equal(countMonths(new Date(2026, 11, 1), new Date(2026, 11, 31)), 0);
+});
+
+test('the next training is today, unless today is done or not a day for it', () => {
+  const monday = new Date(2026, 11, 28, 18);
+  const next = (weekdays: Parameters<typeof findNextTraining>[0], lastWorkout?: Date) => {
+    const day = findNextTraining(weekdays, monday, lastWorkout);
+
+    return day && getDayKey(day);
+  };
+
+  assert.equal(next(['monday', 'thursday']), '2026-12-28');
+  assert.equal(next(['monday', 'thursday'], new Date(2026, 11, 28, 8)), '2026-12-31');
+  assert.equal(next(['monday', 'thursday'], new Date(2026, 11, 27, 23)), '2026-12-28');
+  assert.equal(next(['friday']), '2027-1-1');
+  assert.equal(next(['monday'], new Date(2026, 11, 28, 8)), '2027-1-4');
+  assert.equal(next([]), undefined);
 });

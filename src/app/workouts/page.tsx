@@ -5,6 +5,7 @@ import { requireUser } from '@/auth/session';
 import { LocalDate } from '@/components/local-date';
 import { getDatabase } from '@/database/connection';
 import { getTexts } from '@/i18n/server';
+import { getTrainingWeek } from '@/training/training-week.service';
 import { getWorkoutName } from '@/workouts/workout-name';
 import { listWorkouts } from '@/workouts/workouts.service';
 
@@ -17,7 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WorkoutsPage() {
   const user = await requireUser();
   const texts = await getTexts();
-  const workouts = await listWorkouts(getDatabase(), user.id);
+  const [workouts, weekdays] = await Promise.all([
+    listWorkouts(getDatabase(), user.id),
+    getTrainingWeek(getDatabase(), user.id),
+  ]);
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-5">
@@ -28,11 +32,9 @@ export default async function WorkoutsPage() {
         <h1 className="font-bold text-3xl">{texts.workouts.history}</h1>
       </header>
 
-      {workouts.length === 0 ? (
-        <p className="text-neutral-400">{texts.workouts.empty}</p>
-      ) : (
-        <WorkoutCalendar workouts={workouts} />
-      )}
+      <WorkoutCalendar workouts={workouts} savedWeekdays={weekdays} />
+
+      {workouts.length === 0 && <p className="text-neutral-400">{texts.workouts.empty}</p>}
 
       <ul className="flex flex-col gap-2">
         {workouts.map(workout => (

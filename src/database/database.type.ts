@@ -1,5 +1,7 @@
 import type { ColumnType, Generated } from 'kysely';
 
+import type { Weekday } from '@/training/weekday';
+
 export interface Database {
   account: AccountTable;
   discardedExercise: DiscardedExerciseTable;
@@ -13,6 +15,7 @@ export interface Database {
   routineDay: RoutineDayTable;
   routineExercise: RoutineExerciseTable;
   session: SessionTable;
+  trainingWeek: TrainingWeekTable;
   user: UserTable;
   workout: WorkoutTable;
   workoutExercise: WorkoutExerciseTable;
@@ -22,6 +25,11 @@ export interface Database {
 export interface DiscardedExerciseTable {
   userId: string;
   exerciseId: string;
+}
+
+export interface TrainingWeekTable {
+  userId: string;
+  weekdays: Weekday[];
 }
 
 export interface PushSubscriptionTable {

@@ -367,6 +367,21 @@ export async function listWorkouts(
   return workouts.map(workout => ({ ...workout, setCount: Number(workout.setCount) }));
 }
 
+export async function findLastWorkoutDate(
+  db: Kysely<Database>,
+  userId: string,
+): Promise<Date | undefined> {
+  const last = await db
+    .selectFrom('workout')
+    .select('startedAt')
+    .where('userId', '=', userId)
+    .where('finishedAt', 'is not', null)
+    .orderBy('startedAt', 'desc')
+    .executeTakeFirst();
+
+  return last?.startedAt;
+}
+
 function findOpenWorkout(db: Kysely<Database>, userId: string) {
   return db
     .selectFrom('workout')

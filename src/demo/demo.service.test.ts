@@ -7,6 +7,7 @@ import type { Database } from '@/database/database.type';
 import { createTestDatabase } from '@/database/test-support/test-database';
 import { seedExercises } from '@/exercises/exercises.service';
 import type { Language } from '@/i18n/language';
+import { getTrainingWeek } from '@/training/training-week.service';
 import { getToday, getWorkout, listWorkouts, startRoutineDay } from '@/workouts/workouts.service';
 
 import { MAX_DEMOS_PER_VISITOR, MAX_OPEN_DEMOS, openDemo } from './demo.service';
@@ -88,6 +89,7 @@ describe('demo accounts', () => {
     assert.ok(workouts.every(({ setCount }) => setCount >= 10));
     assert.equal(openWorkout, undefined);
     assert.equal(next?.name, 'Push');
+    assert.equal((await getTrainingWeek(db, id)).length, 3);
   });
 
   test('its routine is in the language of the visitor', async () => {

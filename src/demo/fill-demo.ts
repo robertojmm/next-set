@@ -3,6 +3,8 @@ import type { Kysely } from 'kysely';
 import type { Database } from '@/database/database.type';
 import type { RoutineExerciseInput, RoutineInput } from '@/routines/routine.types';
 import { createRoutine } from '@/routines/routines.service';
+import { saveTrainingWeek } from '@/training/training-week.service';
+import { getWeekday } from '@/training/weekday';
 
 import { SAMPLE_DAYS_AGO, SAMPLE_WEIGHTS } from './sample';
 
@@ -15,6 +17,13 @@ export async function fillDemo(
   now: Date,
 ): Promise<void> {
   const routineId = await createRoutine(db, userId, routine);
+  const lastDays = SAMPLE_DAYS_AGO.slice(-routine.days.length);
+
+  await saveTrainingWeek(
+    db,
+    userId,
+    lastDays.map(daysAgo => getWeekday(new Date(now.getTime() - daysAgo * 24 * ONE_HOUR_MS))),
+  );
 
   for (const [index, daysAgo] of SAMPLE_DAYS_AGO.entries()) {
     const dayPosition = index % routine.days.length;

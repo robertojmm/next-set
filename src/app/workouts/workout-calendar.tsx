@@ -1,37 +1,64 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useSyncExternalStore } from 'react';
+import { startTransition, useOptimistic, useState, useSyncExternalStore } from 'react';
 
 import { Icon } from '@/components/icon';
 import { LOCALES } from '@/i18n/language';
 import { useLanguage, useTexts } from '@/i18n/language-provider';
+import { countMonths, getDayKey, getMonthDays, groupByDay } from '@/training/calendar';
+import { getWeekday, WEEKDAYS, type Weekday } from '@/training/weekday';
 import type { WorkoutSummary } from '@/workouts/workout.types';
 import { getWorkoutName } from '@/workouts/workout-name';
 
-import { countMonths, getDayKey, getMonthDays, getWeekday, groupByDay } from './calendar';
+import { chooseTrainingDays } from './actions';
+import { TrainingDays } from './training-days';
 
-const WEEK = getMonthDays(2024, 0).slice(0, 7);
+const WEEK = getMonthDays(2024, 0).slice(0, WEEKDAYS.length);
 const ARROW =
   'flex size-11 cursor-pointer items-center justify-center rounded-lg hover:bg-neutral-800 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent';
+const DAY_STYLES = {
+  planned: 'border border-lime-400/60 text-lime-400',
+  future: 'text-neutral-600',
+  past: 'text-neutral-400',
+};
 
 const subscribe = () => () => {};
 
-export function WorkoutCalendar({ workouts }: { workouts: WorkoutSummary[] }) {
+export function WorkoutCalendar({
+  workouts,
+  savedWeekdays,
+}: {
+  workouts: WorkoutSummary[];
+  savedWeekdays: Weekday[];
+}) {
+  const [weekdays, showWeekdays] = useOptimistic(savedWeekdays);
+  const [hasFailed, setHasFailed] = useState(false);
   const isInBrowser = useSyncExternalStore(
     subscribe,
     () => true,
     () => false,
   );
 
+  function choose(chosen: Weekday[]) {
+    startTransition(async () => {
+      showWeekdays(chosen);
+      const isSaved = await chooseTrainingDays(chosen).catch(() => false);
+      startTransition(() => setHasFailed(!isSaved));
+    });
+  }
+
   return (
-    <section className="min-h-84 rounded-xl bg-neutral-900 p-3">
-      {isInBrowser && <Month workouts={workouts} />}
-    </section>
+    <>
+      <section className="min-h-84 rounded-xl bg-neutral-900 p-3">
+        {isInBrowser && <Month workouts={workouts} weekdays={weekdays} />}
+      </section>
+      <TrainingDays weekdays={weekdays} hasFailed={hasFailed} onChange={choose} />
+    </>
   );
 }
 
-function Month({ workouts }: { workouts: WorkoutSummary[] }) {
+function Month({ workouts, weekdays }: { workouts: WorkoutSummary[]; weekdays: Weekday[] }) {
   const locale = LOCALES[useLanguage()];
   const texts = useTexts();
   const [monthsAgo, setMonthsAgo] = useState(0);
@@ -86,13 +113,18 @@ function Month({ workouts }: { workouts: WorkoutSummary[] }) {
           const key = getDayKey(day);
           const done = byDay.get(key) ?? [];
           const isToday = key === getDayKey(today);
+          const isPlanned = (isToday || day > today) && weekdays.includes(getWeekday(day));
           const date = day.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
 
           return (
             <li
               key={key}
               aria-current={isToday ? 'date' : undefined}
-              style={day.getDate() === 1 ? { gridColumnStart: getWeekday(day) + 1 } : undefined}
+              style={
+                day.getDate() === 1
+                  ? { gridColumnStart: WEEKDAYS.indexOf(getWeekday(day)) + 1 }
+                  : undefined
+              }
               className="flex justify-center"
             >
               {done.length > 0 ? (
@@ -113,10 +145,11 @@ function Month({ workouts }: { workouts: WorkoutSummary[] }) {
               ) : (
                 <span
                   className={`flex size-9 shrink-0 items-center justify-center rounded-full text-sm ${
-                    isToday ? 'outline-2 outline-neutral-400 -outline-offset-2' : ''
-                  } ${day > today ? 'text-neutral-600' : 'text-neutral-400'}`}
+                    DAY_STYLES[isPlanned ? 'planned' : day > today ? 'future' : 'past']
+                  } ${isToday ? 'outline-2 outline-current -outline-offset-2' : ''}`}
                 >
                   {day.getDate()}
+                  {isPlanned && <span className="sr-only">, {texts.workouts.planned}</span>}
                 </span>
               )}
             </li>

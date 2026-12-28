@@ -12,6 +12,7 @@ import type { Workout } from './workout.types';
 import {
   addExercise,
   deleteWorkout,
+  findLastWorkoutDate,
   finishWorkout,
   getToday,
   getWorkout,
@@ -270,6 +271,8 @@ describe('workouts', () => {
         { id: first.id, setCount: 1 },
       ],
     );
+    assert.deepEqual(await findLastWorkoutDate(db, ANA), second.startedAt);
+    assert.equal(await findLastWorkoutDate(db, LUIS), undefined);
   });
 
   test('nobody can see or change the workout of someone else', async () => {

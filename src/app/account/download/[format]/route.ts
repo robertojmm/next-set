@@ -7,6 +7,7 @@ import { listDiscarded } from '@/exercises/discarded.service';
 import { readTimeZone, toCsv } from '@/export/csv';
 import { exportRoutines, exportWorkouts } from '@/export/export.service';
 import { getLanguage } from '@/i18n/server';
+import { getTrainingWeek } from '@/training/training-week.service';
 
 const CONTENT_TYPES = { csv: 'text/csv; charset=utf-8', json: 'application/json' };
 
@@ -34,6 +35,7 @@ export async function GET(
             exportedAt: now,
             routines: await exportRoutines(db, id, language),
             workouts,
+            trainingDays: await getTrainingWeek(db, id),
             discardedExercises: await listDiscarded(db, id),
           },
           null,

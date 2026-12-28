@@ -4,16 +4,20 @@ import { findRecoveryCodeDate } from '@/auth/recovery.service';
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
 import { getTexts } from '@/i18n/server';
+import { getTrainingWeek } from '@/training/training-week.service';
 import { getWorkoutName } from '@/workouts/workout-name';
-import { getToday } from '@/workouts/workouts.service';
+import { findLastWorkoutDate, getToday } from '@/workouts/workouts.service';
 
+import { NextTraining } from './next-training';
 import { startDay, startFree } from './workouts/actions';
 
 export default async function HomePage() {
   const user = await requireUser();
   const texts = await getTexts();
-  const [{ open, next }, recoveryCodeDate] = await Promise.all([
+  const [{ open, next }, weekdays, lastWorkout, recoveryCodeDate] = await Promise.all([
     getToday(getDatabase(), user.id),
+    getTrainingWeek(getDatabase(), user.id),
+    findLastWorkoutDate(getDatabase(), user.id),
     findRecoveryCodeDate(getDatabase(), user.id),
   ]);
 
@@ -46,6 +50,10 @@ export default async function HomePage() {
             {texts.home.continue(getWorkoutName(open, texts))}
           </span>
         </Link>
+      )}
+
+      {!open && weekdays.length > 0 && (
+        <NextTraining weekdays={weekdays} lastWorkout={lastWorkout} />
       )}
 
       {!open && next && (

@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation';
 
 import { requireUser } from '@/auth/session';
 import { getDatabase } from '@/database/connection';
+import { saveTrainingWeek } from '@/training/training-week.service';
+import { parseWeekdays } from '@/training/weekday';
 import { isUuid } from '@/uuid';
 import { parseSet } from '@/workouts/set.schema';
 import {
@@ -113,4 +115,18 @@ export async function removeWorkout(workoutId: string): Promise<void> {
 
   revalidatePath('/', 'layout');
   redirect('/');
+}
+
+export async function chooseTrainingDays(value: unknown): Promise<boolean> {
+  const user = await requireUser();
+  const weekdays = parseWeekdays(value);
+
+  if (!weekdays) {
+    return false;
+  }
+
+  await saveTrainingWeek(getDatabase(), user.id, weekdays);
+  revalidatePath('/', 'layout');
+
+  return true;
 }

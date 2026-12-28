@@ -1,9 +1,7 @@
+import { getWeekday, type Weekday } from './weekday';
+
 export function getDayKey(date: Date): string {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');
-}
-
-export function getWeekday(date: Date): number {
-  return (date.getDay() + 6) % 7;
 }
 
 export function getMonthDays(year: number, month: number): Date[] {
@@ -26,4 +24,18 @@ export function groupByDay<Item extends { startedAt: Date }>(items: Item[]): Map
   }
 
   return days;
+}
+
+export function findNextTraining(
+  weekdays: Weekday[],
+  today: Date,
+  lastWorkout: Date | undefined,
+): Date | undefined {
+  const hasTrained = lastWorkout !== undefined && getDayKey(lastWorkout) === getDayKey(today);
+  const coming = Array.from(
+    { length: 8 },
+    (_, index) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + index),
+  );
+
+  return coming.slice(hasTrained ? 1 : 0).find(day => weekdays.includes(getWeekday(day)));
 }
