@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { refresh, revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 import { requireUser } from '@/auth/session';
@@ -41,22 +41,26 @@ export async function startFree(): Promise<void> {
 export async function storeSet(workoutExerciseId: string, value: unknown): Promise<boolean> {
   const user = await requireUser();
   const set = parseSet(value);
-
-  return (
+  const isSaved =
     isUuid(workoutExerciseId) &&
     set !== undefined &&
-    saveSet(getDatabase(), user.id, workoutExerciseId, set)
-  );
+    (await saveSet(getDatabase(), user.id, workoutExerciseId, set));
+
+  refresh();
+
+  return isSaved;
 }
 
 export async function clearSet(workoutExerciseId: string, position: number): Promise<boolean> {
   const user = await requireUser();
-
-  return (
+  const isRemoved =
     isUuid(workoutExerciseId) &&
     Number.isInteger(position) &&
-    removeSet(getDatabase(), user.id, workoutExerciseId, position)
-  );
+    (await removeSet(getDatabase(), user.id, workoutExerciseId, position));
+
+  refresh();
+
+  return isRemoved;
 }
 
 export async function includeExercise(workoutId: string, slug: string): Promise<boolean> {
