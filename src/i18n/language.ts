@@ -3,6 +3,8 @@ export const LANGUAGE_COOKIE = 'language';
 
 export type Language = (typeof LANGUAGES)[number];
 
+export const LOCALES: Record<Language, string> = { en: 'en-GB', es: 'es-ES' };
+
 export function isLanguage(value: unknown): value is Language {
   return LANGUAGES.some(language => language === value);
 }

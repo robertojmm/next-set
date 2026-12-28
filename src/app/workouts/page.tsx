@@ -8,6 +8,8 @@ import { getTexts } from '@/i18n/server';
 import { getWorkoutName } from '@/workouts/workout-name';
 import { listWorkouts } from '@/workouts/workouts.service';
 
+import { WorkoutCalendar } from './workout-calendar';
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTexts()).workouts.history };
 }
@@ -26,7 +28,11 @@ export default async function WorkoutsPage() {
         <h1 className="font-bold text-3xl">{texts.workouts.history}</h1>
       </header>
 
-      {workouts.length === 0 && <p className="text-neutral-400">{texts.workouts.empty}</p>}
+      {workouts.length === 0 ? (
+        <p className="text-neutral-400">{texts.workouts.empty}</p>
+      ) : (
+        <WorkoutCalendar workouts={workouts} />
+      )}
 
       <ul className="flex flex-col gap-2">
         {workouts.map(workout => (

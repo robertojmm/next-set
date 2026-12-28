@@ -63,7 +63,7 @@
 - **80 exercises** with their muscles, equipment and instructions, 75 of them with drawings, to search and filter by muscle or by whether they use a machine. They are counted in repetitions or in seconds.
 - **Progress** of each exercise: the best set ever, and a chart of the heaviest one of each workout.
 - **Discarded exercises.** Whoever cannot do an exercise, or has no machine for it, discards it. It is no longer offered in new routines or in the prompt for the AI, and the routines that have it propose others for the same muscle.
-- **History** of every workout, to download as CSV for a spreadsheet, or as JSON together with the routines.
+- **History** of every workout, with a calendar of the days trained, to download as CSV for a spreadsheet, or as JSON together with the routines.
 - **In English and Spanish**, exercises and their instructions included.
 - **Accounts** by invitation, with a recovery code in case the password is forgotten.
 - **A demo** to try it without an invitation.

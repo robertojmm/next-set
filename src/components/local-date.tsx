@@ -2,9 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 
+import { LOCALES } from '@/i18n/language';
 import { useLanguage } from '@/i18n/language-provider';
-
-const LOCALES = { en: 'en-GB', es: 'es-ES' };
 
 const subscribe = () => () => {};
 
